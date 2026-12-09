@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svml version="1.0" engine="hypit-compatible" source_dna="motif_001" render_mode="code_motion_zero_cost">
+  <meta>
+    <title>秋招助手 · AI 简历按 JD 逐条 Diff 优化</title>
+    <audience>2027/2028 届校招求职生</audience>
+    <aspect>9:16</aspect>
+    <attribution>Powered by Hypit SVML Architecture</attribution>
+  </meta>
+  <locks>
+    <keep>叙事结构 (4-Stage) | 剪辑节奏 (2.2s/镜) | 双屏反差构图</keep>
+    <reconstruct>产品主角 (秋招助手) | 口播台词 | 视觉色调 (暖白/朱砂) | 目标受众 (校招求职生)</reconstruct>
+  </locks>
+  <timeline>
+    <stage id="Hook" start="0.0s" end="3.5s">
+      <voiceover>投了 60 份简历全石沉大海？10 秒按目标 JD 跑完逐条 Diff 诊断。</voiceover>
+      <beat index="1" duration="1.8s" layout="split" badge="BEFORE / AFTER">
+        <headline>海投 60 份已读不回 vs 按 JD 精准对齐</headline>
+        <caption anchor="word_sync">缺关键词 · 量化弱 → 红删绿增逐条精修</caption>
+      </beat>
+      <beat index="2" duration="1.7s" layout="impact" badge="10 SEC DIFF">
+        <headline>只润色表达，绝不瞎编经历</headline>
+        <caption anchor="word_sync">事实锚点门禁 · 0 幻觉改简历</caption>
+      </beat>
+    </stage>
+    <stage id="Context" start="3.5s" end="9.0s">
+      <voiceover>直接把简历扔给通用大模型，要么整篇覆盖没法对比，要么悄悄给你编造不存在的指标。</voiceover>
+      <beat index="1" duration="1.8s" layout="pain" badge="PAIN 01">
+        <headline>整篇覆盖，根本不知道改了哪句</headline>
+        <caption anchor="word_sync">来回复制粘贴越改越乱</caption>
+      </beat>
+      <beat index="2" duration="1.8s" layout="pain" badge="PAIN 02">
+        <headline>AI 偷偷编造“转化率提升 50%”</headline>
+        <caption anchor="word_sync">面试官一追问直接露馅</caption>
+      </beat>
+      <beat index="3" duration="1.9s" layout="pain" badge="PAIN 03">
+        <headline>手机和姓名明文发给第三方</headline>
+        <caption anchor="word_sync">多轮修改隐私泄露风险</caption>
+      </beat>
+    </stage>
+    <stage id="Reveal" start="9.0s" end="19.0s">
+      <voiceover>用秋招助手的逐条 Diff 模式：先隐私脱敏，再按岗位 JD 标出红删绿增，命中虚构数字自动阻断，自己点采纳。</voiceover>
+      <beat index="1" duration="2.5s" layout="step" badge="STEP 01">
+        <headline>全链路隐私自动脱敏</headline>
+        <caption anchor="word_sync">姓名/手机本地占位替换 · 0 泄露</caption>
+      </beat>
+      <beat index="2" duration="2.5s" layout="step" badge="STEP 02">
+        <headline>段落级红删绿增 Diff 对比</headline>
+        <caption anchor="word_sync">每句话支持单独采纳或保留原句</caption>
+      </beat>
+      <beat index="3" duration="2.5s" layout="step" badge="STEP 03">
+        <headline>确定性事实锚点门禁校验</headline>
+        <caption anchor="word_sync">拦截虚构数字与时间篡改</caption>
+      </beat>
+      <beat index="4" duration="2.5s" layout="result" badge="VERIFIED">
+        <headline>3 分钟产出高匹配定制简历</headline>
+        <caption anchor="word_sync">通过率可追溯 · 面试不怕深挖</caption>
+      </beat>
+    </stage>
+    <stage id="Ending" start="19.0s" end="24.0s">
+      <voiceover>正在投秋招和实习的同学可以先收藏，投下一家公司前直接试一遍。</voiceover>
+      <beat index="1" duration="2.5s" layout="metric" badge="FACT GATE">
+        <headline>脱敏泄露 0% · 逐条可控</headline>
+        <caption anchor="word_sync">已有 100+ 校招同学在线实测</caption>
+      </beat>
+      <beat index="2" duration="2.5s" layout="cta" badge="SAVE & TRY">
+        <headline>先收藏，投递前 3 分钟跑完定制</headline>
+        <caption anchor="word_sync">qiuzhaozhushou.cn · 免费体验</caption>
+      </beat>
+    </stage>
+  </timeline>
+</svml>

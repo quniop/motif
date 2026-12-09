@@ -1,0 +1,1586 @@
+[
+  {
+    "video_id": "motif_001",
+    "meta": {
+      "title": "24秒表格报错一键自动化工具",
+      "vertical": "AI与效率软件",
+      "source_platform": "xiaohongshu",
+      "source_url": "https://www.xiaohongshu.com/explore/motif_001",
+      "performance_tier": "high",
+      "metrics": { "likes": 12800, "collects": 6400, "comments": 310, "follower_tier": "1w-5w" },
+      "duration_sec": 24.0
+    },
+    "palette": { "bg": "#111216", "accent": "#E85D3F", "secondary": "#10B981", "surface": "#1C1E26" },
+    "visual_blueprint": "split_contrast",
+    "observations": {
+      "description": "仅记录客观可验证的视听事实，不包含主观归因",
+      "first_3s_visual": "强对比双屏：上方杂乱红色表格报错，下方极简界面一键生成汇总",
+      "visual_style": ["极简深色界面", "双屏对比构图", "大号高亮关键词字幕"],
+      "audio_facts": {
+        "speech_pace": "fast",
+        "has_voiceover": true,
+        "bgm_tempo": "upbeat_electronic",
+        "sound_effects": ["开头提示音", "切镜whoosh音效", "结果弹出叮声"]
+      },
+      "caption_style": "逐词高亮动态字幕"
+    },
+    "inferences": {
+      "description": "AI 基于客观观察做出的创意推断，均附证据时间戳与置信度",
+      "hook_mechanism": {
+        "type": "痛点强对比反差",
+        "explanation": "前 3 秒用杂乱表格与极简结果同屏对比，快速建立效率差距认知",
+        "evidence_timestamps": ["00:00-00:03"],
+        "confidence": 0.92
+      },
+      "emotional_arc": "焦虑共鸣 -> 惊喜解脱 -> 行动冲动",
+      "target_audience": ["大学生", "互联网实习生", "职场新人"],
+      "performance_hypothesis": "高收藏率（收赞比 50%）与清晰的三步操作演示及低门槛免费体验引导高度相关",
+      "confidence_overall": 0.88
+    },
+    "narrative_segments": [
+      {
+        "stage": "Hook",
+        "label_zh": "开头抓人",
+        "start_sec": 0.0,
+        "end_sec": 3.5,
+        "visual_summary": "上下分屏对比混乱红色报错表格与极简一键自动化结果",
+        "transcript": "还在花两小时手动整理表格？其实 10 秒就能搞定。",
+        "structural_role": "建立痛点反差，阻断划走",
+        "replaceable_elements": ["具体痛点场景", "原产品界面画面", "口播台词"],
+        "core_skeleton_to_keep": ["3秒内双屏对比构图", "反问+数字反差句式"],
+        "shots": [
+          { "dur": 1.8, "type": "split", "badge": "BEFORE / AFTER", "headline": "2小时手动合表 vs 10秒自动出数", "sub": "#REF! 报错 · 字段错位 → 一键规范汇总" },
+          { "dur": 1.7, "type": "impact", "badge": "10 SEC", "headline": "把重复清洗交给自动化规则", "sub": "告别深夜拉公式" }
+        ]
+      },
+      {
+        "stage": "Context",
+        "label_zh": "铺垫痛点",
+        "start_sec": 3.5,
+        "end_sec": 9.0,
+        "visual_summary": "快切 3 个翻车现场卡片（漏字段、乱码、加班）",
+        "transcript": "每次导出不同渠道数据，字段对不上、公式一拉全报错，周五六点还在核对。",
+        "structural_role": "用具体细节触发身份认同",
+        "replaceable_elements": ["具体报错细节", "配图画面"],
+        "core_skeleton_to_keep": ["每 1.8 秒切镜快节奏", "三连具体场景列举"],
+        "shots": [
+          { "dur": 1.8, "type": "pain", "badge": "PAIN 01", "headline": "5个渠道导出，列名全不一样", "sub": "曝光量 / Impressions / PV 混在一起" },
+          { "dur": 1.8, "type": "pain", "badge": "PAIN 02", "headline": "VLOOKUP 一拉满屏 #N/A", "sub": "隐形空格 + 日期格式不统一" },
+          { "dur": 1.9, "type": "pain", "badge": "PAIN 03", "headline": "周报催着交，口径还没对齐", "sub": "18:45 仍在手动复制粘贴" }
+        ]
+      },
+      {
+        "stage": "Reveal",
+        "label_zh": "展示主角",
+        "start_sec": 9.0,
+        "end_sec": 19.0,
+        "visual_summary": "主界面放大演示 3 步操作并弹出可视化结果卡片",
+        "transcript": "直接拖进这个自动化工作台：选映射模板、点一键清洗、导出标准日报，异常指标自动标红。",
+        "structural_role": "展示低门槛解法与眼见为实的效果",
+        "replaceable_elements": ["产品名称", "演示录屏", "功能三步文案"],
+        "core_skeleton_to_keep": ["三步递进节奏", "局部放大聚焦高光结果"],
+        "shots": [
+          { "dur": 2.5, "type": "step", "badge": "STEP 01", "headline": "拖入多渠道原始表", "sub": "自动识别表头与编码格式" },
+          { "dur": 2.5, "type": "step", "badge": "STEP 02", "headline": "命中规则模板一键映射", "sub": "字段对齐 · 去重 · 口径统一" },
+          { "dur": 2.5, "type": "step", "badge": "STEP 03", "headline": "异常波动自动高亮", "sub": "CPA 偏高自动标红提醒" },
+          { "dur": 2.5, "type": "result", "badge": "RESULT", "headline": "耗时 9.4 秒 · 0 处公式错漏", "sub": "直接导出规范日报 & 复盘图表" }
+        ]
+      },
+      {
+        "stage": "Ending",
+        "label_zh": "收尾引导",
+        "start_sec": 19.0,
+        "end_sec": 24.0,
+        "visual_summary": "总结对比卡片 + 收藏试用低压力引导",
+        "transcript": "模板和流程整理在主页了，常做日报周报的可以先收藏试一下。",
+        "structural_role": "降低尝试门槛，引导收藏转化",
+        "replaceable_elements": ["引导位置", "结尾话术"],
+        "core_skeleton_to_keep": ["低压力口吻+收藏指令"],
+        "shots": [
+          { "dur": 2.5, "type": "metric", "badge": "TIME SAVED", "headline": "120 分钟 → 10 秒", "sub": "每周多出 4 小时思考策略" },
+          { "dur": 2.5, "type": "cta", "badge": "SAVE & TRY", "headline": "先收藏，下周做日报直接用", "sub": "开源规则模板 · 零门槛上手" }
+        ]
+      }
+    ],
+    "reusability": {
+      "production_difficulty": "low",
+      "can_render_without_paid_video_model": true,
+      "hypit_template_ready": true,
+      "compliance_notes": ["避免使用“全网第一/100%无错”等绝对化宣传语"]
+    }
+  },
+  {
+    "video_id": "motif_002",
+    "meta": {
+      "title": "AI 论文速读：3分钟拆完40页英文PDF",
+      "vertical": "AI与效率软件",
+      "source_platform": "xiaohongshu",
+      "source_url": "https://www.xiaohongshu.com/explore/motif_002",
+      "performance_tier": "high",
+      "metrics": { "likes": 18200, "collects": 11400, "comments": 420, "follower_tier": "1w-5w" },
+      "duration_sec": 22.0
+    },
+    "palette": { "bg": "#0F1419", "accent": "#3B82F6", "secondary": "#F59E0B", "surface": "#18222F" },
+    "visual_blueprint": "countdown_metric",
+    "observations": {
+      "description": "仅记录客观可验证的视听事实，不包含主观归因",
+      "first_3s_visual": "40页英文顶会 PDF 瀑布流急速滚屏，大号数字跳动压缩至 3:00",
+      "visual_style": ["学术卡片风", "高亮批注框", "数字倒计时动效"],
+      "audio_facts": {
+        "speech_pace": "fast",
+        "has_voiceover": true,
+        "bgm_tempo": "crisp_lofi_beat",
+        "sound_effects": ["翻页音效", "滴答倒计时", "标注荧光笔音效"]
+      },
+      "caption_style": "底部双色重点标亮"
+    },
+    "inferences": {
+      "description": "AI 基于客观观察做出的创意推断，均附证据时间戳与置信度",
+      "hook_mechanism": {
+        "type": "数字效率震撼",
+        "explanation": "40 页英文论文与 3 分钟强数量级反差，精准击中研究生与科研党文献焦虑",
+        "evidence_timestamps": ["00:00-00:03"],
+        "confidence": 0.94
+      },
+      "emotional_arc": "阅读窒息 -> 豁然开朗 -> 立刻收藏",
+      "target_audience": ["研究生", "本科毕设党", "AI 行业研究员"],
+      "performance_hypothesis": "收赞比高达 62%，核心源于给出可抄作业的 3 层精读结构，并带原文溯源防幻觉",
+      "confidence_overall": 0.90
+    },
+    "narrative_segments": [
+      {
+        "stage": "Hook",
+        "label_zh": "开头抓人",
+        "start_sec": 0.0,
+        "end_sec": 3.2,
+        "visual_summary": "40页英文PDF叠层展开 + 大号字“3分钟抓出核心实验”",
+        "transcript": "40 页英文顶会论文看不下去？这套 AI 速读流 3 分钟拆完还带原文页码。",
+        "structural_role": "用量化落差建立强烈停留理由",
+        "replaceable_elements": ["文档类型", "具体页数/时长"],
+        "core_skeleton_to_keep": ["数字对比首帧", "附带可信度背书（带原文页码）"],
+        "shots": [
+          { "dur": 1.6, "type": "impact", "badge": "40 PAGES → 3 MIN", "headline": "40 页英文 PDF 怎么 3 分钟读透", "sub": "附原文溯源页码 · 拒绝瞎编" },
+          { "dur": 1.6, "type": "split", "badge": "COMPARE", "headline": "逐句硬啃 vs 三层结构卡片", "sub": "研究问题 · 实验对比 · 局限性" }
+        ]
+      },
+      {
+        "stage": "Context",
+        "label_zh": "铺垫痛点",
+        "start_sec": 3.2,
+        "end_sec": 8.0,
+        "visual_summary": "展示直接丢给聊天框总结时漏掉关键实验指标和乱编引用的翻车界面",
+        "transcript": "直接让大模型总结，经常只吐一堆空泛摘要，实验表格和局限性全漏了。",
+        "structural_role": "指出现有通用解法的缺陷，抬高新方法价值",
+        "replaceable_elements": ["旧工具缺陷案例"],
+        "core_skeleton_to_keep": ["对比旧方案痛点", "具体指出“漏数据/幻觉”"],
+        "shots": [
+          { "dur": 2.4, "type": "pain", "badge": "BADCASE 01", "headline": "直接总结 = 正确的废话", "sub": "只复述摘要，漏掉 Table 3 消融实验" },
+          { "dur": 2.4, "type": "pain", "badge": "BADCASE 02", "headline": "没有页码引用，根本不敢写进综述", "sub": "还得回头一页页人工复核" }
+        ]
+      },
+      {
+        "stage": "Reveal",
+        "label_zh": "展示主角",
+        "start_sec": 8.0,
+        "end_sec": 17.5,
+        "visual_summary": "演示结构化 Prompt 卡片抽取核心论点、对比表格与可点击页码锚点",
+        "transcript": "换成三段式结构抽取：先抓核心假设，再把对比表抽成 Markdown，最后每条结论绑定原文段落跳转。",
+        "structural_role": "展示清晰可复用的结构化方法论",
+        "replaceable_elements": ["抽取维度", "展示论文案例"],
+        "core_skeleton_to_keep": ["3步拆解卡片", "真实高亮跳转结果"],
+        "shots": [
+          { "dur": 3.1, "type": "step", "badge": "LAYER 01", "headline": "抽取核心假设与创新增量", "sub": "一屏看懂与前作的本质差异" },
+          { "dur": 3.2, "type": "step", "badge": "LAYER 02", "headline": "实验指标自动转对照表", "sub": "Baseline vs SOTA 提升幅度一目了然" },
+          { "dur": 3.2, "type": "result", "badge": "GROUNDED", "headline": "每条结论绑定原文 [Page 7, §4.2]", "sub": "点击锚点直达高亮段落" }
+        ]
+      },
+      {
+        "stage": "Ending",
+        "label_zh": "收尾引导",
+        "start_sec": 17.5,
+        "end_sec": 22.0,
+        "visual_summary": "完整知识卡片导出预览 + 收藏提示",
+        "transcript": "这套结构模板已整理好，赶论文和写研报的建议先存下来。",
+        "structural_role": "强化长期复用价值，促发收藏",
+        "replaceable_elements": ["适用人群", "模板领取方式"],
+        "core_skeleton_to_keep": ["成品一览+场景化收藏钩子"],
+        "shots": [
+          { "dur": 2.2, "type": "metric", "badge": "WORKFLOW", "headline": "一周精读 15 篇不再熬夜", "sub": "支持一键导出 Obsidian / Notion" },
+          { "dur": 2.3, "type": "cta", "badge": "BOOKMARK", "headline": "收藏这份三层速读结构", "sub": "写文献综述直接套用" }
+        ]
+      }
+    ],
+    "reusability": {
+      "production_difficulty": "low",
+      "can_render_without_paid_video_model": true,
+      "hypit_template_ready": true,
+      "compliance_notes": ["注明需结合原文复核核心数据，避免夸大“零误差”"]
+    }
+  },
+  {
+    "video_id": "motif_003",
+    "meta": {
+      "title": "Notion 知识库自动归档工作流",
+      "vertical": "AI与效率软件",
+      "source_platform": "xiaohongshu",
+      "source_url": "https://www.xiaohongshu.com/explore/motif_003",
+      "performance_tier": "high",
+      "metrics": { "likes": 9600, "collects": 5800, "comments": 215, "follower_tier": "1w-5w" },
+      "duration_sec": 21.0
+    },
+    "palette": { "bg": "#151412", "accent": "#D97706", "secondary": "#34D399", "surface": "#22201C" },
+    "visual_blueprint": "triple_pain_cut",
+    "observations": {
+      "description": "仅记录客观可验证的视听事实，不包含主观归因",
+      "first_3s_visual": "手机收藏夹 999+ 未读红点特写接快速闪切三张“吃灰笔记”卡片",
+      "visual_style": ["暖黑编辑风", "卡片堆栈动效", "标签自动飞入动画"],
+      "audio_facts": {
+        "speech_pace": "fast",
+        "has_voiceover": true,
+        "bgm_tempo": "groovy_minimal",
+        "sound_effects": ["键盘敲击", "卡片吸附声"]
+      },
+      "caption_style": "居中胶囊高亮字幕"
+    },
+    "inferences": {
+      "description": "AI 基于客观观察做出的创意推断，均附证据时间戳与置信度",
+      "hook_mechanism": {
+        "type": "痛点三连击快切",
+        "explanation": "用“收藏即吃灰”这一高频行为共鸣做三连快切，极短时间内拉满情绪认同",
+        "evidence_timestamps": ["00:00-00:04"],
+        "confidence": 0.90
+      },
+      "emotional_arc": "被戳中笑点 -> 看到秩序感 -> 想要拥有同款",
+      "target_audience": ["知识工作者", "产品经理", "大学生"],
+      "performance_hypothesis": "高互动源于直击“只囤不整理”痛点，且演示了完全无需手动打标签的懒人闭环",
+      "confidence_overall": 0.86
+    },
+    "narrative_segments": [
+      {
+        "stage": "Hook",
+        "label_zh": "开头抓人",
+        "start_sec": 0.0,
+        "end_sec": 3.5,
+        "visual_summary": "收藏夹 999+ 红点爆满画面与整洁多维看板快速切换",
+        "transcript": "收藏夹躺了 800 篇干货从没翻过？我用一条自动流让它自己归档。",
+        "structural_role": "戳中高频行为痛点，给出极简解决方案预告",
+        "replaceable_elements": ["收藏平台", "数量细节"],
+        "core_skeleton_to_keep": ["数字痛点开场", "“自动”关键词承诺"],
+        "shots": [
+          { "dur": 1.8, "type": "impact", "badge": "999+ UNREAD", "headline": "收藏夹吃灰 800 篇？", "sub": "不是你不爱学，是手动整理太反人性" },
+          { "dur": 1.7, "type": "split", "badge": "AUTO FLOW", "headline": "丢链接 → 自动打标 + 摘要归档", "sub": "零手动分类 · 随时搜得到" }
+        ]
+      },
+      {
+        "stage": "Context",
+        "label_zh": "铺垫痛点",
+        "start_sec": 3.5,
+        "end_sec": 8.0,
+        "visual_summary": "三连闪切：分类太细懒得填、标签越建越乱、要用时搜不出来",
+        "transcript": "以前建了二十个文件夹，每次存链接还要选分类、写摘要，坚持三天就彻底放弃。",
+        "structural_role": "复盘传统手动归档失败原因，为自动化铺垫",
+        "replaceable_elements": ["具体折腾经历"],
+        "core_skeleton_to_keep": ["三连痛点快切", "每镜 1.5s 节奏"],
+        "shots": [
+          { "dur": 1.5, "type": "pain", "badge": "01 分类过细", "headline": "存一篇文章要填 6 个字段", "sub": "摩擦力太大直接劝退" },
+          { "dur": 1.5, "type": "pain", "badge": "02 标签失控", "headline": "AI / 人工智能 / 大模型全重了", "sub": "越整理越乱" },
+          { "dur": 1.5, "type": "pain", "badge": "03 搜不出来", "headline": "写方案时死活找不到那篇参考", "sub": "收藏等于遗忘" }
+        ]
+      },
+      {
+        "stage": "Reveal",
+        "label_zh": "展示主角",
+        "start_sec": 8.0,
+        "end_sec": 17.0,
+        "visual_summary": "演示转发链接到收集箱后，AI 自动抽取 3 句核心、匹配固定标签枚举并入库",
+        "transcript": "现在只要把链接丢进收集箱，后台自动提取三句核心观点、按固定 8 类打标，想用时直接用大白话搜。",
+        "structural_role": "演示丝滑自动化过程与核心设计巧思（固定标签枚举）",
+        "replaceable_elements": ["目标软件", "标签数量"],
+        "core_skeleton_to_keep": ["输入->自动处理->自然语言检索三段演示"],
+        "shots": [
+          { "dur": 3.0, "type": "step", "badge": "STEP 01", "headline": "只管丢进单一 Inbox", "sub": "手机 / 电脑一键剪切板触发" },
+          { "dur": 3.0, "type": "step", "badge": "STEP 02", "headline": "AI 按 8 个固定枚举自动归类", "sub": "杜绝标签爆炸 · 自动生成 3 句精华" },
+          { "dur": 3.0, "type": "result", "badge": "SEARCH", "headline": "大白话一搜即出原卡片", "sub": "“上次看的高转化的钩子案例” → 秒定位" }
+        ]
+      },
+      {
+        "stage": "Ending",
+        "label_zh": "收尾引导",
+        "start_sec": 17.0,
+        "end_sec": 21.0,
+        "visual_summary": "整洁看板全景 + 轻量收藏引导",
+        "transcript": "这套极简归档结构图留在后面，懒得手动整理笔记的可以直接照抄。",
+        "structural_role": "给出明确可复制预期，促进收藏",
+        "replaceable_elements": ["结尾福利话术"],
+        "core_skeleton_to_keep": ["整洁成品画面+直接照抄引导"],
+        "shots": [
+          { "dur": 2.0, "type": "metric", "badge": "ZERO FRICTION", "headline": "0 秒手动分类 · 100% 可检索", "sub": "真正用起来的知识库" },
+          { "dur": 2.0, "type": "cta", "badge": "COPY STRUCTURE", "headline": "先收藏，周末 10 分钟搭好", "sub": "支持 Notion / 飞书多维表格" }
+        ]
+      }
+    ],
+    "reusability": {
+      "production_difficulty": "low",
+      "can_render_without_paid_video_model": true,
+      "hypit_template_ready": true,
+      "compliance_notes": ["避免对第三方平台名称做虚假官方背书"]
+    }
+  },
+  {
+    "video_id": "motif_004",
+    "meta": {
+      "title": "开会1小时，AI 10秒拆出责任人待办",
+      "vertical": "AI与效率软件",
+      "source_platform": "xiaohongshu",
+      "source_url": "https://www.xiaohongshu.com/explore/motif_004",
+      "performance_tier": "high",
+      "metrics": { "likes": 14300, "collects": 7900, "comments": 290, "follower_tier": "1w-5w" },
+      "duration_sec": 18.0
+    },
+    "palette": { "bg": "#101614", "accent": "#10B981", "secondary": "#38BDF8", "surface": "#192420" },
+    "visual_blueprint": "terminal_countdown",
+    "observations": {
+      "description": "仅记录客观可验证的视听事实，不包含主观归因",
+      "first_3s_visual": "62分钟音频波形条急速压缩成 4 张带负责人与截止日的待办卡片",
+      "visual_style": ["清爽科技绿", "波形动画", "结构化任务看板"],
+      "audio_facts": {
+        "speech_pace": "fast",
+        "has_voiceover": true,
+        "bgm_tempo": "clean_percussive",
+        "sound_effects": ["录音开始滴声", "任务勾选音效"]
+      },
+      "caption_style": "左侧对齐大号关键词字幕"
+    },
+    "inferences": {
+      "description": "AI 基于客观观察做出的创意推断，均附证据时间戳与置信度",
+      "hook_mechanism": {
+        "type": "悬念倒计时与视觉压缩",
+        "explanation": "把冗长的会议波形 3 秒内可视化折叠为清晰待办卡片，直观传达信息提纯爽感",
+        "evidence_timestamps": ["00:00-00:03"],
+        "confidence": 0.91
+      },
+      "emotional_arc": "开会疲惫 -> 爽感提纯 -> 职场必备收藏",
+      "target_audience": ["产品经理", "项目运营", "互联网实习生"],
+      "performance_hypothesis": "18 秒超短节奏完播率极高，且抓住“结论+责任人+Deadline”而非泛泛纪要的真实刚需",
+      "confidence_overall": 0.87
+    },
+    "narrative_segments": [
+      {
+        "stage": "Hook",
+        "label_zh": "开头抓人",
+        "start_sec": 0.0,
+        "end_sec": 3.0,
+        "visual_summary": "62 分钟会议音频波形瞬间折叠为 4 条带负责人和 DDL 的行动项",
+        "transcript": "开完一小时需求会，我只花 10 秒就把纪要和责任人发进了项目群。",
+        "structural_role": "直击职场高频刚需，制造效率好奇",
+        "replaceable_elements": ["会议类型", "时长对比"],
+        "core_skeleton_to_keep": ["视觉压缩动效", "10秒交付结果前置"],
+        "shots": [
+          { "dur": 1.5, "type": "impact", "badge": "62 MIN → 10 SEC", "headline": "1 小时需求会 → 10 秒出待办", "sub": "结论 · 责任人 · 截止日自动对齐" },
+          { "dur": 1.5, "type": "split", "badge": "DIFF", "headline": "流水账逐字稿 vs 可执行清单", "sub": "谁负责、什么时候交一眼看清" }
+        ]
+      },
+      {
+        "stage": "Context",
+        "label_zh": "铺垫痛点",
+        "start_sec": 3.0,
+        "end_sec": 6.8,
+        "visual_summary": "满屏两万字逐字稿 + 群里互相踢皮球截图示意",
+        "transcript": "普通转写工具吐出两万字流水账，谁答应改什么、有没有风险根本没人看。",
+        "structural_role": "区隔“普通语音转写”与“可执行结构化纪要”",
+        "replaceable_elements": ["具体工作群场景"],
+        "core_skeleton_to_keep": ["痛点具象化（两万字流水账）"],
+        "shots": [
+          { "dur": 1.9, "type": "pain", "badge": "NOISE", "headline": "20,000 字逐字稿没人点开", "sub": "废话连篇，重点淹没在口水话里" },
+          { "dur": 1.9, "type": "pain", "badge": "RISK", "headline": "会后没人认领，上线前才翻车", "sub": "缺 Owner 和 Deadline 等于没开会" }
+        ]
+      },
+      {
+        "stage": "Reveal",
+        "label_zh": "展示主角",
+        "start_sec": 6.8,
+        "end_sec": 14.5,
+        "visual_summary": "展示三栏输出：已拍板决策 / 未决分歧点 / Owner+DDL 行动项",
+        "transcript": "给纪要模板强约束三栏：已拍板结论、待确认分歧、带负责人和日期的 Action Item，还能反查原声秒数。",
+        "structural_role": "输出高含金量结构设计，展示产品专业度",
+        "replaceable_elements": ["三栏具体字段"],
+        "core_skeleton_to_keep": ["三栏卡片逐一亮起", "原声时间戳锚点"],
+        "shots": [
+          { "dur": 2.6, "type": "step", "badge": "BLOCK 01", "headline": "已拍板决策 + 会议时间锚点", "sub": "防止事后口径反复" },
+          { "dur": 2.6, "type": "step", "badge": "BLOCK 02", "headline": "标红未决分歧与阻塞项", "sub": "老板最关心的问题放最前面" },
+          { "dur": 2.5, "type": "result", "badge": "ACTION ITEMS", "headline": "自动拆出 @Owner + DDL 表格", "sub": "一键复制到飞书 / 钉钉群" }
+        ]
+      },
+      {
+        "stage": "Ending",
+        "label_zh": "收尾引导",
+        "start_sec": 14.5,
+        "end_sec": 18.0,
+        "visual_summary": "一页纪要成品预览 + 收藏提示",
+        "transcript": "经常写会议纪要的实习生和 PM，这套三栏指令直接存走。",
+        "structural_role": "精准点名人群收口，提高收藏率",
+        "replaceable_elements": ["人群标签"],
+        "core_skeleton_to_keep": ["精准人群点名 + 短平快收尾"],
+        "shots": [
+          { "dur": 3.5, "type": "cta", "badge": "FOR PM & OPS", "headline": "写纪要不再背锅：存下这套三栏模板", "sub": "决策 · 分歧 · Owner+DDL" }
+        ]
+      }
+    ],
+    "reusability": {
+      "production_difficulty": "low",
+      "can_render_without_paid_video_model": true,
+      "hypit_template_ready": true,
+      "compliance_notes": ["提醒会议录音需经参会人知情同意，涉密信息脱敏处理"]
+    }
+  },
+  {
+    "video_id": "motif_005",
+    "meta": {
+      "title": "别再手写周报了：多渠道数据自动汇总Skill",
+      "vertical": "AI与效率软件",
+      "source_platform": "xiaohongshu",
+      "source_url": "https://www.xiaohongshu.com/explore/motif_005",
+      "performance_tier": "high",
+      "metrics": { "likes": 15100, "collects": 8700, "comments": 356, "follower_tier": "1w-5w" },
+      "duration_sec": 20.0
+    },
+    "palette": { "bg": "#181214", "accent": "#F43F5E", "secondary": "#FBBF24", "surface": "#261B1F" },
+    "visual_blueprint": "command_hook",
+    "observations": {
+      "description": "仅记录客观可验证的视听事实，不包含主观归因",
+      "first_3s_visual": "大号红黑警示条“别再周五手写周报”切入一键运行 Skill 进度条",
+      "visual_style": ["强冲击红黑排版", "命令行进度条", "可视化周报卡片"],
+      "audio_facts": {
+        "speech_pace": "fast",
+        "has_voiceover": true,
+        "bgm_tempo": "energetic_synth",
+        "sound_effects": ["警报停顿音", "完成叮咚声"]
+      },
+      "caption_style": "顶部标题条+底部动态高亮词"
+    },
+    "inferences": {
+      "description": "AI 基于客观观察做出的创意推断，均附证据时间戳与置信度",
+      "hook_mechanism": {
+        "type": "反转命令式钩子",
+        "explanation": "“别再手写周报了”用否定指令打破惯性，叠加具体时间场景“周五18点”瞬间拉满代入感",
+        "evidence_timestamps": ["00:00-00:03"],
+        "confidence": 0.93
+      },
+      "emotional_arc": "反感加班 -> 惊叹封装思路 -> 跃跃欲试",
+      "target_audience": ["广告投放运营", "数据分析实习生", "业务运营"],
+      "performance_hypothesis": "把抽象的“Agent Skill”翻译成打工人秒懂的“周五自动出周报”，大幅降低技术理解门槛",
+      "confidence_overall": 0.89
+    },
+    "narrative_segments": [
+      {
+        "stage": "Hook",
+        "label_zh": "开头抓人",
+        "start_sec": 0.0,
+        "end_sec": 3.0,
+        "visual_summary": "大号命令式标题“别再周五手动拼周报”叠加终端进度条跑到 100%",
+        "transcript": "别再周五六点手动拼周报了，我把自己常用的清洗逻辑封装成了一个 AI Skill。",
+        "structural_role": "用否定指令打断滑动，抛出高好奇心概念（Skill）",
+        "replaceable_elements": ["具体高频重复任务", "工具名"],
+        "core_skeleton_to_keep": ["否定式命令开场", "18:00场景锚点"],
+        "shots": [
+          { "dur": 1.5, "type": "impact", "badge": "FRIDAY 18:00", "headline": "别再手动拼多渠道周报了", "sub": "我把清洗逻辑封装成了 1 个 Skill" },
+          { "dur": 1.5, "type": "split", "badge": "WORKFLOW", "headline": "45分钟重复劳动 → 15秒自动执行", "sub": "字段对齐 · 异常告警 · 周报初稿" }
+        ]
+      },
+      {
+        "stage": "Context",
+        "label_zh": "铺垫痛点",
+        "start_sec": 3.0,
+        "end_sec": 7.5,
+        "visual_summary": "展示多账户导出文件命名混乱、指标口径打架的真实困境",
+        "transcript": "同时盯五个项目、三个后台，每周光是把消耗、曝光、CPA 对齐就要耗掉一小时。",
+        "structural_role": "展示真实业务复杂度，建立可信专业感",
+        "replaceable_elements": ["行业具体指标名"],
+        "core_skeleton_to_keep": ["具体数字（5个项目/3个后台）", "业务术语建立信任"],
+        "shots": [
+          { "dur": 2.2, "type": "pain", "badge": "MULTI-SOURCE", "headline": "3 个投放后台，3 套字段命名", "sub": "视频号 · 朋友圈 · 信息流口径打架" },
+          { "dur": 2.3, "type": "pain", "badge": "REPEAT", "headline": "每周重复同样的机械步骤", "sub": "一不留神小数点错位全盘重来" }
+        ]
+      },
+      {
+        "stage": "Reveal",
+        "label_zh": "展示主角",
+        "start_sec": 7.5,
+        "end_sec": 16.5,
+        "visual_summary": "展示把规则写进 SKILL.md -> 喂入原始表 -> 自动生成清洗结果与归因草稿",
+        "transcript": "把字段映射和口径规则写进 Skill 文件，以后丢进原始表，自动清洗、算环比、顺手标出波动最大的计划。",
+        "structural_role": "展示“规则负责确定性、模型负责总结”的清晰架构",
+        "replaceable_elements": ["具体规则步骤"],
+        "core_skeleton_to_keep": ["规则+AI分工亮点", "结果卡片高光"],
+        "shots": [
+          { "dur": 3.0, "type": "step", "badge": "RULE SPEC", "headline": "口径规则写死进 Skill", "sub": "计算零幻觉 · 每次输出完全稳定" },
+          { "dur": 3.0, "type": "step", "badge": "AUTO RUN", "headline": "丢入原始 CSV 一键批处理", "sub": "自动计算 CTR / CVR / CPA 环比" },
+          { "dur": 3.0, "type": "result", "badge": "OUTPUT", "headline": "规范报表 + 异常复盘要点直出", "sub": "人工只需 2 分钟终审即可发送" }
+        ]
+      },
+      {
+        "stage": "Ending",
+        "label_zh": "收尾引导",
+        "start_sec": 16.5,
+        "end_sec": 20.0,
+        "visual_summary": "准点下班对比卡片 + 收藏引导",
+        "transcript": "封装思路就这三步，常做运营报表的建议先收藏，少加一点班。",
+        "structural_role": "情绪价值收口，拉高点赞与收藏",
+        "replaceable_elements": ["情绪收尾句"],
+        "core_skeleton_to_keep": ["三步回顾 + 情绪共鸣收口"],
+        "shots": [
+          { "dur": 3.5, "type": "cta", "badge": "SHIP ON TIME", "headline": "规则写一次，每周省 1 小时", "sub": "收藏思路 · 封装你的第一个提效 Skill" }
+        ]
+      }
+    ],
+    "reusability": {
+      "production_difficulty": "low",
+      "can_render_without_paid_video_model": true,
+      "hypit_template_ready": true,
+      "compliance_notes": ["演示数据需做脱敏虚构，不得暴露真实客户投放明细"]
+    }
+  },
+  {
+    "video_id": "motif_006",
+    "meta": {
+      "title": "Figma 设计稿 15 秒直出响应式网页",
+      "vertical": "AI与效率软件",
+      "source_platform": "xiaohongshu",
+      "source_url": "https://www.xiaohongshu.com/explore/motif_006",
+      "performance_tier": "high",
+      "metrics": { "likes": 11900, "collects": 6100, "comments": 248, "follower_tier": "1w-5w" },
+      "duration_sec": 19.0
+    },
+    "palette": { "bg": "#111113", "accent": "#8B5CF6", "secondary": "#EC4899", "surface": "#1B1B20" },
+    "visual_blueprint": "result_first",
+    "observations": {
+      "description": "仅记录客观可验证的视听事实，不包含主观归因",
+      "first_3s_visual": "首帧直接展示高审美网页流畅交互动效，随后拉远露出 Figma 画板源图",
+      "visual_style": ["高质感暗色画廊", "丝滑视口缩放", "设计令牌色块条"],
+      "audio_facts": {
+        "speech_pace": "medium_fast",
+        "has_voiceover": true,
+        "bgm_tempo": "modern_future_bass",
+        "sound_effects": ["镜头缩放声", "UI点击反馈声"]
+      },
+      "caption_style": "极简细体底部居中字幕"
+    },
+    "inferences": {
+      "description": "AI 基于客观观察做出的创意推断，均附证据时间戳与置信度",
+      "hook_mechanism": {
+        "type": "结果前置视觉冲击",
+        "explanation": "直接用最终惊艳网页成品当首帧，先建立审美信任再揭秘低门槛流程",
+        "evidence_timestamps": ["00:00-00:03"],
+        "confidence": 0.90
+      },
+      "emotional_arc": "视觉惊艳 -> 原来这么简单 -> 收藏复刻",
+      "target_audience": ["独立开发者", "UI/UX 设计师", "AI 产品经理"],
+      "performance_hypothesis": "高颜值结果前置本身即是最强钩子，同时点出“先锁 Design Token 再生成”的关键防翻车细节",
+      "confidence_overall": 0.86
+    },
+    "narrative_segments": [
+      {
+        "stage": "Hook",
+        "label_zh": "开头抓人",
+        "start_sec": 0.0,
+        "end_sec": 3.0,
+        "visual_summary": "高颜值作品集网页成品满屏展示，标出“15秒从设计稿直出”",
+        "transcript": "这个带微交互的响应式作品集网站，从设计稿到可运行代码只花了 15 秒。",
+        "structural_role": "用高审美成品直接锚定注意力",
+        "replaceable_elements": ["展示的成品案例"],
+        "core_skeleton_to_keep": ["成品首帧直出", "具体耗时数字"],
+        "shots": [
+          { "dur": 1.6, "type": "result", "badge": "LIVE PREVIEW", "headline": "从静态画板 → 响应式可交互网页", "sub": "桌面端 & 移动端自动适配" },
+          { "dur": 1.4, "type": "impact", "badge": "15 SEC", "headline": "不再手调 300 行 CSS 间距", "sub": "零像素偏差还原秘诀" }
+        ]
+      },
+      {
+        "stage": "Context",
+        "label_zh": "铺垫痛点",
+        "start_sec": 3.0,
+        "end_sec": 7.0,
+        "visual_summary": "展示直接截图让 AI 写代码出现的紫黑渐变廉价风与错位排版",
+        "transcript": "很多人直接扔截图给 AI 写前端，出来的总是廉价黑紫渐变，字体和留白全变形。",
+        "structural_role": "指出“截图直出丑陋”的普遍共鸣痛点",
+        "replaceable_elements": ["常见翻车样式"],
+        "core_skeleton_to_keep": ["审美对比反差", "点破 AI 默认模板病"],
+        "shots": [
+          { "dur": 2.0, "type": "pain", "badge": "AI SLOP", "headline": "直接扔图 = 千篇一律廉价模板", "sub": "间距塌陷 · 配色生硬 · 移动端溢出" },
+          { "dur": 2.0, "type": "pain", "badge": "MISSING TOKEN", "headline": "缺了设计令牌，AI 只能靠猜", "sub": "字号、色值、圆角全失真" }
+        ]
+      },
+      {
+        "stage": "Reveal",
+        "label_zh": "展示主角",
+        "start_sec": 7.0,
+        "end_sec": 15.5,
+        "visual_summary": "演示通过 MCP 抽取 Design Token -> 指定网格布局 -> 实时浏览器预览验收",
+        "transcript": "正确做法是先抽色值、字体和间距 Token，再约束网格与响应式断点，最后跑一遍真实截图验收。",
+        "structural_role": "给出可直接落地的三步高质量前端工作流",
+        "replaceable_elements": ["具体工具链"],
+        "core_skeleton_to_keep": ["Token先行 + 约束网格 + 视觉验收"],
+        "shots": [
+          { "dur": 2.8, "type": "step", "badge": "01 TOKENS", "headline": "先锁色盘、字体与 8px 间距规范", "sub": "拒绝 AI 自由发挥配色" },
+          { "dur": 2.8, "type": "step", "badge": "02 GRID", "headline": "声明容器查询与 CSS Grid 骨架", "sub": "桌面/移动一套语义结构自适应" },
+          { "dur": 2.9, "type": "result", "badge": "03 VERIFY", "headline": "还原度拉满 · Lighthouse 98+", "sub": "可直接部署上线写进作品集" }
+        ]
+      },
+      {
+        "stage": "Ending",
+        "label_zh": "收尾引导",
+        "start_sec": 15.5,
+        "end_sec": 19.0,
+        "visual_summary": "Token 规范清单卡片 + 收藏引导",
+        "transcript": "做个人作品集或 AI Demo 的，这套防丑清单可以先收藏。",
+        "structural_role": "锚定精准使用场景（作品集/Demo），促发收藏",
+        "replaceable_elements": ["适用场景"],
+        "core_skeleton_to_keep": ["清单化收口+收藏指令"],
+        "shots": [
+          { "dur": 3.5, "type": "cta", "badge": "DESIGN CHECKLIST", "headline": "防 AI 廉价风三步清单，先存再做", "sub": "Token 锁定 · 网格骨架 · 实机验收" }
+        ]
+      }
+    ],
+    "reusability": {
+      "production_difficulty": "low",
+      "can_render_without_paid_video_model": true,
+      "hypit_template_ready": true,
+      "compliance_notes": ["演示设计稿需使用原创或开源授权界面"]
+    }
+  },
+  {
+    "video_id": "motif_007",
+    "meta": {
+      "title": "5 款学生党免费笔记软件横向对比",
+      "vertical": "AI与效率软件",
+      "source_platform": "xiaohongshu",
+      "source_url": "https://www.xiaohongshu.com/explore/motif_007",
+      "performance_tier": "medium",
+      "metrics": { "likes": 1840, "collects": 920, "comments": 64, "follower_tier": "1w-5w" },
+      "duration_sec": 25.0
+    },
+    "palette": { "bg": "#1B1E23", "accent": "#64748B", "secondary": "#94A3B8", "surface": "#252930" },
+    "visual_blueprint": "flat_listicle",
+    "observations": {
+      "description": "仅记录客观可验证的视听事实，不包含主观归因",
+      "first_3s_visual": "居中文字封面“5款笔记软件测评”停留 3.8 秒后切入软件图标列表",
+      "visual_style": ["常规深灰卡片", "列表平铺", "静态文字为主"],
+      "audio_facts": {
+        "speech_pace": "medium",
+        "has_voiceover": true,
+        "bgm_tempo": "steady_acoustic",
+        "sound_effects": ["无明显转场音效"]
+      },
+      "caption_style": "固定底部小号白字字幕"
+    },
+    "inferences": {
+      "description": "AI 基于客观观察做出的创意推断，均附证据时间戳与置信度",
+      "hook_mechanism": {
+        "type": "常规清单盘点",
+        "explanation": "标题明确但前 3 秒缺乏视觉冲突与明确结论，属于中规中矩的工具合集开场",
+        "evidence_timestamps": ["00:00-00:04"],
+        "confidence": 0.85
+      },
+      "emotional_arc": "平淡浏览 -> 获取基础信息 -> 部分收藏备选",
+      "target_audience": ["大学生", "考研备考党"],
+      "performance_hypothesis": "内容具备实用性因此有稳定基础收藏，但开头节奏偏慢、5 款产品平均分配时长导致记忆点分散",
+      "confidence_overall": 0.82
+    },
+    "narrative_segments": [
+      {
+        "stage": "Hook",
+        "label_zh": "开头抓人",
+        "start_sec": 0.0,
+        "end_sec": 4.2,
+        "visual_summary": "纯文字封面卡片停留超过 4 秒，介绍本期主题为 5 款笔记软件对比",
+        "transcript": "哈喽大家好，今天给大家横向对比五款我平时常用的免费笔记软件。",
+        "structural_role": "交代主题，但问候语拉长了前 3 秒留存成本",
+        "replaceable_elements": ["问候语", "软件数量"],
+        "core_skeleton_to_keep": ["明确受众标签（学生党免费）"],
+        "shots": [
+          { "dur": 4.2, "type": "flat", "badge": "LISTICLE", "headline": "5 款学生党常用免费笔记软件对比", "sub": "哈喽大家好，今天来做一期横向测评" }
+        ]
+      },
+      {
+        "stage": "Context",
+        "label_zh": "铺垫痛点",
+        "start_sec": 4.2,
+        "end_sec": 9.5,
+        "visual_summary": "依次列出 5 个软件名字与免费容量限制，节奏平缓",
+        "transcript": "平时上课记笔记、整理复习资料，选错软件后面迁移起来会非常麻烦。",
+        "structural_role": "简述选型背景，但缺少具体踩坑画面",
+        "replaceable_elements": ["选型维度"],
+        "core_skeleton_to_keep": ["迁移成本痛点提醒"],
+        "shots": [
+          { "dur": 5.3, "type": "flat", "badge": "CRITERIA", "headline": "对比维度：同步速度 · 导出 · 免费额度", "sub": "Notion / Obsidian / 思源 / 语雀 / 飞书" }
+        ]
+      },
+      {
+        "stage": "Reveal",
+        "label_zh": "展示主角",
+        "start_sec": 9.5,
+        "end_sec": 20.5,
+        "visual_summary": "逐一朗读 5 款软件优缺点文字卡片，镜头切换间隔 3.5-4 秒",
+        "transcript": "第一款功能全但加载慢，第二款离线快但上手有门槛，第三款适合团队协作，第四五款偏文档管理。",
+        "structural_role": "逐项平铺信息，缺少按人群的一句话拍板结论",
+        "replaceable_elements": ["具体软件评价"],
+        "core_skeleton_to_keep": ["核心优缺点对照表"],
+        "shots": [
+          { "dur": 3.7, "type": "step", "badge": "APP 01-02", "headline": "Notion 模板多 · Obsidian 本地快", "sub": "按云端 vs 本地偏好选择" },
+          { "dur": 3.7, "type": "step", "badge": "APP 03-04", "headline": "思源块引用强 · 语雀文档体验稳", "sub": "均提供基础免费空间" },
+          { "dur": 3.6, "type": "step", "badge": "APP 05", "headline": "飞书文档适合小组作业协作", "sub": "评论与多维表格方便" }
+        ]
+      },
+      {
+        "stage": "Ending",
+        "label_zh": "收尾引导",
+        "start_sec": 20.5,
+        "end_sec": 25.0,
+        "visual_summary": "总结文字页提示评论区交流",
+        "transcript": "以上就是五款软件的简单对比，你平时最常用哪一款，欢迎评论区聊聊。",
+        "structural_role": "常规互动收口",
+        "replaceable_elements": ["互动问题"],
+        "core_skeleton_to_keep": ["评论区提问促互动"],
+        "shots": [
+          { "dur": 4.5, "type": "cta", "badge": "SUMMARY", "headline": "按自己的场景挑 1 款用熟即可", "sub": "你平时在用哪款？评论区聊聊" }
+        ]
+      }
+    ],
+    "reusability": {
+      "production_difficulty": "low",
+      "can_render_without_paid_video_model": true,
+      "hypit_template_ready": false,
+      "compliance_notes": ["如对比升级为“前3秒直接给最终选型矩阵”，可显著提升表现"]
+    }
+  },
+  {
+    "video_id": "motif_008",
+    "meta": {
+      "title": "我的 Mac 效率快捷键日常分享",
+      "vertical": "AI与效率软件",
+      "source_platform": "xiaohongshu",
+      "source_url": "https://www.xiaohongshu.com/explore/motif_008",
+      "performance_tier": "medium",
+      "metrics": { "likes": 1420, "collects": 680, "comments": 41, "follower_tier": "1w-5w" },
+      "duration_sec": 23.0
+    },
+    "palette": { "bg": "#1A1C1E", "accent": "#60A5FA", "secondary": "#A78BFA", "surface": "#23262A" },
+    "visual_blueprint": "steady_demo",
+    "observations": {
+      "description": "仅记录客观可验证的视听事实，不包含主观归因",
+      "first_3s_visual": "简洁桌面壁纸叠加“Mac 快捷键分享”标题，无强烈前后效率对照",
+      "visual_style": ["极简灰蓝桌面", "键帽图标卡片", "中速平滑切换"],
+      "audio_facts": {
+        "speech_pace": "medium",
+        "has_voiceover": true,
+        "bgm_tempo": "soft_piano",
+        "sound_effects": ["轻微按键声"]
+      },
+      "caption_style": "简洁无框单行字幕"
+    },
+    "inferences": {
+      "description": "AI 基于客观观察做出的创意推断，均附证据时间戳与置信度",
+      "hook_mechanism": {
+        "type": "温和自述开场",
+        "explanation": "以“日常分享”切入，观感舒适但缺乏稀缺感与时间节省量化冲击",
+        "evidence_timestamps": ["00:00-00:04"],
+        "confidence": 0.84
+      },
+      "emotional_arc": "轻松观看 -> 记住一两个键 -> 平静划走",
+      "target_audience": ["Mac 新手", "白领办公族"],
+      "performance_hypothesis": "内容通用但同类同质化较高，缺少“冷门神级组合”或直观提速对比，导致转发和爆发力受限",
+      "confidence_overall": 0.81
+    },
+    "narrative_segments": [
+      {
+        "stage": "Hook",
+        "label_zh": "开头抓人",
+        "start_sec": 0.0,
+        "end_sec": 4.0,
+        "visual_summary": "Mac 桌面背景配居中键帽图标，平缓开场",
+        "transcript": "用 Mac 三年，今天分享几个我每天都会按到的小快捷键。",
+        "structural_role": "温和引入主题，情绪张力中等",
+        "replaceable_elements": ["设备名", "使用年限"],
+        "core_skeleton_to_keep": ["高频使用背书"],
+        "shots": [
+          { "dur": 4.0, "type": "flat", "badge": "MAC TIPS", "headline": "用 Mac 三年最常用的快捷键分享", "sub": "减少鼠标来回点选的小习惯" }
+        ]
+      },
+      {
+        "stage": "Context",
+        "label_zh": "铺垫痛点",
+        "start_sec": 4.0,
+        "end_sec": 8.5,
+        "visual_summary": "展示窗口杂乱切屏场景",
+        "transcript": "平时写文档同时开十几个窗口，光用鼠标找应用确实挺费劲的。",
+        "structural_role": "补充日常场景，冲突感偏弱",
+        "replaceable_elements": ["具体办公场景"],
+        "core_skeleton_to_keep": ["多窗口切换痛点"],
+        "shots": [
+          { "dur": 4.5, "type": "flat", "badge": "SCENE", "headline": "窗口一多，鼠标找半天", "sub": "几个原生组合键就能顺手很多" }
+        ]
+      },
+      {
+        "stage": "Reveal",
+        "label_zh": "展示主角",
+        "start_sec": 8.5,
+        "end_sec": 19.0,
+        "visual_summary": "按顺序展示 3 组键帽卡片：Spotlight、截屏选区、窗口快速隐藏",
+        "transcript": "第一个 Command+Space 秒搜文件，第二个 Shift+Command+4 区域截屏，第三个 Command+H 瞬间隐藏当前窗口。",
+        "structural_role": "清晰演示功能，但均为较常见基础键",
+        "replaceable_elements": ["具体快捷键组合"],
+        "core_skeleton_to_keep": ["键帽可视化高亮"],
+        "shots": [
+          { "dur": 3.5, "type": "step", "badge": "KEY 01", "headline": "⌘ + Space · 全局秒搜应用与计算", "sub": "不用再回桌面翻图标" },
+          { "dur": 3.5, "type": "step", "badge": "KEY 02", "headline": "⇧ + ⌘ + 4 · 精准框选截图", "sub": "按住 Space 还能直接抓整窗" },
+          { "dur": 3.5, "type": "step", "badge": "KEY 03", "headline": "⌘ + H · 一秒隐藏当前应用", "sub": "切回主工作区更清爽" }
+        ]
+      },
+      {
+        "stage": "Ending",
+        "label_zh": "收尾引导",
+        "start_sec": 19.0,
+        "end_sec": 23.0,
+        "visual_summary": "三组快捷键汇总小卡片",
+        "transcript": "刚换 Mac 的朋友可以记一下，下次再分享进阶效率工具。",
+        "structural_role": "礼貌收尾，行动号召偏弱",
+        "replaceable_elements": ["下期预告"],
+        "core_skeleton_to_keep": ["一屏汇总卡片"],
+        "shots": [
+          { "dur": 4.0, "type": "cta", "badge": "RECAP", "headline": "⌘Space · ⇧⌘4 · ⌘H", "sub": "刚换 Mac 可以顺手记住" }
+        ]
+      }
+    ],
+    "reusability": {
+      "production_difficulty": "low",
+      "can_render_without_paid_video_model": true,
+      "hypit_template_ready": false,
+      "compliance_notes": ["建议重构 Hook 为“冷门效率翻倍对比”以提升首 3 秒完播"]
+    }
+  },
+  {
+    "video_id": "motif_009",
+    "meta": {
+      "title": "用 AI 润色英文邮件的 3 个提示词模板",
+      "vertical": "AI与效率软件",
+      "source_platform": "xiaohongshu",
+      "source_url": "https://www.xiaohongshu.com/explore/motif_009",
+      "performance_tier": "medium",
+      "metrics": { "likes": 2150, "collects": 1340, "comments": 58, "follower_tier": "1w-5w" },
+      "duration_sec": 21.0
+    },
+    "palette": { "bg": "#151922", "accent": "#0EA5E9", "secondary": "#38BDF8", "surface": "#1F2633" },
+    "visual_blueprint": "prompt_cards",
+    "observations": {
+      "description": "仅记录客观可验证的视听事实，不包含主观归因",
+      "first_3s_visual": "静态深蓝标题卡“3个英文邮件润色 Prompt”，无邮件改写前后直观对比",
+      "visual_style": ["代码文本框", "深蓝商务风", "中速翻页"],
+      "audio_facts": {
+        "speech_pace": "medium",
+        "has_voiceover": true,
+        "bgm_tempo": "calm_lofi",
+        "sound_effects": ["无明显音效"]
+      },
+      "caption_style": "常规底部居中字幕"
+    },
+    "inferences": {
+      "description": "AI 基于客观观察做出的创意推断，均附证据时间戳与置信度",
+      "hook_mechanism": {
+        "type": "干货标题卡直出",
+        "explanation": "工具属性明确、收藏转化较好，但视觉呈现单一（纯文本翻页），点赞和传播意愿平平",
+        "evidence_timestamps": ["00:00-00:03"],
+        "confidence": 0.86
+      },
+      "emotional_arc": "有用工具感 -> 截屏保存 -> 缺少情绪惊喜",
+      "target_audience": ["外企职场人", "留学生", "出海业务运营"],
+      "performance_hypothesis": "收赞比高（62%）说明需求真实，但因未在首 3 秒展示“中式尬译 vs 地道商务表达”的强对比，未能破圈",
+      "confidence_overall": 0.85
+    },
+    "narrative_segments": [
+      {
+        "stage": "Hook",
+        "label_zh": "开头抓人",
+        "start_sec": 0.0,
+        "end_sec": 3.5,
+        "visual_summary": "深蓝标题卡片直接展示“3 个英文邮件润色提示词”",
+        "transcript": "写英文商务邮件总觉得语气太生硬？分享三个直接能复制的润色提示词。",
+        "structural_role": "直给工具价值，但画面缺少可视化反差",
+        "replaceable_elements": ["邮件场景"],
+        "core_skeleton_to_keep": ["直接可复制的实用承诺"],
+        "shots": [
+          { "dur": 3.5, "type": "flat", "badge": "PROMPT PACK", "headline": "3 个英文邮件 AI 润色提示词", "sub": "告别生硬直译 · 直接复制使用" }
+        ]
+      },
+      {
+        "stage": "Context",
+        "label_zh": "铺垫痛点",
+        "start_sec": 3.5,
+        "end_sec": 7.5,
+        "visual_summary": "文字说明“直接说帮我润色容易写得太客套像机器人”",
+        "transcript": "直接发一句帮我润色，模型往往会塞满假大空的套话，老外一眼就能看出来。",
+        "structural_role": "指出通用提示词弊端，切入模板必要性",
+        "replaceable_elements": ["AI 常见腔调问题"],
+        "core_skeleton_to_keep": ["去 AI 味痛点"],
+        "shots": [
+          { "dur": 4.0, "type": "pain", "badge": "AI TONE", "headline": "直接让 AI 润色 = 满屏机器人套话", "sub": "Hope this email finds you well..." }
+        ]
+      },
+      {
+        "stage": "Reveal",
+        "label_zh": "展示主角",
+        "start_sec": 7.5,
+        "end_sec": 17.5,
+        "visual_summary": "依次展示催进度、礼貌婉拒、对齐会议 3 张提示词卡片",
+        "transcript": "第一个限定语气简洁直接用于催进度，第二个保留礼貌缓冲用于婉拒，第三个输出三段式要点总结。",
+        "structural_role": "分场景给干货模板",
+        "replaceable_elements": ["三个具体场景"],
+        "core_skeleton_to_keep": ["场景化语气约束公式"],
+        "shots": [
+          { "dur": 3.3, "type": "step", "badge": "PROMPT 01", "headline": "催进度：Concise + Action-oriented", "sub": "限制 80 词以内，避免被动攻击" },
+          { "dur": 3.3, "type": "step", "badge": "PROMPT 02", "headline": "礼貌婉拒：Empathetic + Firm", "sub": "先肯定再给替代方案" },
+          { "dur": 3.4, "type": "step", "badge": "PROMPT 03", "headline": "会后对齐：Bullet Summary + Next Step", "sub": "结论前置，降低对方阅读成本" }
+        ]
+      },
+      {
+        "stage": "Ending",
+        "label_zh": "收尾引导",
+        "start_sec": 17.5,
+        "end_sec": 21.0,
+        "visual_summary": "提示截屏保存",
+        "transcript": "需要的可以直接截屏存一下，发邮件前贴进去就行。",
+        "structural_role": "实用型保存引导",
+        "replaceable_elements": ["保存动作"],
+        "core_skeleton_to_keep": ["截屏即用收尾"],
+        "shots": [
+          { "dur": 3.5, "type": "cta", "badge": "SCREENSHOT", "headline": "截屏收藏，下次发英文邮件直接套", "sub": "限定语气 + 词数上限最关键" }
+        ]
+      }
+    ],
+    "reusability": {
+      "production_difficulty": "low",
+      "can_render_without_paid_video_model": true,
+      "hypit_template_ready": true,
+      "compliance_notes": ["若将首镜改为 Before/After 红绿 Diff 对比，可升级为高表现结构"]
+    }
+  },
+  {
+    "video_id": "motif_010",
+    "meta": {
+      "title": "Obsidian 双链笔记入门配置指南",
+      "vertical": "AI与效率软件",
+      "source_platform": "xiaohongshu",
+      "source_url": "https://www.xiaohongshu.com/explore/motif_010",
+      "performance_tier": "medium",
+      "metrics": { "likes": 1240, "collects": 890, "comments": 52, "follower_tier": "1w-5w" },
+      "duration_sec": 26.0
+    },
+    "palette": { "bg": "#181520", "accent": "#A855F7", "secondary": "#C084FC", "surface": "#241F30" },
+    "visual_blueprint": "tutorial_toc",
+    "observations": {
+      "description": "仅记录客观可验证的视听事实，不包含主观归因",
+      "first_3s_visual": "目录列表页展示“一、建库 二、装插件 三、写双链”，信息偏多",
+      "visual_style": ["紫色笔记暗色风", "目录清单", "较长单镜讲解"],
+      "audio_facts": {
+        "speech_pace": "medium_slow",
+        "has_voiceover": true,
+        "bgm_tempo": "ambient_minimal",
+        "sound_effects": ["无"]
+      },
+      "caption_style": "标准双行底部字幕"
+    },
+    "inferences": {
+      "description": "AI 基于客观观察做出的创意推断，均附证据时间戳与置信度",
+      "hook_mechanism": {
+        "type": "教程目录开场",
+        "explanation": "适合已经决定学习该软件的精准搜索流量，但对信息流冷启动用户缺少“为什么现在要学”的钩子",
+        "evidence_timestamps": ["00:00-00:05"],
+        "confidence": 0.87
+      },
+      "emotional_arc": "有点复杂 -> 收藏以后再看 -> 转化延迟",
+      "target_audience": ["重度知识管理用户", "理工科学生"],
+      "performance_hypothesis": "高收赞比（71%）印证强教程收藏属性，但 5 秒目录铺垫导致自然推荐流失较高",
+      "confidence_overall": 0.83
+    },
+    "narrative_segments": [
+      {
+        "stage": "Hook",
+        "label_zh": "开头抓人",
+        "start_sec": 0.0,
+        "end_sec": 4.8,
+        "visual_summary": "目录卡片列出三个入门配置步骤，停留近 5 秒",
+        "transcript": "很多新手下载 Obsidian 打开一脸懵，这期带你从零配好最基础的双链库。",
+        "structural_role": "面向明确搜索意向用户，冷启动拉新力一般",
+        "replaceable_elements": ["软件名"],
+        "core_skeleton_to_keep": ["解决新手劝退门槛"],
+        "shots": [
+          { "dur": 4.8, "type": "flat", "badge": "GUIDE 101", "headline": "Obsidian 新手从零配置双链指南", "sub": "1. 建库结构  2. 必装插件  3. 双链规范" }
+        ]
+      },
+      {
+        "stage": "Context",
+        "label_zh": "铺垫痛点",
+        "start_sec": 4.8,
+        "end_sec": 10.2,
+        "visual_summary": "说明一上来装 30 个插件容易把笔记软件折腾成玩具",
+        "transcript": "新手最容易犯的错是一上来猛装二三十个主题和插件，结果正经笔记一篇没写。",
+        "structural_role": "给出中肯避坑提醒",
+        "replaceable_elements": ["常见过度配置陷阱"],
+        "core_skeleton_to_keep": ["反过度折腾原则"],
+        "shots": [
+          { "dur": 5.4, "type": "pain", "badge": "TRAP", "headline": "装了 30 个插件，笔记只写了 2 篇", "sub": "极简起步才能坚持用下去" }
+        ]
+      },
+      {
+        "stage": "Reveal",
+        "label_zh": "展示主角",
+        "start_sec": 10.2,
+        "end_sec": 21.5,
+        "visual_summary": "分三段讲解 PARA 目录、3 个基础插件与 `[[]]` 双链用法",
+        "transcript": "只需要建四个基础文件夹，装好日历、模板和大纲三个插件，写笔记时用双中括号把相关概念连起来即可。",
+        "structural_role": "给出一套克制的入门最小配置",
+        "replaceable_elements": ["目录方法", "推荐插件"],
+        "core_skeleton_to_keep": ["最小可用配置（MVP）"],
+        "shots": [
+          { "dur": 3.8, "type": "step", "badge": "PART 01", "headline": "只建 4 个目录：Inbox / Projects / Areas / Archive", "sub": "结构扁平不迷路" },
+          { "dur": 3.8, "type": "step", "badge": "PART 02", "headline": "初期只装 3 个核心插件", "sub": "Calendar · Templater · Dataview" },
+          { "dur": 3.7, "type": "step", "badge": "PART 03", "headline": "用 [[双中括号]] 建立跨笔记关联", "sub": "知识图谱自然生长" }
+        ]
+      },
+      {
+        "stage": "Ending",
+        "label_zh": "收尾引导",
+        "start_sec": 21.5,
+        "end_sec": 26.0,
+        "visual_summary": "配置清单卡片与关注提示",
+        "transcript": "先把基础跑顺再慢慢加插件，需要目录结构图的可以点赞收藏。",
+        "structural_role": "常规收藏收尾",
+        "replaceable_elements": ["附件资源"],
+        "core_skeleton_to_keep": ["先跑顺再扩展原则"],
+        "shots": [
+          { "dur": 4.5, "type": "cta", "badge": "SAVE GUIDE", "headline": "先收藏，照着 10 分钟搭好最小知识库", "sub": "别在插件里消耗创作精力" }
+        ]
+      }
+    ],
+    "reusability": {
+      "production_difficulty": "medium",
+      "can_render_without_paid_video_model": true,
+      "hypit_template_ready": false,
+      "compliance_notes": ["教程类建议拆成“20秒解决单一痛点”提升公域推荐率"]
+    }
+  },
+  {
+    "video_id": "motif_011",
+    "meta": {
+      "title": "把日程表同步到日历组件的周末折腾记录",
+      "vertical": "AI与效率软件",
+      "source_platform": "xiaohongshu",
+      "source_url": "https://www.xiaohongshu.com/explore/motif_011",
+      "performance_tier": "medium",
+      "metrics": { "likes": 960, "collects": 410, "comments": 35, "follower_tier": "1w-5w" },
+      "duration_sec": 22.0
+    },
+    "palette": { "bg": "#1F1D1A", "accent": "#EAB308", "secondary": "#FB923C", "surface": "#2A2723" },
+    "visual_blueprint": "aesthetic_vlog",
+    "observations": {
+      "description": "仅记录客观可验证的视听事实，不包含主观归因",
+      "first_3s_visual": "暖色调咖啡与桌面氛围卡，第 8.5 秒才首次出现核心日程同步结果",
+      "visual_style": ["暖棕胶片氛围", "慢节奏渐变", "杂志感小字"],
+      "audio_facts": {
+        "speech_pace": "slow",
+        "has_voiceover": true,
+        "bgm_tempo": "chill_jazz",
+        "sound_effects": ["无"]
+      },
+      "caption_style": "极细文艺感字幕"
+    },
+    "inferences": {
+      "description": "AI 基于客观观察做出的创意推断，均附证据时间戳与置信度",
+      "hook_mechanism": {
+        "type": "Vlog 风格慢开场",
+        "explanation": "审美氛围好，但前 8 秒都在做情绪铺垫，效率软件类受众容易在看到核心收益前划走",
+        "evidence_timestamps": ["00:00-00:08"],
+        "confidence": 0.89
+      },
+      "emotional_arc": "画面舒服 -> 略显拖沓 -> 看到成果小惊喜",
+      "target_audience": ["桌搭爱好者", "极简生活群体"],
+      "performance_hypothesis": "典型的“高审美、低效率钩子”中游样本——把第 9 秒的成品倒装到第 1 秒即可显著拉升数据",
+      "confidence_overall": 0.87
+    },
+    "narrative_segments": [
+      {
+        "stage": "Hook",
+        "label_zh": "开头抓人",
+        "start_sec": 0.0,
+        "end_sec": 4.5,
+        "visual_summary": "周末午后暖棕氛围卡片与“折腾日程同步”小标题",
+        "transcript": "周末下午泡了杯咖啡，决定把拖了很久的桌面日历和待办重新打通一下。",
+        "structural_role": "生活流氛围引入，信息释放极慢",
+        "replaceable_elements": ["周末氛围画面"],
+        "core_skeleton_to_keep": ["高质感暖棕视觉调性"],
+        "shots": [
+          { "dur": 4.5, "type": "flat", "badge": "WEEKEND LOG", "headline": "周末折腾记录：重新梳理我的日程系统", "sub": "喝杯咖啡，给手机和电脑桌面减负" }
+        ]
+      },
+      {
+        "stage": "Context",
+        "label_zh": "铺垫痛点",
+        "start_sec": 4.5,
+        "end_sec": 9.0,
+        "visual_summary": "慢速展示待办软件和系统日历割裂的示意图",
+        "transcript": "之前待办记在一个软件、日程在另一个日历，老是顾此失彼漏掉安排。",
+        "structural_role": "第 5 秒才交代痛点，节奏偏迟",
+        "replaceable_elements": ["割裂的两个工具"],
+        "core_skeleton_to_keep": ["日程与待办割裂痛点"],
+        "shots": [
+          { "dur": 4.5, "type": "flat", "badge": "PROBLEM", "headline": "待办在 App 里，时间在日历里", "sub": "两个视图割裂导致经常忘事" }
+        ]
+      },
+      {
+        "stage": "Reveal",
+        "label_zh": "展示主角",
+        "start_sec": 9.0,
+        "end_sec": 18.0,
+        "visual_summary": "展示开启 CalDAV 双向同步后的整洁桌面小组件效果",
+        "transcript": "用 CalDAV 订阅打通后，任务加上时间块就会自动出现在桌面日历组件上，完成自动划掉。",
+        "structural_role": "展示核心解法与高颜值桌面成品",
+        "replaceable_elements": ["同步协议/具体软件"],
+        "core_skeleton_to_keep": ["最终高颜值小组件画面"],
+        "shots": [
+          { "dur": 4.5, "type": "step", "badge": "SYNC", "headline": "开启 CalDAV 双向日历订阅", "sub": "一次配置，多端静默同步" },
+          { "dur": 4.5, "type": "result", "badge": "DESKTOP", "headline": "抬眼即见今日时间块", "sub": "极简暖色桌面组件一览" }
+        ]
+      },
+      {
+        "stage": "Ending",
+        "label_zh": "收尾引导",
+        "start_sec": 18.0,
+        "end_sec": 22.0,
+        "visual_summary": "淡出收尾卡片",
+        "transcript": "整理完心情舒畅多了，祝大家新的一周也井井有条。",
+        "structural_role": "情绪祝福收尾，无明确互动/收藏指令",
+        "replaceable_elements": ["结束语"],
+        "core_skeleton_to_keep": ["舒适松弛感基调"],
+        "shots": [
+          { "dur": 4.0, "type": "cta", "badge": "HAVE A GOOD WEEK", "headline": "给新的一周留出清晰的留白", "sub": "Weekend Desk Setup · 011" }
+        ]
+      }
+    ],
+    "reusability": {
+      "production_difficulty": "low",
+      "can_render_without_paid_video_model": true,
+      "hypit_template_ready": false,
+      "compliance_notes": ["对照样本价值：证明“仅有审美没有前 3 秒钩子”难以突破中游流量池"]
+    }
+  },
+  {
+    "video_id": "motif_012",
+    "meta": {
+      "title": "全新 AI 办公套件 V3.2 完整功能参数介绍",
+      "vertical": "AI与效率软件",
+      "source_platform": "xiaohongshu",
+      "source_url": "https://www.xiaohongshu.com/explore/motif_012",
+      "performance_tier": "low",
+      "metrics": { "likes": 142, "collects": 38, "comments": 7, "follower_tier": "1w-5w" },
+      "duration_sec": 24.0
+    },
+    "palette": { "bg": "#1E2228", "accent": "#6B7280", "secondary": "#9CA3AF", "surface": "#282D35" },
+    "visual_blueprint": "corporate_manual",
+    "observations": {
+      "description": "仅记录客观可验证的视听事实，不包含主观归因",
+      "first_3s_visual": "单色品牌 Logo 与版本号“V3.2 正式发布”静态停留 6 秒",
+      "visual_style": ["说明书灰白排版", "密集参数列表", "极慢切镜（仅3镜）"],
+      "audio_facts": {
+        "speech_pace": "slow",
+        "has_voiceover": true,
+        "bgm_tempo": "generic_corporate",
+        "sound_effects": ["无"]
+      },
+      "caption_style": "小号密集段落字幕"
+    },
+    "inferences": {
+      "description": "AI 基于客观观察做出的创意推断，均附证据时间戳与置信度",
+      "hook_mechanism": {
+        "type": "品牌 Logo 慢淡入（无钩子）",
+        "explanation": "前 6 秒完全是自我中心的版本号播报，没有面向用户的任何痛点或收益承诺",
+        "evidence_timestamps": ["00:00-00:06"],
+        "confidence": 0.95
+      },
+      "emotional_arc": "广告感警觉 -> 枯燥参数轰炸 -> 迅速划走",
+      "target_audience": ["模糊泛人群（未聚焦）"],
+      "performance_hypothesis": "典型低表现反面样本：平均单镜 8 秒 + 说明书式罗列参数 + 无用户场景，导致 3 秒完播率极低",
+      "confidence_overall": 0.92
+    },
+    "narrative_segments": [
+      {
+        "stage": "Hook",
+        "label_zh": "开头抓人",
+        "start_sec": 0.0,
+        "end_sec": 6.0,
+        "visual_summary": "品牌版本号 V3.2 静态标题页停留整整 6 秒",
+        "transcript": "欢迎收看本期产品更新公告，我们的智能办公套件 V3.2 版本今日正式上线。",
+        "structural_role": "低效公告式开场，极易触发用户广告划走反射",
+        "replaceable_elements": ["品牌公告开场（建议彻底删除重构）"],
+        "core_skeleton_to_keep": ["仅保留核心更新事实，结构需推倒重来"],
+        "shots": [
+          { "dur": 6.0, "type": "flat", "badge": "RELEASE V3.2", "headline": "智能办公套件 V3.2 正式发布公告", "sub": "全面升级底层架构与多端协同引擎" }
+        ]
+      },
+      {
+        "stage": "Context",
+        "label_zh": "铺垫痛点",
+        "start_sec": 6.0,
+        "end_sec": 12.0,
+        "visual_summary": "堆砌架构升级与底层性能参数的纯文字清单",
+        "transcript": "本次升级优化了底层内核响应速度，支持多达十二种文档格式的云端解析与协同编辑。",
+        "structural_role": "自说自话报参数，未翻译为用户可感知的好处",
+        "replaceable_elements": ["技术参数堆砌"],
+        "core_skeleton_to_keep": ["可提炼 1 个具体快了多少秒的场景"],
+        "shots": [
+          { "dur": 6.0, "type": "flat", "badge": "SPECS", "headline": "支持 12 种格式 · 云端同步引擎 V3", "sub": "全新权限模块 · 底层响应优化 · 企业级部署" }
+        ]
+      },
+      {
+        "stage": "Reveal",
+        "label_zh": "展示主角",
+        "start_sec": 12.0,
+        "end_sec": 19.0,
+        "visual_summary": "继续静态罗列 8 项小功能更新日志",
+        "transcript": "此外我们还新增了自定义皮肤、历史版本对比、快捷键导出以及多项细节修复。",
+        "structural_role": "更新日志朗读，无重点聚焦与眼见为实演示",
+        "replaceable_elements": ["全量更新日志"],
+        "core_skeleton_to_keep": ["建议只挑 1 个最惊艳功能放大演示"],
+        "shots": [
+          { "dur": 7.0, "type": "flat", "badge": "CHANGELOG", "headline": "新增 8 项模块与 23 处细节优化", "sub": "自定义主题 · 历史记录 · API 导出 · 权限细分" }
+        ]
+      },
+      {
+        "stage": "Ending",
+        "label_zh": "收尾引导",
+        "start_sec": 19.0,
+        "end_sec": 24.0,
+        "visual_summary": "官网网址与版权声明页",
+        "transcript": "欢迎登录官网下载最新版本进行体验，感谢您的关注。",
+        "structural_role": "生硬官方收口，转化路径过长",
+        "replaceable_elements": ["官网口播"],
+        "core_skeleton_to_keep": ["需改为轻量低门槛行动指令"],
+        "shots": [
+          { "dur": 5.0, "type": "flat", "badge": "OFFICIAL", "headline": "欢迎前往官网下载 V3.2 客户端", "sub": "感谢关注与支持" }
+        ]
+      }
+    ],
+    "reusability": {
+      "production_difficulty": "low",
+      "can_render_without_paid_video_model": true,
+      "hypit_template_ready": false,
+      "compliance_notes": ["反面对照样本：用于对比展示为何“切镜慢 + 自我中心叙事”会拉垮表现"]
+    }
+  },
+  {
+    "video_id": "motif_013",
+    "meta": {
+      "title": "为什么每个职场人都需要数字化转型思维",
+      "vertical": "AI与效率软件",
+      "source_platform": "xiaohongshu",
+      "source_url": "https://www.xiaohongshu.com/explore/motif_013",
+      "performance_tier": "low",
+      "metrics": { "likes": 89, "collects": 19, "comments": 4, "follower_tier": "1w-5w" },
+      "duration_sec": 25.0
+    },
+    "palette": { "bg": "#1D1F24", "accent": "#78716C", "secondary": "#A8A29E", "surface": "#272A30" },
+    "visual_blueprint": "abstract_lecture",
+    "observations": {
+      "description": "仅记录客观可验证的视听事实，不包含主观归因",
+      "first_3s_visual": "黑底白字抽象概念“数字化转型思维”，静态画面持续 7 秒无变化",
+      "visual_style": ["纯文本大段说教", "无产品界面画面", "超长单镜"],
+      "audio_facts": {
+        "speech_pace": "slow",
+        "has_voiceover": true,
+        "bgm_tempo": "flat_ambient",
+        "sound_effects": ["无"]
+      },
+      "caption_style": "密集无高亮段落文字"
+    },
+    "inferences": {
+      "description": "AI 基于客观观察做出的创意推断，均附证据时间戳与置信度",
+      "hook_mechanism": {
+        "type": "宏大概念说教（反钩子）",
+        "explanation": "抽象宏大词汇缺乏画面锚点，既无具体痛点也无可执行工具，难以引发短视频受众停留",
+        "evidence_timestamps": ["00:00-00:07"],
+        "confidence": 0.94
+      },
+      "emotional_arc": "像听领导开会 -> 毫无获得感 -> 立刻划走",
+      "target_audience": ["未界定"],
+      "performance_hypothesis": "高抽象、零演示、超长静态单镜三重负面因素叠加，导致点赞收藏极低",
+      "confidence_overall": 0.91
+    },
+    "narrative_segments": [
+      {
+        "stage": "Hook",
+        "label_zh": "开头抓人",
+        "start_sec": 0.0,
+        "end_sec": 7.0,
+        "visual_summary": "抽象概念大字停留 7 秒无镜头变化",
+        "transcript": "在人工智能飞速发展的今天，为什么说每个职场人都必须建立数字化转型思维？",
+        "structural_role": "空泛套话开场，未能提供任何具体钩子",
+        "replaceable_elements": ["全段抽象表述"],
+        "core_skeleton_to_keep": ["需彻底改写为具体工作场景痛点"],
+        "shots": [
+          { "dur": 7.0, "type": "flat", "badge": "OPINION", "headline": "AI 时代，为什么职场人需要数字化转型思维", "sub": "从底层认知重构个人生产力范式" }
+        ]
+      },
+      {
+        "stage": "Context",
+        "label_zh": "铺垫痛点",
+        "start_sec": 7.0,
+        "end_sec": 13.5,
+        "visual_summary": "大段纯文字阐述“信息孤岛”与“协同壁垒”",
+        "transcript": "因为传统的线性工作模式已经无法适应高频变化的商业环境，信息孤岛会严重制约组织效能。",
+        "structural_role": "概念套概念，缺乏具象画面支撑",
+        "replaceable_elements": ["书面化概念词"],
+        "core_skeleton_to_keep": ["将抽象词翻译为 1 个具体翻车案例"],
+        "shots": [
+          { "dur": 6.5, "type": "flat", "badge": "THEORY", "headline": "打破信息孤岛，建立端到端赋能闭环", "sub": "传统线性协作难以适配敏捷迭代周期" }
+        ]
+      },
+      {
+        "stage": "Reveal",
+        "label_zh": "展示主角",
+        "start_sec": 13.5,
+        "end_sec": 20.0,
+        "visual_summary": "三个抽象口号卡片（拥抱变化、数据驱动、持续迭代）",
+        "transcript": "所以我们要主动拥抱工具革新，坚持数据驱动决策，构建个人复利增长飞轮。",
+        "structural_role": "只给口号不给具体工具或动作，观众无法落地",
+        "replaceable_elements": ["空泛口号"],
+        "core_skeleton_to_keep": ["必须替换为具体可执行步骤"],
+        "shots": [
+          { "dur": 6.5, "type": "flat", "badge": "SLOGAN", "headline": "一、拥抱变化  二、数据驱动  三、复利飞轮", "sub": "提升个人核心竞争力的三个维度" }
+        ]
+      },
+      {
+        "stage": "Ending",
+        "label_zh": "收尾引导",
+        "start_sec": 20.0,
+        "end_sec": 25.0,
+        "visual_summary": "纯文字“关注我持续分享认知”",
+        "transcript": "如果你也认同这个观点，欢迎关注我，一起持续提升职场认知。",
+        "structural_role": "泛泛求关注，缺少收藏价值锚点",
+        "replaceable_elements": ["结束口播"],
+        "core_skeleton_to_keep": ["需补充可带走的清单或模板"],
+        "shots": [
+          { "dur": 5.0, "type": "flat", "badge": "FOLLOW", "headline": "关注我，持续分享职场认知与趋势", "sub": "一起穿越周期" }
+        ]
+      }
+    ],
+    "reusability": {
+      "production_difficulty": "low",
+      "can_render_without_paid_video_model": true,
+      "hypit_template_ready": false,
+      "compliance_notes": ["反面对照样本：验证“抽象说教 + 少切镜”与低表现的强关联"]
+    }
+  },
+  {
+    "video_id": "motif_014",
+    "meta": {
+      "title": "个人知识管理系统的底层架构演进复盘",
+      "vertical": "AI与效率软件",
+      "source_platform": "xiaohongshu",
+      "source_url": "https://www.xiaohongshu.com/explore/motif_014",
+      "performance_tier": "low",
+      "metrics": { "likes": 116, "collects": 44, "comments": 9, "follower_tier": "1w-5w" },
+      "duration_sec": 24.0
+    },
+    "palette": { "bg": "#1B1E20", "accent": "#64748B", "secondary": "#94A3B8", "surface": "#25292C" },
+    "visual_blueprint": "wall_of_text",
+    "observations": {
+      "description": "仅记录客观可验证的视听事实，不包含主观归因",
+      "first_3s_visual": "密密麻麻的小字思维导图框架图，手机竖屏几乎看不清文字",
+      "visual_style": ["极小字号信息过载", "静态长镜头", "低对比度灰底"],
+      "audio_facts": {
+        "speech_pace": "monotone_slow",
+        "has_voiceover": true,
+        "bgm_tempo": "none",
+        "sound_effects": ["无"]
+      },
+      "caption_style": "无重点高亮单色小字"
+    },
+    "inferences": {
+      "description": "AI 基于客观观察做出的创意推断，均附证据时间戳与置信度",
+      "hook_mechanism": {
+        "type": "纯文字长段独白（视觉过载）",
+        "explanation": "竖屏首帧直接塞进复杂架构图，移动端可读性极差，用户来不及理解就划走",
+        "evidence_timestamps": ["00:00-00:06"],
+        "confidence": 0.91
+      },
+      "emotional_arc": "看不清字 -> 认知过载 -> 放弃观看",
+      "target_audience": ["极少数硬核知识管理发烧友"],
+      "performance_hypothesis": "并非内容无深度，而是忽视了 9:16 竖屏信息分层与单镜信息量上限（一镜只讲一件事）",
+      "confidence_overall": 0.88
+    },
+    "narrative_segments": [
+      {
+        "stage": "Hook",
+        "label_zh": "开头抓人",
+        "start_sec": 0.0,
+        "end_sec": 6.5,
+        "visual_summary": "满屏小字演进时间线静态展示 6.5 秒",
+        "transcript": "过去五年我从印象笔记换到 Notion 又换到本地 Markdown，今天复盘一下底层架构演进。",
+        "structural_role": "个人视角流水账开场，未交代对观众的价值",
+        "replaceable_elements": ["个人切换流水账"],
+        "core_skeleton_to_keep": ["5年踩坑提炼出的1条避坑铁律"],
+        "shots": [
+          { "dur": 6.5, "type": "flat", "badge": "ARCHIVE 2021-2026", "headline": "个人知识管理系统五年架构演进复盘", "sub": "Evernote → OneNote → Notion → Logseq → Local MD" }
+        ]
+      },
+      {
+        "stage": "Context",
+        "label_zh": "铺垫痛点",
+        "start_sec": 6.5,
+        "end_sec": 13.0,
+        "visual_summary": "密排文字讲解双链、标签、文件夹三者关系",
+        "transcript": "最核心的矛盾在于写入时的低摩擦与检索时的高召回之间存在结构性张力。",
+        "structural_role": "表述过于学术书面，缺乏直白例子",
+        "replaceable_elements": ["学术化表达"],
+        "core_skeleton_to_keep": ["写入轻 vs 找得到 的核心洞察"],
+        "shots": [
+          { "dur": 6.5, "type": "flat", "badge": "ANALYSIS", "headline": "写入低摩擦与检索高召回的结构性张力", "sub": "层级树状索引 vs 网状拓扑双链权衡" }
+        ]
+      },
+      {
+        "stage": "Reveal",
+        "label_zh": "展示主角",
+        "start_sec": 13.0,
+        "end_sec": 19.5,
+        "visual_summary": "单张静态表格列出 6 条抽象设计原则",
+        "transcript": "因此最终收敛为纯文本存储、单一入口、定期冷归档、弱化文件夹强依赖全文检索。",
+        "structural_role": "洞察不错但塞在 1 张静态长镜头里难以吸收",
+        "replaceable_elements": ["静态长清单"],
+        "core_skeleton_to_keep": ["若拆成快节奏 3 步示范则有高潜"],
+        "shots": [
+          { "dur": 6.5, "type": "flat", "badge": "PRINCIPLES", "headline": "纯文本 · 单入口 · 弱目录 · 强检索", "sub": "本地优先确保数据长期可迁移性" }
+        ]
+      },
+      {
+        "stage": "Ending",
+        "label_zh": "收尾引导",
+        "start_sec": 19.5,
+        "end_sec": 24.0,
+        "visual_summary": "长文公众号导流文字页",
+        "transcript": "完整三千字复盘文章发在别处了，感兴趣可以自行搜索阅读。",
+        "structural_role": "站外高摩擦导流，直接损失互动",
+        "replaceable_elements": ["站外导流"],
+        "core_skeleton_to_keep": ["改为本视频内直接交付精华卡片"],
+        "shots": [
+          { "dur": 4.5, "type": "flat", "badge": "LONG FORM", "headline": "完整 3000 字长文可自行搜索阅读", "sub": "感谢收看本期复盘" }
+        ]
+      }
+    ],
+    "reusability": {
+      "production_difficulty": "low",
+      "can_render_without_paid_video_model": true,
+      "hypit_template_ready": false,
+      "compliance_notes": ["极佳的对照案例：好洞察毁于低可读性与慢节奏，用 motif_003 的结构重构即可起死回生"]
+    }
+  },
+  {
+    "video_id": "motif_015",
+    "meta": {
+      "title": "一款刚上线的开源待办工具使用初体验",
+      "vertical": "AI与效率软件",
+      "source_platform": "xiaohongshu",
+      "source_url": "https://www.xiaohongshu.com/explore/motif_015",
+      "performance_tier": "low",
+      "metrics": { "likes": 165, "collects": 52, "comments": 6, "follower_tier": "1w-5w" },
+      "duration_sec": 22.0
+    },
+    "palette": { "bg": "#1A1D21", "accent": "#71717A", "secondary": "#A1A1AA", "surface": "#25282E" },
+    "visual_blueprint": "hesitant_review",
+    "observations": {
+      "description": "仅记录客观可验证的视听事实，不包含主观归因",
+      "first_3s_visual": "空白待办列表静态界面，无亮眼差异化功能展示",
+      "visual_style": ["单调空白界面", "缓慢无重点切换", "无核心高亮字幕"],
+      "audio_facts": {
+        "speech_pace": "slow_hesitant",
+        "has_voiceover": true,
+        "bgm_tempo": "none",
+        "sound_effects": ["无"]
+      },
+      "caption_style": "普通单色字幕"
+    },
+    "inferences": {
+      "description": "AI 基于客观观察做出的创意推断，均附证据时间戳与置信度",
+      "hook_mechanism": {
+        "type": "迟疑开场+无差异化结论",
+        "explanation": "既没有交代与滴答清单/苹果提醒事项的本质差异，也没有在结尾给出明确推荐与否的判断",
+        "evidence_timestamps": ["00:00-00:06"],
+        "confidence": 0.90
+      },
+      "emotional_arc": "普通待办而已 -> 没看出特别之处 -> 划走",
+      "target_audience": ["泛工具尝鲜者"],
+      "performance_hypothesis": "红海品类（待办工具）如果不靠“杀手级差异点”首帧破冰，极难获得完播与收藏",
+      "confidence_overall": 0.89
+    },
+    "narrative_segments": [
+      {
+        "stage": "Hook",
+        "label_zh": "开头抓人",
+        "start_sec": 0.0,
+        "end_sec": 5.5,
+        "visual_summary": "空白 Todo 界面停留 5.5 秒，口播犹豫引入",
+        "transcript": "前两天在网上刷到一个刚开源的待办软件，今天就随便下载下来体验一下。",
+        "structural_role": "缺少明确看点与差异化承诺",
+        "replaceable_elements": ["随意开场"],
+        "core_skeleton_to_keep": ["开源免费属性"],
+        "shots": [
+          { "dur": 5.5, "type": "flat", "badge": "FIRST LOOK", "headline": "刚刷到的开源待办工具随便试一下", "sub": "看看界面和基础功能怎么样" }
+        ]
+      },
+      {
+        "stage": "Context",
+        "label_zh": "铺垫痛点",
+        "start_sec": 5.5,
+        "end_sec": 11.0,
+        "visual_summary": "平铺直叙介绍添加任务、打勾完成等所有待办软件都有的功能",
+        "transcript": "打开以后可以新建任务、设置截止时间，完成以后打个勾就归档了，界面还算干净。",
+        "structural_role": "介绍同质化基础功能，无法形成记忆点",
+        "replaceable_elements": ["基础功能描述"],
+        "core_skeleton_to_keep": ["应替换为解决某一独特痛点的场景"],
+        "shots": [
+          { "dur": 5.5, "type": "flat", "badge": "BASIC", "headline": "支持新建任务 · 设时间 · 打勾完成", "sub": "整体界面比较朴素简洁" }
+        ]
+      },
+      {
+        "stage": "Reveal",
+        "label_zh": "展示主角",
+        "start_sec": 11.0,
+        "end_sec": 17.5,
+        "visual_summary": "简略提及支持本地数据导出，但无实际操作演示",
+        "transcript": "它还支持本地导出和暗黑模式，不过目前手机端还没做好，可能还有点小 Bug。",
+        "structural_role": "亮点未放大，缺点先泼冷水，削弱尝试意愿",
+        "replaceable_elements": ["未聚焦的优缺点罗列"],
+        "core_skeleton_to_keep": ["突出隐私本地化或特定极客亮点"],
+        "shots": [
+          { "dur": 6.5, "type": "flat", "badge": "NOTES", "headline": "支持本地导出 · 移动端暂未完善", "sub": "适合轻度尝鲜体验" }
+        ]
+      },
+      {
+        "stage": "Ending",
+        "label_zh": "收尾引导",
+        "start_sec": 17.5,
+        "end_sec": 22.0,
+        "visual_summary": "平淡结束卡片",
+        "transcript": "总体来说中规中矩，大家感兴趣的话可以自己搜一下试试。",
+        "structural_role": "模糊结论，无任何收藏或互动抓手",
+        "replaceable_elements": ["模棱两可结尾"],
+        "core_skeleton_to_keep": ["需要给出明确“适合谁/不适合谁”结论"],
+        "shots": [
+          { "dur": 4.5, "type": "flat", "badge": "END", "headline": "总体中规中矩，感兴趣可自行搜索", "sub": "本期初体验就到这里" }
+        ]
+      }
+    ],
+    "reusability": {
+      "production_difficulty": "low",
+      "can_render_without_paid_video_model": true,
+      "hypit_template_ready": false,
+      "compliance_notes": ["反面对照样本：红海工具类视频必须在前 3 秒亮出杀手级差异化"]
+    }
+  }
+]

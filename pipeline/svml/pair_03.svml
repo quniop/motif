@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svml version="1.0" engine="hypit-compatible" source_dna="motif_004" render_mode="code_motion_zero_cost">
+  <meta>
+    <title>PR-Check Agent · 10 秒自动拆解代码变更风险</title>
+    <audience>独立开发者 / 前端与全栈工程师</audience>
+    <aspect>9:16</aspect>
+    <attribution>Powered by Hypit SVML Architecture</attribution>
+  </meta>
+  <locks>
+    <keep>18秒极速节奏 | 视觉压缩开场 | 三栏结构化交付</keep>
+    <reconstruct>产品主角 (PR-Check Agent) | 技术受众 (独立开发者) | 终端极客风视觉 | 台词内容</reconstruct>
+  </locks>
+  <timeline>
+    <stage id="Hook" start="0.0s" end="3.0s">
+      <voiceover>合并 40 个文件的大 PR 心惊胆战？10 秒自动跑完三栏风险体检。</voiceover>
+      <beat index="1" duration="1.5s" layout="impact" badge="40 FILES → 10 SEC">
+        <headline>40 个文件 PR → 10 秒出风险报告</headline>
+        <caption anchor="word_sync">破坏性变更 · 性能隐患 · 回滚检查</caption>
+      </beat>
+      <beat index="2" duration="1.5s" layout="split" badge="DIFF REVIEW">
+        <headline>人工盲审 LGTM vs 结构化安全门禁</headline>
+        <caption anchor="word_sync">上线前先拦截 90% 低级事故</caption>
+      </beat>
+    </stage>
+    <stage id="Context" start="3.0s" end="6.8s">
+      <voiceover>每次赶发布窗口，2000 行 Diff 根本看不过来，随手点合并，半夜报警响不停。</voiceover>
+      <beat index="1" duration="1.9s" layout="pain" badge="FATIGUE">
+        <headline>2,000 行 Diff 越看越麻木</headline>
+        <caption anchor="word_sync">顺手敲个 LGTM 埋下大雷</caption>
+      </beat>
+      <beat index="2" duration="1.9s" layout="pain" badge="OUTAGE">
+        <headline>漏掉一个环境变量直接线上白屏</headline>
+        <caption anchor="word_sync">半夜爬起来紧急回滚</caption>
+      </beat>
+    </stage>
+    <stage id="Reveal" start="6.8s" end="14.5s">
+      <voiceover>挂上 PR 体检 Agent，强制输出三栏：高危阻断项、类型/边界告警、以及附行号的一键修复建议。</voiceover>
+      <beat index="1" duration="2.6s" layout="step" badge="BLOCK 01">
+        <headline>P0 阻断：鉴权与密钥泄露扫描</headline>
+        <caption anchor="word_sync">直接定位到具体文件与行号</caption>
+      </beat>
+      <beat index="2" duration="2.6s" layout="step" badge="BLOCK 02">
+        <headline>P1 预警：空值边界与并发竞态</headline>
+        <caption anchor="word_sync">提前暴露隐藏异常分支</caption>
+      </beat>
+      <beat index="3" duration="2.5s" layout="result" badge="PATCH READY">
+        <headline>附可执行 Suggestion 一键采纳</headline>
+        <caption anchor="word_sync">GitHub Actions 自动评论闭环</caption>
+      </beat>
+    </stage>
+    <stage id="Ending" start="14.5s" end="18.0s">
+      <voiceover>独立开发和小团队直接收走这套三栏 Review 规范，安心点 Merge。</voiceover>
+      <beat index="1" duration="3.5s" layout="cta" badge="SHIP SAFELY">
+        <headline>存下这套 PR 三栏体检流，拒绝半夜回滚</headline>
+        <caption anchor="word_sync">P0 阻断 · P1 预警 · 行号级修复</caption>
+      </beat>
+    </stage>
+  </timeline>
+</svml>

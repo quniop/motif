@@ -1,0 +1,96 @@
+{
+  "video_id": "motif_sample_001",
+  "meta": {
+    "title": "示例：24秒效率工具宣传短片",
+    "vertical": "AI与效率软件",
+    "source_platform": "xiaohongshu",
+    "source_url": "https://example.com/note/001",
+    "performance_tier": "high",
+    "metrics": {
+      "likes": 12800,
+      "collects": 6400,
+      "comments": 310,
+      "follower_tier": "1w-5w"
+    },
+    "duration_sec": 24.0
+  },
+  "observations": {
+    "description": "仅记录客观可验证的视听事实，不包含主观归因",
+    "shot_count": 11,
+    "avg_shot_duration_sec": 2.18,
+    "first_3s_visual": "强对比分屏：左侧杂乱表格报错，右侧极简界面一键出结果",
+    "visual_style": ["极简深色界面", "屏幕录制特写", "大号高亮关键词字幕"],
+    "audio_facts": {
+      "speech_pace": "fast",
+      "has_voiceover": true,
+      "bgm_tempo": "upbeat_electronic",
+      "sound_effects": ["开头提示音", "切换镜头whoosh音效"]
+    },
+    "caption_style": "逐词高亮动态字幕"
+  },
+  "inferences": {
+    "description": "AI 基于客观观察做出的创意推断，均附证据时间戳与置信度",
+    "hook_mechanism": {
+      "type": "痛点强对比反差",
+      "explanation": "前 3 秒用杂乱表格与极简结果同屏对比，快速建立效率差距认知",
+      "evidence_timestamps": ["00:00-00:03"],
+      "confidence": 0.91
+    },
+    "emotional_arc": "焦虑共鸣 -> 惊喜解脱 -> 行动冲动",
+    "target_audience": ["大学生", "互联网实习生", "职场新人"],
+    "performance_hypothesis": "高收藏率可能与清晰的三步操作演示及低门槛免费体验引导相关（需结合同赛道普通/低表现对照验证）",
+    "confidence_overall": 0.84
+  },
+  "narrative_segments": [
+    {
+      "stage": "Hook",
+      "label_zh": "开头抓人",
+      "start_sec": 0.0,
+      "end_sec": 3.2,
+      "visual_summary": "左右分屏对比混乱人工操作与一键自动化结果",
+      "transcript": "还在花两小时手动整理表格？其实 10 秒就能搞定。",
+      "structural_role": "建立痛点反差，阻断划走",
+      "replaceable_elements": ["具体痛点场景", "原产品界面画面", "口播台词"],
+      "core_skeleton_to_keep": ["3秒内双屏对比构图", "反问+数字反差句式"]
+    },
+    {
+      "stage": "Context",
+      "label_zh": "铺垫痛点",
+      "start_sec": 3.2,
+      "end_sec": 8.5,
+      "visual_summary": "快速切 3 个常见翻车画面（漏字段、乱码、加班）",
+      "transcript": "每次导出不同渠道数据，字段对不上、公式一拉全报错。",
+      "structural_role": "用具体细节触发身份认同",
+      "replaceable_elements": ["具体报错细节", "配图画面"],
+      "core_skeleton_to_keep": ["每 1.5 秒切镜快节奏", "三连具体场景列举"]
+    },
+    {
+      "stage": "Reveal",
+      "label_zh": "展示主角",
+      "start_sec": 8.5,
+      "end_sec": 18.5,
+      "visual_summary": "主界面放大演示 3 步操作并弹出结果卡片",
+      "transcript": "我直接用这个工具，拖进去、选模板、点生成，结果和重点全标好了。",
+      "structural_role": "展示低门槛解法与眼见为实的效果",
+      "replaceable_elements": ["产品名称", "演示录屏", "功能三步文案"],
+      "core_skeleton_to_keep": ["三步递进节奏", "局部放大聚焦高光结果"]
+    },
+    {
+      "stage": "Ending",
+      "label_zh": "收尾引导",
+      "start_sec": 18.5,
+      "end_sec": 24.0,
+      "visual_summary": "总结对比卡片 + 评论区/主页引导",
+      "transcript": "工具放在主页了，想省时间的可以先收藏试一下。",
+      "structural_role": "降低尝试门槛，引导收藏转化",
+      "replaceable_elements": ["引导位置", "结尾话术"],
+      "core_skeleton_to_keep": ["低压力口吻+收藏指令"]
+    }
+  ],
+  "reusability": {
+    "production_difficulty": "low",
+    "can_render_without_paid_video_model": true,
+    "hypit_template_ready": true,
+    "compliance_notes": ["避免绝对化用词（如“全网第一/100%有效”）"]
+  }
+}

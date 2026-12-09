@@ -1,0 +1,119 @@
+[
+  {
+    "pair_id": "pair_01",
+    "title": "效率工具双屏对比结构 → AI 简历逐条 Diff 诊断",
+    "source_video_id": "motif_001",
+    "source_title": "24秒表格报错一键自动化工具",
+    "source_video_url": "/videos/motif_001.mp4",
+    "source_poster_url": "/posters/motif_001.jpg",
+    "source_duration_sec": 24.0,
+    "source_shot_count": 11,
+    "variant_title": "秋招助手 · AI 简历按 JD 逐条 Diff 优化",
+    "target_audience": "2027/2028 届校招求职生",
+    "variant_video_url": "/videos/showcase/pair_01_variant.mp4",
+    "variant_poster_url": "/videos/showcase/pair_01_variant_poster.jpg",
+    "variant_duration_sec": 24.0,
+    "variant_shot_count": 11,
+    "kept_dimensions": [
+      "叙事结构 (4-Stage)",
+      "剪辑节奏 (2.2s/镜)",
+      "双屏反差构图"
+    ],
+    "reconstructed_dimensions": [
+      "产品主角 (秋招助手)",
+      "口播台词",
+      "视觉色调 (暖白/朱砂)",
+      "目标受众 (校招求职生)"
+    ],
+    "render_telemetry": {
+      "mode": "SVML Code-Rendered Motion & Captions (Hypit Architecture)",
+      "model_cost_usd": 0.0,
+      "paid_broll_est_usd": 0.96,
+      "render_elapsed_sec": 10.36,
+      "frames": 480,
+      "file_kb": 933.8,
+      "structural_shot_alignment_pct": 100.0,
+      "timing_drift_sec": 0.0
+    },
+    "svml_source": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svml version=\"1.0\" engine=\"hypit-compatible\" source_dna=\"motif_001\" render_mode=\"code_motion_zero_cost\">\n  <meta>\n    <title>秋招助手 · AI 简历按 JD 逐条 Diff 优化</title>\n    <audience>2027/2028 届校招求职生</audience>\n    <aspect>9:16</aspect>\n    <attribution>Powered by Hypit SVML Architecture</attribution>\n  </meta>\n  <locks>\n    <keep>叙事结构 (4-Stage) | 剪辑节奏 (2.2s/镜) | 双屏反差构图</keep>\n    <reconstruct>产品主角 (秋招助手) | 口播台词 | 视觉色调 (暖白/朱砂) | 目标受众 (校招求职生)</reconstruct>\n  </locks>\n  <timeline>\n    <stage id=\"Hook\" start=\"0.0s\" end=\"3.5s\">\n      <voiceover>投了 60 份简历全石沉大海？10 秒按目标 JD 跑完逐条 Diff 诊断。</voiceover>\n      <beat index=\"1\" duration=\"1.8s\" layout=\"split\" badge=\"BEFORE / AFTER\">\n        <headline>海投 60 份已读不回 vs 按 JD 精准对齐</headline>\n        <caption anchor=\"word_sync\">缺关键词 · 量化弱 → 红删绿增逐条精修</caption>\n      </beat>\n      <beat index=\"2\" duration=\"1.7s\" layout=\"impact\" badge=\"10 SEC DIFF\">\n        <headline>只润色表达，绝不瞎编经历</headline>\n        <caption anchor=\"word_sync\">事实锚点门禁 · 0 幻觉改简历</caption>\n      </beat>\n    </stage>\n    <stage id=\"Context\" start=\"3.5s\" end=\"9.0s\">\n      <voiceover>直接把简历扔给通用大模型，要么整篇覆盖没法对比，要么悄悄给你编造不存在的指标。</voiceover>\n      <beat index=\"1\" duration=\"1.8s\" layout=\"pain\" badge=\"PAIN 01\">\n        <headline>整篇覆盖，根本不知道改了哪句</headline>\n        <caption anchor=\"word_sync\">来回复制粘贴越改越乱</caption>\n      </beat>\n      <beat index=\"2\" duration=\"1.8s\" layout=\"pain\" badge=\"PAIN 02\">\n        <headline>AI 偷偷编造“转化率提升 50%”</headline>\n        <caption anchor=\"word_sync\">面试官一追问直接露馅</caption>\n      </beat>\n      <beat index=\"3\" duration=\"1.9s\" layout=\"pain\" badge=\"PAIN 03\">\n        <headline>手机和姓名明文发给第三方</headline>\n        <caption anchor=\"word_sync\">多轮修改隐私泄露风险</caption>\n      </beat>\n    </stage>\n    <stage id=\"Reveal\" start=\"9.0s\" end=\"19.0s\">\n      <voiceover>用秋招助手的逐条 Diff 模式：先隐私脱敏，再按岗位 JD 标出红删绿增，命中虚构数字自动阻断，自己点采纳。</voiceover>\n      <beat index=\"1\" duration=\"2.5s\" layout=\"step\" badge=\"STEP 01\">\n        <headline>全链路隐私自动脱敏</headline>\n        <caption anchor=\"word_sync\">姓名/手机本地占位替换 · 0 泄露</caption>\n      </beat>\n      <beat index=\"2\" duration=\"2.5s\" layout=\"step\" badge=\"STEP 02\">\n        <headline>段落级红删绿增 Diff 对比</headline>\n        <caption anchor=\"word_sync\">每句话支持单独采纳或保留原句</caption>\n      </beat>\n      <beat index=\"3\" duration=\"2.5s\" layout=\"step\" badge=\"STEP 03\">\n        <headline>确定性事实锚点门禁校验</headline>\n        <caption anchor=\"word_sync\">拦截虚构数字与时间篡改</caption>\n      </beat>\n      <beat index=\"4\" duration=\"2.5s\" layout=\"result\" badge=\"VERIFIED\">\n        <headline>3 分钟产出高匹配定制简历</headline>\n        <caption anchor=\"word_sync\">通过率可追溯 · 面试不怕深挖</caption>\n      </beat>\n    </stage>\n    <stage id=\"Ending\" start=\"19.0s\" end=\"24.0s\">\n      <voiceover>正在投秋招和实习的同学可以先收藏，投下一家公司前直接试一遍。</voiceover>\n      <beat index=\"1\" duration=\"2.5s\" layout=\"metric\" badge=\"FACT GATE\">\n        <headline>脱敏泄露 0% · 逐条可控</headline>\n        <caption anchor=\"word_sync\">已有 100+ 校招同学在线实测</caption>\n      </beat>\n      <beat index=\"2\" duration=\"2.5s\" layout=\"cta\" badge=\"SAVE & TRY\">\n        <headline>先收藏，投递前 3 分钟跑完定制</headline>\n        <caption anchor=\"word_sync\">qiuzhaozhushou.cn · 免费体验</caption>\n      </beat>\n    </stage>\n  </timeline>\n</svml>",
+    "copyright_boundary": "仅复用 SVML 节奏骨架与分段时序；产品主体、台词、视觉配色与画面元素 100% 替换为新主题"
+  },
+  {
+    "pair_id": "pair_02",
+    "title": "痛点三连击结构 → 播客/论文 30 秒结构化卡片",
+    "source_video_id": "motif_003",
+    "source_title": "Notion 知识库自动归档工作流",
+    "source_video_url": "/videos/motif_003.mp4",
+    "source_poster_url": "/posters/motif_003.jpg",
+    "source_duration_sec": 21.0,
+    "source_shot_count": 10,
+    "variant_title": "MemoCard · 播客与长文 30 秒结构化卡片",
+    "target_audience": "AI PM / 行业分析师 / 重度播客听众",
+    "variant_video_url": "/videos/showcase/pair_02_variant.mp4",
+    "variant_poster_url": "/videos/showcase/pair_02_variant_poster.jpg",
+    "variant_duration_sec": 21.0,
+    "variant_shot_count": 10,
+    "kept_dimensions": [
+      "叙事结构 (4-Stage)",
+      "三连快切 (1.5s/镜)",
+      "输入→处理→检索演示"
+    ],
+    "reconstructed_dimensions": [
+      "产品主角 (MemoCard)",
+      "应用场景 (播客/长文研究)",
+      "视觉色调 (靛蓝/琥珀)",
+      "台词内容"
+    ],
+    "render_telemetry": {
+      "mode": "SVML Code-Rendered Motion & Captions (Hypit Architecture)",
+      "model_cost_usd": 0.0,
+      "paid_broll_est_usd": 0.96,
+      "render_elapsed_sec": 8.25,
+      "frames": 420,
+      "file_kb": 936.8,
+      "structural_shot_alignment_pct": 100.0,
+      "timing_drift_sec": 0.0
+    },
+    "svml_source": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svml version=\"1.0\" engine=\"hypit-compatible\" source_dna=\"motif_003\" render_mode=\"code_motion_zero_cost\">\n  <meta>\n    <title>MemoCard · 播客与长文 30 秒结构化卡片</title>\n    <audience>AI PM / 行业分析师 / 重度播客听众</audience>\n    <aspect>9:16</aspect>\n    <attribution>Powered by Hypit SVML Architecture</attribution>\n  </meta>\n  <locks>\n    <keep>叙事结构 (4-Stage) | 三连快切 (1.5s/镜) | 输入→处理→检索演示</keep>\n    <reconstruct>产品主角 (MemoCard) | 应用场景 (播客/长文研究) | 视觉色调 (靛蓝/琥珀) | 台词内容</reconstruct>\n  </locks>\n  <timeline>\n    <stage id=\"Hook\" start=\"0.0s\" end=\"3.5s\">\n      <voiceover>听了 2 小时播客转头全忘？丢进这个卡片引擎，30 秒拆出可检索洞察。</voiceover>\n      <beat index=\"1\" duration=\"1.8s\" layout=\"impact\" badge=\"2 HRS → 30 SEC\">\n        <headline>2 小时深度播客听完就忘？</headline>\n        <caption anchor=\"word_sync\">没有结构化沉淀等于白听</caption>\n      </beat>\n      <beat index=\"2\" duration=\"1.7s\" layout=\"split\" badge=\"ENGINE\">\n        <headline>粘贴音频链接 → 自动生成论点卡</headline>\n        <caption anchor=\"word_sync\">带原声时间戳 · 随时语义搜</caption>\n      </beat>\n    </stage>\n    <stage id=\"Context\" start=\"3.5s\" end=\"8.0s\">\n      <voiceover>通勤听到金句没法记、全文转写太长懒得翻、写 PRD 时怎么也想不起那段原话。</voiceover>\n      <beat index=\"1\" duration=\"1.5s\" layout=\"pain\" badge=\"01 没法记\">\n        <headline>地铁听到神洞察，手忙脚乱</headline>\n        <caption anchor=\"word_sync\">截屏时间点回头全忘</caption>\n      </beat>\n      <beat index=\"2\" duration=\"1.5s\" layout=\"pain\" badge=\"02 太长了\">\n        <headline>3 万字语音逐字稿根本不想看</headline>\n        <caption anchor=\"word_sync\">信息密度太低</caption>\n      </beat>\n      <beat index=\"3\" duration=\"1.5s\" layout=\"pain\" badge=\"03 搜不到\">\n        <headline>写方案要引用，死活找不到原段</headline>\n        <caption anchor=\"word_sync\">灵感白白流失</caption>\n      </beat>\n    </stage>\n    <stage id=\"Reveal\" start=\"8.0s\" end=\"17.0s\">\n      <voiceover>现在把链接扔进来，自动按「核心论断 / 反直觉案例 / 原声秒数」拆卡片，大白话直接召回原话。</voiceover>\n      <beat index=\"1\" duration=\"3.0s\" layout=\"step\" badge=\"STEP 01\">\n        <headline>丢入播客或长视频链接</headline>\n        <caption anchor=\"word_sync\">自动切片识别说话人</caption>\n      </beat>\n      <beat index=\"2\" duration=\"3.0s\" layout=\"step\" badge=\"STEP 02\">\n        <headline>按论断 + 案例 + 金句拆卡片</headline>\n        <caption anchor=\"word_sync\">每张卡片绑定精准秒数锚点</caption>\n      </beat>\n      <beat index=\"3\" duration=\"3.0s\" layout=\"result\" badge=\"RECALL\">\n        <headline>输入“商业化留存拆解”秒出原声</headline>\n        <caption anchor=\"word_sync\">点击卡片直接跳回第 42 分 18 秒</caption>\n      </beat>\n    </stage>\n    <stage id=\"Ending\" start=\"17.0s\" end=\"21.0s\">\n      <voiceover>爱听深度播客做行业研究的，这套拆卡结构先收藏起来。</voiceover>\n      <beat index=\"1\" duration=\"2.0s\" layout=\"metric\" badge=\"RETENTION\">\n        <headline>每期播客沉淀 5 张高价值卡</headline>\n        <caption anchor=\"word_sync\">越积越厚的个人研究库</caption>\n      </beat>\n      <beat index=\"2\" duration=\"2.0s\" layout=\"cta\" badge=\"SAVE FLOW\">\n        <headline>收藏这套播客结构化流程</headline>\n        <caption anchor=\"word_sync\">通勤听完直接变资产</caption>\n      </beat>\n    </stage>\n  </timeline>\n</svml>",
+    "copyright_boundary": "仅复用 SVML 节奏骨架与分段时序；产品主体、台词、视觉配色与画面元素 100% 替换为新主题"
+  },
+  {
+    "pair_id": "pair_03",
+    "title": "18秒压缩倒计时结构 → GitHub PR 自动体检官",
+    "source_video_id": "motif_004",
+    "source_title": "开会1小时，AI 10秒拆出责任人待办",
+    "source_video_url": "/videos/motif_004.mp4",
+    "source_poster_url": "/posters/motif_004.jpg",
+    "source_duration_sec": 18.0,
+    "source_shot_count": 8,
+    "variant_title": "PR-Check Agent · 10 秒自动拆解代码变更风险",
+    "target_audience": "独立开发者 / 前端与全栈工程师",
+    "variant_video_url": "/videos/showcase/pair_03_variant.mp4",
+    "variant_poster_url": "/videos/showcase/pair_03_variant_poster.jpg",
+    "variant_duration_sec": 18.0,
+    "variant_shot_count": 8,
+    "kept_dimensions": [
+      "18秒极速节奏",
+      "视觉压缩开场",
+      "三栏结构化交付"
+    ],
+    "reconstructed_dimensions": [
+      "产品主角 (PR-Check Agent)",
+      "技术受众 (独立开发者)",
+      "终端极客风视觉",
+      "台词内容"
+    ],
+    "render_telemetry": {
+      "mode": "SVML Code-Rendered Motion & Captions (Hypit Architecture)",
+      "model_cost_usd": 0.0,
+      "paid_broll_est_usd": 0.96,
+      "render_elapsed_sec": 7.08,
+      "frames": 360,
+      "file_kb": 617.5,
+      "structural_shot_alignment_pct": 100.0,
+      "timing_drift_sec": 0.0
+    },
+    "svml_source": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svml version=\"1.0\" engine=\"hypit-compatible\" source_dna=\"motif_004\" render_mode=\"code_motion_zero_cost\">\n  <meta>\n    <title>PR-Check Agent · 10 秒自动拆解代码变更风险</title>\n    <audience>独立开发者 / 前端与全栈工程师</audience>\n    <aspect>9:16</aspect>\n    <attribution>Powered by Hypit SVML Architecture</attribution>\n  </meta>\n  <locks>\n    <keep>18秒极速节奏 | 视觉压缩开场 | 三栏结构化交付</keep>\n    <reconstruct>产品主角 (PR-Check Agent) | 技术受众 (独立开发者) | 终端极客风视觉 | 台词内容</reconstruct>\n  </locks>\n  <timeline>\n    <stage id=\"Hook\" start=\"0.0s\" end=\"3.0s\">\n      <voiceover>合并 40 个文件的大 PR 心惊胆战？10 秒自动跑完三栏风险体检。</voiceover>\n      <beat index=\"1\" duration=\"1.5s\" layout=\"impact\" badge=\"40 FILES → 10 SEC\">\n        <headline>40 个文件 PR → 10 秒出风险报告</headline>\n        <caption anchor=\"word_sync\">破坏性变更 · 性能隐患 · 回滚检查</caption>\n      </beat>\n      <beat index=\"2\" duration=\"1.5s\" layout=\"split\" badge=\"DIFF REVIEW\">\n        <headline>人工盲审 LGTM vs 结构化安全门禁</headline>\n        <caption anchor=\"word_sync\">上线前先拦截 90% 低级事故</caption>\n      </beat>\n    </stage>\n    <stage id=\"Context\" start=\"3.0s\" end=\"6.8s\">\n      <voiceover>每次赶发布窗口，2000 行 Diff 根本看不过来，随手点合并，半夜报警响不停。</voiceover>\n      <beat index=\"1\" duration=\"1.9s\" layout=\"pain\" badge=\"FATIGUE\">\n        <headline>2,000 行 Diff 越看越麻木</headline>\n        <caption anchor=\"word_sync\">顺手敲个 LGTM 埋下大雷</caption>\n      </beat>\n      <beat index=\"2\" duration=\"1.9s\" layout=\"pain\" badge=\"OUTAGE\">\n        <headline>漏掉一个环境变量直接线上白屏</headline>\n        <caption anchor=\"word_sync\">半夜爬起来紧急回滚</caption>\n      </beat>\n    </stage>\n    <stage id=\"Reveal\" start=\"6.8s\" end=\"14.5s\">\n      <voiceover>挂上 PR 体检 Agent，强制输出三栏：高危阻断项、类型/边界告警、以及附行号的一键修复建议。</voiceover>\n      <beat index=\"1\" duration=\"2.6s\" layout=\"step\" badge=\"BLOCK 01\">\n        <headline>P0 阻断：鉴权与密钥泄露扫描</headline>\n        <caption anchor=\"word_sync\">直接定位到具体文件与行号</caption>\n      </beat>\n      <beat index=\"2\" duration=\"2.6s\" layout=\"step\" badge=\"BLOCK 02\">\n        <headline>P1 预警：空值边界与并发竞态</headline>\n        <caption anchor=\"word_sync\">提前暴露隐藏异常分支</caption>\n      </beat>\n      <beat index=\"3\" duration=\"2.5s\" layout=\"result\" badge=\"PATCH READY\">\n        <headline>附可执行 Suggestion 一键采纳</headline>\n        <caption anchor=\"word_sync\">GitHub Actions 自动评论闭环</caption>\n      </beat>\n    </stage>\n    <stage id=\"Ending\" start=\"14.5s\" end=\"18.0s\">\n      <voiceover>独立开发和小团队直接收走这套三栏 Review 规范，安心点 Merge。</voiceover>\n      <beat index=\"1\" duration=\"3.5s\" layout=\"cta\" badge=\"SHIP SAFELY\">\n        <headline>存下这套 PR 三栏体检流，拒绝半夜回滚</headline>\n        <caption anchor=\"word_sync\">P0 阻断 · P1 预警 · 行号级修复</caption>\n      </beat>\n    </stage>\n  </timeline>\n</svml>",
+    "copyright_boundary": "仅复用 SVML 节奏骨架与分段时序；产品主体、台词、视觉配色与画面元素 100% 替换为新主题"
+  }
+]

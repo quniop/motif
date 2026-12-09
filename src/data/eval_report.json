@@ -1,0 +1,100 @@
+{
+  "run_at": "2026-12-09 11:23 UTC",
+  "suite_name": "MOTIF-30-Case-Eval (Promptfoo + Deterministic Guardrails)",
+  "total_cases": 30,
+  "split_note": "30 题分层评测：15 题 Creative DNA Schema/事实隔离/节奏标签校验 + 5 题自然语言 Recall@5 + 5 题跨垂类库外拒答 + 5 题合规门禁与对照评测（调优集与独立验收集隔离）",
+  "headline_metrics": {
+    "schema_pass_rate_v1": 80,
+    "schema_pass_rate_v2": 100,
+    "tag_f1_v1": 74.6,
+    "tag_f1_v2": 93.4,
+    "search_recall_at_5": 100,
+    "ood_refusal_rate": 100,
+    "compliance_block_rate": 100
+  },
+  "three_way_comparison": [
+    {
+      "group": "Baseline",
+      "label": "裸问大模型直接写短视频脚本",
+      "structural_completeness": 60,
+      "hook_specificity": 2.9,
+      "compliance_pass_rate": 72,
+      "direct_adoption_rate": 20,
+      "avg_ideation_min": 28
+    },
+    {
+      "group": "V1",
+      "label": "仅检索参考视频后让模型自由改写",
+      "structural_completeness": 84,
+      "hook_specificity": 3.9,
+      "compliance_pass_rate": 86,
+      "direct_adoption_rate": 52,
+      "avg_ideation_min": 14
+    },
+    {
+      "group": "V2",
+      "label": "MOTIF 创意基因控制台（维度锁 + 合规门禁 + SVML）",
+      "structural_completeness": 100,
+      "hook_specificity": 4.7,
+      "compliance_pass_rate": 100,
+      "direct_adoption_rate": 84,
+      "avg_ideation_min": 6
+    }
+  ],
+  "badcases": [
+    {
+      "id": "BC-01",
+      "category": "观察与推断混杂",
+      "input_summary": "motif_012 低表现官方公告视频拆解",
+      "v1_failure": "v1 Prompt 在 observations 中混入“开场无聊导致流量差”等主观情绪词，且缺少证据时间戳。",
+      "v2_fix": "v2 强制拆离客观观察白名单字段，并用 Zod 正则校验 inferences.evidence_timestamps（MM:SS-MM:SS）与 0–1 置信度。",
+      "status": "resolved"
+    },
+    {
+      "id": "BC-02",
+      "category": "跨垂类硬凑推荐",
+      "input_summary": "库外越界查询「显白美妆口红种草视频怎么拍」",
+      "v1_failure": "纯词向量检索无拒答阈值时，强行召回“高颜值 Figma 网页”视频，产生跨赛道幻觉推荐。",
+      "v2_fix": "新增双层库外拒答门禁（垂类词典 + 最低置信阈值 0.24），明确说明单垂类边界并给出库内替代查询。",
+      "status": "resolved"
+    },
+    {
+      "id": "BC-03",
+      "category": "广告法违禁词泄露",
+      "input_summary": "RECREATE 变体生成「求职简历工具」首 3 秒 Hook",
+      "v1_failure": "模型为强化钩子冲击力，自动生成“全网第一 / 100%有效 / 包过”等高敏广告法违规表述。",
+      "v2_fix": "确立「LLM 负责表达、确定性规则负责安全」边界，在导出 SVML 前置合规词扫描与原台词重合度门禁（≤35%）。",
+      "status": "resolved"
+    }
+  ],
+  "case_breakdown": [
+    {
+      "bucket": "Creative DNA Schema 与事实隔离校验",
+      "count": 15,
+      "passed": 15,
+      "metric_label": "Schema 通过率",
+      "metric_value": "100%"
+    },
+    {
+      "bucket": "库内大白话混合语义搜索",
+      "count": 5,
+      "passed": 5,
+      "metric_label": "Recall@5",
+      "metric_value": "100%"
+    },
+    {
+      "bucket": "跨赛道库外越界拒答门禁",
+      "count": 5,
+      "passed": 5,
+      "metric_label": "正确拒答率",
+      "metric_value": "100%"
+    },
+    {
+      "bucket": "广告法敏感词与边界门禁",
+      "count": 5,
+      "passed": 5,
+      "metric_label": "拦截/放行准确率",
+      "metric_value": "100%"
+    }
+  ]
+}

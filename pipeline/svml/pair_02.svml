@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svml version="1.0" engine="hypit-compatible" source_dna="motif_003" render_mode="code_motion_zero_cost">
+  <meta>
+    <title>MemoCard · 播客与长文 30 秒结构化卡片</title>
+    <audience>AI PM / 行业分析师 / 重度播客听众</audience>
+    <aspect>9:16</aspect>
+    <attribution>Powered by Hypit SVML Architecture</attribution>
+  </meta>
+  <locks>
+    <keep>叙事结构 (4-Stage) | 三连快切 (1.5s/镜) | 输入→处理→检索演示</keep>
+    <reconstruct>产品主角 (MemoCard) | 应用场景 (播客/长文研究) | 视觉色调 (靛蓝/琥珀) | 台词内容</reconstruct>
+  </locks>
+  <timeline>
+    <stage id="Hook" start="0.0s" end="3.5s">
+      <voiceover>听了 2 小时播客转头全忘？丢进这个卡片引擎，30 秒拆出可检索洞察。</voiceover>
+      <beat index="1" duration="1.8s" layout="impact" badge="2 HRS → 30 SEC">
+        <headline>2 小时深度播客听完就忘？</headline>
+        <caption anchor="word_sync">没有结构化沉淀等于白听</caption>
+      </beat>
+      <beat index="2" duration="1.7s" layout="split" badge="ENGINE">
+        <headline>粘贴音频链接 → 自动生成论点卡</headline>
+        <caption anchor="word_sync">带原声时间戳 · 随时语义搜</caption>
+      </beat>
+    </stage>
+    <stage id="Context" start="3.5s" end="8.0s">
+      <voiceover>通勤听到金句没法记、全文转写太长懒得翻、写 PRD 时怎么也想不起那段原话。</voiceover>
+      <beat index="1" duration="1.5s" layout="pain" badge="01 没法记">
+        <headline>地铁听到神洞察，手忙脚乱</headline>
+        <caption anchor="word_sync">截屏时间点回头全忘</caption>
+      </beat>
+      <beat index="2" duration="1.5s" layout="pain" badge="02 太长了">
+        <headline>3 万字语音逐字稿根本不想看</headline>
+        <caption anchor="word_sync">信息密度太低</caption>
+      </beat>
+      <beat index="3" duration="1.5s" layout="pain" badge="03 搜不到">
+        <headline>写方案要引用，死活找不到原段</headline>
+        <caption anchor="word_sync">灵感白白流失</caption>
+      </beat>
+    </stage>
+    <stage id="Reveal" start="8.0s" end="17.0s">
+      <voiceover>现在把链接扔进来，自动按「核心论断 / 反直觉案例 / 原声秒数」拆卡片，大白话直接召回原话。</voiceover>
+      <beat index="1" duration="3.0s" layout="step" badge="STEP 01">
+        <headline>丢入播客或长视频链接</headline>
+        <caption anchor="word_sync">自动切片识别说话人</caption>
+      </beat>
+      <beat index="2" duration="3.0s" layout="step" badge="STEP 02">
+        <headline>按论断 + 案例 + 金句拆卡片</headline>
+        <caption anchor="word_sync">每张卡片绑定精准秒数锚点</caption>
+      </beat>
+      <beat index="3" duration="3.0s" layout="result" badge="RECALL">
+        <headline>输入“商业化留存拆解”秒出原声</headline>
+        <caption anchor="word_sync">点击卡片直接跳回第 42 分 18 秒</caption>
+      </beat>
+    </stage>
+    <stage id="Ending" start="17.0s" end="21.0s">
+      <voiceover>爱听深度播客做行业研究的，这套拆卡结构先收藏起来。</voiceover>
+      <beat index="1" duration="2.0s" layout="metric" badge="RETENTION">
+        <headline>每期播客沉淀 5 张高价值卡</headline>
+        <caption anchor="word_sync">越积越厚的个人研究库</caption>
+      </beat>
+      <beat index="2" duration="2.0s" layout="cta" badge="SAVE FLOW">
+        <headline>收藏这套播客结构化流程</headline>
+        <caption anchor="word_sync">通勤听完直接变资产</caption>
+      </beat>
+    </stage>
+  </timeline>
+</svml>

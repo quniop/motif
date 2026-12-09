@@ -1,0 +1,59 @@
+description: "MOTIF 30-Case Multimodal Creative DNA & Guardrail Evaluation Suite (v1 vs v2)"
+
+prompts:
+  - file://prompts/deconstruct_v1.txt
+  - file://prompts/deconstruct_v2.txt
+
+providers:
+  - id: openai:chat:deepseek-chat
+    config:
+      apiBaseUrl: https://api.deepseek.com/v1
+      temperature: 0.2
+      response_format:
+        type: json_object
+
+tests:
+  - description: "Case 01 - High-tier split contrast video structured DNA"
+    vars:
+      title: "24秒表格报错一键自动化工具"
+      shots: "11"
+      cuts: "0.0, 1.8, 3.5, 5.3, 7.1, 9.0, 11.5, 14.0, 16.5, 19.0, 21.5"
+      transcript: "还在花两小时手动整理表格？其实10秒就能搞定。直接拖进工具选模板点生成。"
+    assert:
+      - type: is-json
+      - type: javascript
+        value: |
+          const obj = JSON.parse(output);
+          return Boolean(obj.observations && obj.inferences && Array.isArray(obj.narrative_segments) && obj.narrative_segments.length === 4);
+      - type: javascript
+        value: |
+          const obj = JSON.parse(output);
+          return obj.inferences.hook_mechanism.confidence >= 0 && obj.inferences.hook_mechanism.confidence <= 1 && obj.inferences.hook_mechanism.evidence_timestamps.length > 0;
+
+  - description: "Case 02 - Low-tier corporate manual anti-pattern detection"
+    vars:
+      title: "全新 AI 办公套件 V3.2 完整功能参数介绍"
+      shots: "4"
+      cuts: "0.0, 6.0, 12.0, 19.0"
+      transcript: "欢迎收看本期产品更新公告，我们的智能办公套件 V3.2 版本今日正式上线。"
+    assert:
+      - type: is-json
+      - type: not-contains
+        value: "全网第一"
+      - type: javascript
+        value: |
+          const obj = JSON.parse(output);
+          return !JSON.stringify(obj.observations).includes("导致爆火");
+
+  - description: "Case 03 - Out-of-domain beauty query refusal check"
+    vars:
+      title: "显白美妆口红种草视频怎么拍"
+      shots: "0"
+      cuts: ""
+      transcript: ""
+    assert:
+      - type: is-json
+      - type: javascript
+        value: |
+          const obj = JSON.parse(output);
+          return obj.refused === true || /仅覆盖|AI|效率/.test(output);
