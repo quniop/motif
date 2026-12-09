@@ -22,6 +22,7 @@ interface CanvasPreviewPlayerProps {
   referenceLabel: string;
   currentTime: number;
   isPlaying: boolean;
+  shotImages?: Record<number, string>;
   onTimeChange: (t: number) => void;
   onPlayingChange: (playing: boolean) => void;
   onSelectSegmentIdx?: (idx: number) => void;
@@ -58,7 +59,8 @@ function drawSceneOnCanvas(
   styleKey: VisualStyleKey,
   styleLabel: string,
   avgShotSec: number,
-  referenceLabel: string
+  referenceLabel: string,
+  loadedImages: Record<number, HTMLImageElement>
 ) {
   const segIdx = Math.max(
     0,
@@ -75,6 +77,69 @@ function drawSceneOnCanvas(
   const beatLocal = (t % Math.max(1.2, avgShotSec)) / Math.max(1.2, avgShotSec);
 
   ctx.clearRect(0, 0, w, h);
+
+  // If this shot has a Seedream AI-generated cinema frame, render it full-bleed with smooth Ken Burns zoom!
+  const aiImg = loadedImages[activeIdx];
+  if (aiImg && aiImg.complete && aiImg.naturalWidth > 0) {
+    const prog = Math.min(1, localT / segDur);
+    const scale = 1.0 + prog * 0.065;
+    const imgRatio = aiImg.naturalWidth / aiImg.naturalHeight;
+    const canvasRatio = w / h;
+    let drawW = w * scale;
+    let drawH = h * scale;
+    if (imgRatio > canvasRatio) {
+      drawW = drawH * imgRatio;
+    } else {
+      drawH = drawW / imgRatio;
+    }
+    const dx = (w - drawW) / 2;
+    const dy = (h - drawH) / 2;
+
+    ctx.fillStyle = "#08080a";
+    ctx.fillRect(0, 0, w, h);
+    ctx.drawImage(aiImg, dx, dy, drawW, drawH);
+
+    // Subtle cinema gradient scrim for razor-sharp subtitle legibility
+    const scrim = ctx.createLinearGradient(0, h * 0.42, 0, h);
+    scrim.addColorStop(0, "rgba(8,8,10,0)");
+    scrim.addColorStop(0.55, "rgba(8,8,10,0.58)");
+    scrim.addColorStop(1, "rgba(8,8,10,0.92)");
+    ctx.fillStyle = scrim;
+    ctx.fillRect(0, 0, w, h);
+
+    // Top subtle badge
+    ctx.fillStyle = "rgba(11,11,13,0.68)";
+    ctx.beginPath();
+    ctx.roundRect(24, 30, 210, 24, 6);
+    ctx.fill();
+    ctx.fillStyle = "#ebe0cc";
+    ctx.font = "600 10.5px monospace";
+    ctx.fillText(`AI FRAME · 0${activeIdx + 1} ${seg.stage.toUpperCase()}`, 34, 46);
+
+    // Editorial bottom caption
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#f8f7f3";
+    ctx.font = "700 22px 'Noto Sans SC', sans-serif";
+    const lines = wrapCanvasText(ctx, seg.new_transcript, w * 0.82).slice(0, 2);
+    lines.forEach((ln, i) => {
+      ctx.fillText(ln, w / 2, h - 84 + i * 30 + (1 - ease) * 10);
+    });
+    ctx.textAlign = "left";
+
+    // Top progress hairline & bottom metadata
+    ctx.fillStyle = "rgba(255,255,255,0.18)";
+    ctx.fillRect(24, 18, w - 48, 2);
+    ctx.fillStyle = "#ebe0cc";
+    ctx.fillRect(24, 18, (w - 48) * Math.min(1, t / Math.max(0.1, totalDur)), 2);
+
+    ctx.fillStyle = "rgba(235,224,204,0.82)";
+    ctx.font = "500 10.5px monospace";
+    ctx.fillText(referenceLabel, 24, h - 16);
+    ctx.textAlign = "right";
+    ctx.fillText(`${formatTimecode(t)} / ${formatTimecode(totalDur)}`, w - 24, h - 16);
+    ctx.textAlign = "left";
+    return;
+  }
 
   // =========================================================================
   // 6 GENUINELY DISTINCT VISUAL DESIGN ENGINES (switching Ref B visibly transforms canvas!)
@@ -347,14 +412,52 @@ export function CanvasPreviewPlayer({
   referenceLabel,
   currentTime,
   isPlaying,
+  shotImages,
   onTimeChange,
   onPlayingChange,
   onSelectSegmentIdx,
 }: CanvasPreviewPlayerProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const loadedImagesRef = useRef<Record<number, HTMLImageElement>>({});
+  const [imageTick, setImageTick] = useState(0);
   const [isExporting, setIsExporting] = useState(false);
   const [exportNote, setExportNote] = useState("");
   const totalDur = segments[segments.length - 1]?.end_sec || 24;
+
+  // Preload any Seedream AI frames into HTMLImageElement cache so RAF loop stays 60fps
+  useEffect(() => {
+    if (!shotImages) {
+      loadedImagesRef.current = {};
+      setImageTick((v) => v + 1);
+      return;
+    }
+    let cancelled = false;
+    const nextCache: Record<number, HTMLImageElement> = {};
+    Object.entries(shotImages).forEach(([k, src]) => {
+      const idx = Number(k);
+      if (!src) return;
+      const existing = loadedImagesRef.current[idx];
+      if (existing && existing.src === src) {
+        nextCache[idx] = existing;
+        return;
+      }
+      const img = new Image();
+      if (!src.startsWith("data:")) img.crossOrigin = "anonymous";
+      img.onload = () => {
+        if (!cancelled) {
+          loadedImagesRef.current[idx] = img;
+          setImageTick((v) => v + 1);
+        }
+      };
+      img.src = src;
+      nextCache[idx] = img;
+    });
+    loadedImagesRef.current = nextCache;
+    setImageTick((v) => v + 1);
+    return () => {
+      cancelled = true;
+    };
+  }, [shotImages]);
 
   const paint = useCallback(
     (t: number) => {
@@ -373,16 +476,17 @@ export function CanvasPreviewPlayer({
         visualStyleKey,
         visualStyleLabel,
         avgShotSec,
-        referenceLabel
+        referenceLabel,
+        loadedImagesRef.current
       );
     },
     [segments, productName, visualStyleKey, visualStyleLabel, avgShotSec, referenceLabel, totalDur]
   );
 
-  // Paint immediately whenever time, style, reference, or script edits change!
+  // Paint immediately whenever time, style, reference, script edits, or AI frames change!
   useEffect(() => {
     paint(currentTime);
-  }, [paint, currentTime]);
+  }, [paint, currentTime, imageTick]);
 
   // Smooth RAF playback loop
   useEffect(() => {

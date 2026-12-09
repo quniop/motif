@@ -131,7 +131,7 @@ export function MotifStudioApp({
     navigate("studio");
   };
 
-  // Real browser-side pixel-delta cut detection + optional live DeepSeek diagnosis!
+  // Real browser-side pixel-delta cut detection + Ark Multimodal Vision (Doubao Seed 2.1 Pro) keyframe reading!
   const handleImportLocalVideo = async (file: File) => {
     const objectUrl = URL.createObjectURL(file);
     setUploadScanningPct(5);
@@ -149,11 +149,22 @@ export function MotifStudioApp({
             avgShotSec: scan.avgShotSec,
             cutsSec: scan.cutsSec,
             dominantTone: scan.dominantTone,
+            keyframes: scan.keyframes,
           }),
         });
         if (resp.ok) {
-          const data = (await resp.json()) as { analysis?: typeof llmAnalysis };
-          llmAnalysis = data.analysis;
+          const data = (await resp.json()) as {
+            engine?: string;
+            model_used?: string;
+            analysis?: Record<string, unknown>;
+          };
+          if (data.analysis) {
+            llmAnalysis = {
+              ...data.analysis,
+              _engine: data.engine,
+              _model_used: data.model_used,
+            };
+          }
         }
       } catch {
         // client-side real cut scan still succeeds cleanly

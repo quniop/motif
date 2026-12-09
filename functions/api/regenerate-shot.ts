@@ -2,10 +2,20 @@ import { runComplianceGate } from "../../src/lib/compliance";
 import type { GeneratedSegment } from "../../src/lib/types";
 
 interface Env {
+  ARK_API_KEY?: string;
   LLM_API_KEY?: string;
   LLM_BASE_URL?: string;
   LLM_MODEL?: string;
 }
+
+const ARK_BASE = "https://ark.cn-beijing.volces.com/api/v3";
+const ARK_TEXT_MODELS = new Set([
+  "doubao-seed-2-1-pro-260915",
+  "doubao-seed-2-1-lite-260915",
+  "deepseek-v4-1-flash-261017",
+  "kimi-k3-1-pro-261024",
+  "glm-5-4-261123",
+]);
 
 export const onRequestPost = async (context: { request: Request; env: Env }) => {
   try {
@@ -16,28 +26,60 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
       visualStyle: string;
       instruction?: string;
       referenceSource?: string;
+      model?: string;
       byok?: { apiKey?: string; baseUrl?: string; model?: string };
     };
 
     const seg = body.segment;
     const instruction = (body.instruction || "强化节奏张力，让表达更具体、更像苹果/Linear 产品发布片").trim();
-    const apiKey = body.byok?.apiKey?.trim() || context.env.LLM_API_KEY?.trim() || "";
-    const baseUrl = (body.byok?.baseUrl?.trim() || context.env.LLM_BASE_URL?.trim() || "https://api.deepseek.com/v1").replace(/\/$/, "");
-    const model = body.byok?.model?.trim() || context.env.LLM_MODEL?.trim() || "deepseek-chat";
+
+    const requestedModel = body.byok?.model?.trim() || body.model?.trim() || "";
+    const useArk = !body.byok?.apiKey?.trim() && ARK_TEXT_MODELS.has(requestedModel) && !!context.env.ARK_API_KEY?.trim();
+
+    const apiKey = body.byok?.apiKey?.trim()
+      ? body.byok.apiKey.trim()
+      : useArk
+        ? context.env.ARK_API_KEY!.trim()
+        : context.env.LLM_API_KEY?.trim() || context.env.ARK_API_KEY?.trim() || "";
+
+    const baseUrl = (
+      body.byok?.baseUrl?.trim()
+        ? body.byok.baseUrl.trim()
+        : useArk || (!context.env.LLM_API_KEY?.trim() && !!context.env.ARK_API_KEY?.trim())
+          ? ARK_BASE
+          : context.env.LLM_BASE_URL?.trim() || "https://api.deepseek.com/v1"
+    ).replace(/\/$/, "");
+
+    const model = body.byok?.model?.trim()
+      ? body.byok.model.trim()
+      : useArk
+        ? requestedModel
+        : context.env.LLM_MODEL?.trim() || "deepseek-chat";
 
     let updated: GeneratedSegment | null = null;
     let engine: "live_llm" | "structured_fallback" = "structured_fallback";
 
-    if (apiKey) {
+    const attemptCalls: Array<{ key: string; url: string; mdl: string }> = [];
+    if (apiKey) attemptCalls.push({ key: apiKey, url: baseUrl, mdl: model });
+    if (useArk && context.env.LLM_API_KEY?.trim()) {
+      attemptCalls.push({
+        key: context.env.LLM_API_KEY.trim(),
+        url: (context.env.LLM_BASE_URL?.trim() || "https://api.deepseek.com/v1").replace(/\/$/, ""),
+        mdl: context.env.LLM_MODEL?.trim() || "deepseek-chat",
+      });
+    }
+
+    let usedModel = model;
+    for (const attempt of attemptCalls) {
       try {
-        const resp = await fetch(`${baseUrl}/chat/completions`, {
+        const resp = await fetch(`${attempt.url}/chat/completions`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            Authorization: `Bearer ${apiKey}`,
+            Authorization: `Bearer ${attempt.key}`,
           },
           body: JSON.stringify({
-            model,
+            model: attempt.mdl,
             temperature: 0.78,
             response_format: { type: "json_object" },
             messages: [
@@ -81,10 +123,12 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
               kept_skeleton: parsed.kept_skeleton || seg.kept_skeleton,
             };
             engine = "live_llm";
+            usedModel = attempt.mdl;
+            break;
           }
         }
       } catch {
-        // fallback cleanly below
+        // try next fallback provider
       }
     }
 
@@ -100,7 +144,7 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
     return new Response(
       JSON.stringify({
         engine,
-        model_used: engine === "live_llm" ? model : "MOTIF-Shot-Refiner-Fallback",
+        model_used: engine === "live_llm" ? usedModel : "MOTIF-Shot-Refiner-Fallback",
         segment: updated,
         compliance,
       }),

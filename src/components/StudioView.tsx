@@ -22,8 +22,11 @@ import {
   Check,
   Copy,
   Download,
+  Film,
   History,
+  Image as ImageIcon,
   Layers,
+  Loader2,
   Pause,
   Play,
   Plus,
@@ -56,6 +59,39 @@ interface ShotVersion {
   model: string;
   note: string;
 }
+
+interface ShotAiFrame {
+  dataUri: string;
+  imageUrl: string;
+  model: string;
+}
+
+interface ShotAiVideo {
+  taskId: string;
+  status: "queued" | "running" | "succeeded" | "failed";
+  mode: "image_to_video" | "text_to_video";
+  model: string;
+  videoUrl: string | null;
+  error: string | null;
+}
+
+const TEXT_MODEL_OPTIONS = [
+  { id: "deepseek-chat", label: "DeepSeek Chat (已就绪)" },
+  { id: "deepseek-v4-1-flash-261017", label: "DeepSeek V4.1 Flash (方舟)" },
+  { id: "doubao-seed-2-1-pro-260915", label: "Doubao Seed 2.1 Pro (方舟)" },
+  { id: "kimi-k3-1-pro-261024", label: "Kimi K3.1 Pro (方舟)" },
+  { id: "glm-5-4-261123", label: "GLM 5.4 (方舟)" },
+] as const;
+
+const IMAGE_MODEL_OPTIONS = [
+  { id: "doubao-seedream-5-5-261028", label: "Seedream 5.5 旗舰 (已就绪)" },
+  { id: "doubao-seedream-5-0-flash-260915", label: "Seedream 5.0 Flash (方舟)" },
+] as const;
+
+const VIDEO_MODEL_OPTIONS = [
+  { id: "doubao-seedance-2-5-flash-261115", label: "Seedance 2.5 Flash (方舟)" },
+  { id: "doubao-seedance-2-5-260628", label: "Seedance 2.5 Pro (方舟)" },
+] as const;
 
 export function StudioView({
   corpus,
@@ -90,11 +126,27 @@ export function StudioView({
   const [showDimLocks, setShowDimLocks] = useState(false);
   const [copiedSvml, setCopiedSvml] = useState(false);
 
-  // Optional BYOK override (Cloudflare already has live DeepSeek secret configured!)
+  // Optional BYOK override (Cloudflare already has live DeepSeek + Volcengine Ark secrets configured!)
+  const [selectedTextModel, setSelectedTextModel] = useState<string>("deepseek-chat");
+  const [selectedImageModel, setSelectedImageModel] = useState<string>("doubao-seedream-5-5-261028");
+  const [selectedVideoModel, setSelectedVideoModel] = useState<string>("doubao-seedance-2-5-flash-261115");
+  const [shotFrames, setShotFrames] = useState<Record<number, ShotAiFrame>>({});
+  const [shotVideos, setShotVideos] = useState<Record<number, ShotAiVideo>>({});
+  const [generatingFrameIdx, setGeneratingFrameIdx] = useState<number | null>(null);
+  const [submittingVideoIdx, setSubmittingVideoIdx] = useState<number | null>(null);
+  const pollTimersRef = useRef<Record<number, ReturnType<typeof setInterval>>>({});
+
   const [showByok, setShowByok] = useState(false);
   const [byokKey, setByokKey] = useState("");
   const [byokBaseUrl, setByokBaseUrl] = useState("https://api.deepseek.com/v1");
   const [byokModel, setByokModel] = useState("deepseek-chat");
+
+  useEffect(() => {
+    const timers = pollTimersRef.current;
+    return () => {
+      Object.values(timers).forEach((t) => clearInterval(t));
+    };
+  }, []);
 
   useEffect(() => {
     setMode(initialMode);
@@ -300,6 +352,7 @@ export function StudioView({
       coreBenefit: activeProject.core_benefit,
       visualTone: composedVisualTone,
       dimensions: activeProject.dimensions,
+      model: selectedTextModel,
       byok: byokKey.trim()
         ? { apiKey: byokKey.trim(), baseUrl: byokBaseUrl.trim(), model: byokModel.trim() }
         : undefined,
@@ -402,6 +455,7 @@ export function StudioView({
           visualStyle: `${visualStyleLabel} (${visualSrc.creative_style?.visual_signature || ""})`,
           instruction: shotInstruction.trim() || "强化第一秒画面与句式张力，精简字数、提升科技高级感",
           referenceSource: `Ref A (${narrativeSrc.video_id}) + Ref B (${visualStyleLabel}) + Ref C (${pacingSrc.observations.avg_shot_duration_sec}s/镜)`,
+          model: selectedTextModel,
           byok: byokKey.trim()
             ? { apiKey: byokKey.trim(), baseUrl: byokBaseUrl.trim(), model: byokModel.trim() }
             : undefined,
@@ -459,6 +513,164 @@ export function StudioView({
     });
     showToast(`已切换镜头 0${idx + 1} 至 v${ver.version}`);
   };
+
+  // --- Volcengine Ark Seedream 5.5 / 5.0 Flash: Generate Real Cinema Frame for Selected Shot ---
+  const generateShotFrame = async (idx: number) => {
+    const seg = storyboard.segments[idx];
+    if (!seg) return;
+    setGeneratingFrameIdx(idx);
+    try {
+      const resp = await fetch("/api/generate-frame", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          productName: activeProject.product_name,
+          visualStyle: `${visualStyleLabel} (${visualSrc.creative_style?.visual_signature || ""})`,
+          visualDirection: seg.visual_direction,
+          transcript: seg.new_transcript,
+          stage: `${seg.stage} (${seg.label_zh})`,
+          model: selectedImageModel,
+        }),
+      });
+      const data = (await resp.json()) as {
+        data_uri?: string;
+        image_url?: string;
+        model_used?: string;
+        error?: string;
+      };
+      if (!resp.ok || (!data.data_uri && !data.image_url)) {
+        showToast(`生图失败：${data.error || "请稍后重试"}`);
+        return;
+      }
+      setShotFrames((prev) => ({
+        ...prev,
+        [idx]: {
+          dataUri: data.data_uri || data.image_url || "",
+          imageUrl: data.image_url || data.data_uri || "",
+          model: data.model_used || selectedImageModel,
+        },
+      }));
+      setPreviewTime(seg.start_sec + 0.08);
+      showToast(`镜头 0${idx + 1} 已由 ${data.model_used || selectedImageModel} 生成实景画帧并载入画布`);
+    } catch {
+      showToast("生图请求异常，请检查网络后重试");
+    } finally {
+      setGeneratingFrameIdx(null);
+    }
+  };
+
+  // --- Volcengine Ark Seedance 2.5 Flash / Pro: Async Real AI Video (I2V if Seedream frame exists, else T2V) ---
+  const generateShotVideo = async (idx: number) => {
+    const seg = storyboard.segments[idx];
+    if (!seg) return;
+    setSubmittingVideoIdx(idx);
+
+    if (pollTimersRef.current[idx]) {
+      clearInterval(pollTimersRef.current[idx]);
+      delete pollTimersRef.current[idx];
+    }
+
+    const existingFrame = shotFrames[idx];
+    const firstFrameUrl = existingFrame?.imageUrl || existingFrame?.dataUri || undefined;
+
+    try {
+      const resp = await fetch("/api/generate-video", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          productName: activeProject.product_name,
+          visualStyle: `${visualStyleLabel} (${visualSrc.creative_style?.visual_signature || ""})`,
+          visualDirection: seg.visual_direction,
+          transcript: seg.new_transcript,
+          stage: `${seg.stage} (${seg.label_zh})`,
+          firstFrameUrl,
+          duration: 5,
+          generateAudio: true,
+          model: selectedVideoModel,
+        }),
+      });
+      const data = (await resp.json()) as {
+        task_id?: string;
+        status?: string;
+        mode?: "image_to_video" | "text_to_video";
+        model_used?: string;
+        error?: string;
+      };
+      if (!resp.ok || !data.task_id) {
+        showToast(`视频任务提交失败：${data.error || "请稍后重试"}`);
+        return;
+      }
+
+      const taskId = data.task_id;
+      const modeLabel = data.mode === "image_to_video" ? "首帧图生视频" : "文生视频";
+      setShotVideos((prev) => ({
+        ...prev,
+        [idx]: {
+          taskId,
+          status: "queued",
+          mode: data.mode || "text_to_video",
+          model: data.model_used || selectedVideoModel,
+          videoUrl: null,
+          error: null,
+        },
+      }));
+      showToast(`已提交 ${data.model_used || selectedVideoModel} ${modeLabel}任务，正在自动轮询渲染进度...`);
+
+      let pollCount = 0;
+      pollTimersRef.current[idx] = setInterval(async () => {
+        pollCount += 1;
+        if (pollCount > 45) {
+          clearInterval(pollTimersRef.current[idx]);
+          delete pollTimersRef.current[idx];
+          return;
+        }
+        try {
+          const pollResp = await fetch(`/api/generate-video?id=${encodeURIComponent(taskId)}`);
+          if (!pollResp.ok) return;
+          const pData = (await pollResp.json()) as {
+            status?: string;
+            video_url?: string | null;
+            error?: string | null;
+          };
+          const st = (pData.status || "running") as ShotAiVideo["status"];
+          setShotVideos((prev) => {
+            const cur = prev[idx];
+            if (!cur || cur.taskId !== taskId) return prev;
+            return {
+              ...prev,
+              [idx]: {
+                ...cur,
+                status: st,
+                videoUrl: pData.video_url || cur.videoUrl,
+                error: pData.error || null,
+              },
+            };
+          });
+          if (st === "succeeded" || st === "failed") {
+            clearInterval(pollTimersRef.current[idx]);
+            delete pollTimersRef.current[idx];
+            if (st === "succeeded") {
+              showToast(`镜头 0${idx + 1} 的 Seedance 2.5 真 AI 视频已渲染完成！`);
+            }
+          }
+        } catch {
+          // keep polling
+        }
+      }, 4000);
+    } catch {
+      showToast("视频任务提交失败，请重试");
+    } finally {
+      setSubmittingVideoIdx(null);
+    }
+  };
+
+  const shotImageDataUris = useMemo(() => {
+    const out: Record<number, string> = {};
+    Object.entries(shotFrames).forEach(([k, v]) => {
+      if (v?.dataUri) out[Number(k)] = v.dataUri;
+    });
+    return out;
+  }, [shotFrames]);
 
   const updateShotField = (idx: number, field: "visual_direction" | "new_transcript", val: string) => {
     const nextSegments = storyboard.segments.map((s, i) => (i === idx ? { ...s, [field]: val } : s));
@@ -548,7 +760,7 @@ export function StudioView({
 
       {uploadScanningPct !== null && (
         <div className="rounded-xl border border-[#ebe0cc]/30 bg-[#121216] px-4 py-2.5 text-[12.5px] text-[#ebe0cc]">
-          正在浏览器内逐帧计算像素帧差切镜点并调用 DeepSeek 生成结构诊断（{uploadScanningPct}%）...
+          正在浏览器内逐帧计算像素帧差切镜点并调用 Doubao Seed 2.1 Pro 多模态视觉读帧（{uploadScanningPct}%）...
         </div>
       )}
 
@@ -591,6 +803,18 @@ export function StudioView({
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
+              <select
+                aria-label="选择脚本推理模型"
+                value={selectedTextModel}
+                onChange={(e) => setSelectedTextModel(e.target.value)}
+                className="h-8 rounded-md border border-white/12 bg-[#0b0b0d] px-2 text-[11.5px] text-[#d4d4d8]"
+              >
+                {TEXT_MODEL_OPTIONS.map((opt) => (
+                  <option key={opt.id} value={opt.id}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
               <button
                 type="button"
                 onClick={() => setShowDimLocks((s) => !s)}
@@ -612,7 +836,7 @@ export function StudioView({
                 className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#ebe0cc] px-3.5 text-[12px] font-semibold text-[#111113] hover:bg-[#f5ecdc] disabled:opacity-50"
               >
                 {isGeneratingAll ? <RefreshCw className="size-3.5 animate-spin" /> : <Sparkles className="size-3.5" />}
-                {isGeneratingAll ? "DeepSeek 正在合成..." : "DeepSeek 按配方重生成全片"}
+                {isGeneratingAll ? "正在按配方生成..." : "按配方重生成全片"}
               </button>
             </div>
           </div>
@@ -806,6 +1030,7 @@ export function StudioView({
                 referenceLabel={`Ref A (${narrativeSrc.video_id}) × Ref B (${visualStyleLabel}) × Ref C (${pacingSrc.observations.avg_shot_duration_sec}s/cut)`}
                 currentTime={previewTime}
                 isPlaying={previewPlaying}
+                shotImages={shotImageDataUris}
                 onTimeChange={setPreviewTime}
                 onPlayingChange={setPreviewPlaying}
                 onSelectSegmentIdx={setSelectedShotIdx}
@@ -814,26 +1039,37 @@ export function StudioView({
               {/* Storyboard 4 Shot Selector Strip */}
               <div className="space-y-2 border-t border-white/8 pt-3.5">
                 <div className="font-mono-tech text-[10.5px] uppercase tracking-wider text-[#8a8a93]">
-                  STORYBOARD · 点击镜头进入右侧 Inspector 精修与重生成
+                  STORYBOARD · 点击镜头进入右侧 Inspector 精修、生图或生成 AI 视频
                 </div>
                 <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
                   {storyboard.segments.map((seg, idx) => {
                     const isSel = selectedShotIdx === idx;
                     const vCount = shotHistory[idx]?.length || 1;
+                    const aiFrame = shotFrames[idx];
+                    const aiVid = shotVideos[idx];
                     return (
                       <button
                         key={seg.stage}
                         type="button"
                         onClick={() => selectShotAndJump(idx)}
-                        className={`rounded-xl border p-2.5 text-left transition-colors ${
+                        className={`overflow-hidden rounded-xl border p-2.5 text-left transition-colors ${
                           isSel
                             ? "border-[#ebe0cc] bg-[#ebe0cc]/12"
                             : "border-white/8 bg-[#0b0b0d] hover:border-white/22"
                         }`}
                       >
+                        {aiFrame?.dataUri && (
+                          <img
+                            src={aiFrame.dataUri}
+                            alt={`镜头 0${idx + 1} AI 画面`}
+                            className="mb-2 aspect-video w-full rounded-md object-cover"
+                          />
+                        )}
                         <div className="flex items-center justify-between font-mono-tech text-[10px]">
                           <span className="text-[#ebe0cc]">0{idx + 1} {seg.stage}</span>
-                          <span className="text-[#6e6e76]">v{vCount}</span>
+                          <span className="text-[#6e6e76]">
+                            {aiVid?.status === "succeeded" ? "MP4" : aiFrame ? "IMG" : `v${vCount}`}
+                          </span>
                         </div>
                         <div className="mt-1 truncate text-[12px] font-medium text-[#f5f4f0]">
                           {seg.label_zh}
@@ -911,7 +1147,7 @@ export function StudioView({
               {/* L5 Single-Shot AI Regeneration */}
               <div className="space-y-2.5 border-t border-white/8 pt-3.5">
                 <label htmlFor="regen-prompt" className="block text-[11px] font-medium text-[#ebe0cc]">
-                  单镜头 AI 精修指令（实时调用 DeepSeek）
+                  单镜头文案精修指令（实时调用所选大模型）
                 </label>
                 <input
                   id="regen-prompt"
@@ -928,8 +1164,146 @@ export function StudioView({
                   className="flex h-9 w-full items-center justify-center gap-1.5 rounded-lg bg-[#ebe0cc] text-[12px] font-semibold text-[#111113] hover:bg-[#f5ecdc] disabled:opacity-50"
                 >
                   {isRegeningShot ? <RefreshCw className="size-3.5 animate-spin" /> : <Sparkles className="size-3.5" />}
-                  {isRegeningShot ? "DeepSeek 重做当前镜头中..." : "重新生成当前镜头（保留版本对比）"}
+                  {isRegeningShot ? "重做当前镜头中..." : "重新生成当前镜头（保留版本对比）"}
                 </button>
+              </div>
+
+              {/* Volcengine Ark Multimodal Generation: Seedream 5.5 Image + Seedance 2.5 Video */}
+              <div className="space-y-3 border-t border-white/8 pt-3.5">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono-tech text-[10.5px] uppercase tracking-wider text-[#ebe0cc]">
+                    VOLCENGINE ARK · 真画面与视频生成
+                  </span>
+                  {shotFrames[selectedShotIdx] && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setShotFrames((prev) => {
+                          const next = { ...prev };
+                          delete next[selectedShotIdx];
+                          return next;
+                        })
+                      }
+                      className="text-[10.5px] text-[#8a8a93] hover:text-[#f5f4f0]"
+                    >
+                      恢复矢量画布
+                    </button>
+                  )}
+                </div>
+
+                {/* Seedream 5.5 Frame Gen */}
+                <div className="space-y-1.5 rounded-xl border border-white/8 bg-[#0b0b0d] p-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-medium text-[#d4d4d8]">AI 电影分镜图</span>
+                    <select
+                      aria-label="选择生图模型"
+                      value={selectedImageModel}
+                      onChange={(e) => setSelectedImageModel(e.target.value)}
+                      className="rounded border border-white/10 bg-[#121216] px-1.5 py-0.5 text-[10.5px] text-[#a1a1a8]"
+                    >
+                      {IMAGE_MODEL_OPTIONS.map((opt) => (
+                        <option key={opt.id} value={opt.id}>
+                          {opt.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <button
+                    type="button"
+                    disabled={generatingFrameIdx === selectedShotIdx}
+                    onClick={() => generateShotFrame(selectedShotIdx)}
+                    className="flex h-8 w-full items-center justify-center gap-1.5 rounded-lg border border-[#ebe0cc]/35 bg-[#ebe0cc]/12 text-[11.5px] font-medium text-[#ebe0cc] hover:bg-[#ebe0cc] hover:text-[#111113] disabled:opacity-50"
+                  >
+                    {generatingFrameIdx === selectedShotIdx ? (
+                      <Loader2 className="size-3.5 animate-spin" />
+                    ) : (
+                      <ImageIcon className="size-3.5" />
+                    )}
+                    {generatingFrameIdx === selectedShotIdx
+                      ? "Seedream 渲染画面中..."
+                      : shotFrames[selectedShotIdx]
+                        ? "重新生成本镜分镜图"
+                        : "生成本镜分镜图（直入画布）"}
+                  </button>
+                </div>
+
+                {/* Seedance 2.5 Video Gen */}
+                <div className="space-y-2 rounded-xl border border-white/8 bg-[#0b0b0d] p-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-medium text-[#d4d4d8]">
+                      AI 实景短视频 (5s 有声)
+                    </span>
+                    <select
+                      aria-label="选择视频生成模型"
+                      value={selectedVideoModel}
+                      onChange={(e) => setSelectedVideoModel(e.target.value)}
+                      className="rounded border border-white/10 bg-[#121216] px-1.5 py-0.5 text-[10.5px] text-[#a1a1a8]"
+                    >
+                      {VIDEO_MODEL_OPTIONS.map((opt) => (
+                        <option key={opt.id} value={opt.id}>
+                          {opt.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <button
+                    type="button"
+                    disabled={
+                      submittingVideoIdx === selectedShotIdx ||
+                      shotVideos[selectedShotIdx]?.status === "queued" ||
+                      shotVideos[selectedShotIdx]?.status === "running"
+                    }
+                    onClick={() => generateShotVideo(selectedShotIdx)}
+                    className="flex h-8 w-full items-center justify-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.06] text-[11.5px] font-medium text-[#f5f4f0] hover:border-[#ebe0cc]/50 hover:text-[#ebe0cc] disabled:opacity-50"
+                  >
+                    {submittingVideoIdx === selectedShotIdx ||
+                    shotVideos[selectedShotIdx]?.status === "queued" ||
+                    shotVideos[selectedShotIdx]?.status === "running" ? (
+                      <Loader2 className="size-3.5 animate-spin" />
+                    ) : (
+                      <Film className="size-3.5" />
+                    )}
+                    {submittingVideoIdx === selectedShotIdx
+                      ? "提交 Seedance 任务..."
+                      : shotVideos[selectedShotIdx]?.status === "queued"
+                        ? "排队中 (queued)..."
+                        : shotVideos[selectedShotIdx]?.status === "running"
+                          ? "Seedance 云端渲染中..."
+                          : shotFrames[selectedShotIdx]
+                            ? "以当前分镜图为首帧生成 5s 视频"
+                            : "文生 5s 真 AI 视频 (Seedance 2.5)"}
+                  </button>
+
+                  {shotVideos[selectedShotIdx]?.error && (
+                    <p className="text-[11px] text-[#f87171]">{shotVideos[selectedShotIdx].error}</p>
+                  )}
+
+                  {shotVideos[selectedShotIdx]?.videoUrl && (
+                    <div className="space-y-1.5 pt-1">
+                      <video
+                        src={shotVideos[selectedShotIdx].videoUrl || undefined}
+                        controls
+                        loop
+                        playsInline
+                        className="aspect-video w-full rounded-lg border border-white/10 bg-black"
+                      />
+                      <div className="flex items-center justify-between text-[10.5px]">
+                        <span className="font-mono-tech text-[#34d399]">
+                          {shotVideos[selectedShotIdx].model}
+                        </span>
+                        <a
+                          href={shotVideos[selectedShotIdx].videoUrl || "#"}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1 text-[#ebe0cc] hover:underline"
+                        >
+                          <Download className="size-3" />
+                          下载 MP4
+                        </a>
+                      </div>
+                    </div>
+                  )}
+                </div>
               </div>
 
               {/* Version Comparison Strip (v1 / v2 / v3) */}

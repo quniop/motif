@@ -7,10 +7,20 @@ import {
 import type { CreativeDNA, DimensionConfig } from "../../src/lib/types";
 
 interface Env {
+  ARK_API_KEY?: string;
   LLM_API_KEY?: string;
   LLM_BASE_URL?: string;
   LLM_MODEL?: string;
 }
+
+const ARK_BASE = "https://ark.cn-beijing.volces.com/api/v3";
+const ARK_TEXT_MODELS = new Set([
+  "doubao-seed-2-1-pro-260915",
+  "doubao-seed-2-1-lite-260915",
+  "deepseek-v4-1-flash-261017",
+  "kimi-k3-1-pro-261024",
+  "glm-5-4-261123",
+]);
 
 export const onRequestPost = async (context: { request: Request; env: Env }) => {
   try {
@@ -22,6 +32,7 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
       coreBenefit?: string;
       visualTone?: string;
       dimensions?: DimensionConfig;
+      model?: string;
       byok?: { apiKey?: string; baseUrl?: string; model?: string };
     };
 
@@ -38,16 +49,46 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
       dimensions: body.dimensions || DEFAULT_DIMENSIONS,
     };
 
-    const apiKey = body.byok?.apiKey?.trim() || context.env.LLM_API_KEY?.trim() || "";
-    const baseUrl = body.byok?.baseUrl?.trim() || context.env.LLM_BASE_URL?.trim() || "https://api.deepseek.com/v1";
-    const model = body.byok?.model?.trim() || context.env.LLM_MODEL?.trim() || "deepseek-chat";
+    const requestedModel = body.byok?.model?.trim() || body.model?.trim() || "";
+    const useArk = !body.byok?.apiKey?.trim() && ARK_TEXT_MODELS.has(requestedModel) && !!context.env.ARK_API_KEY?.trim();
+
+    const apiKey = body.byok?.apiKey?.trim()
+      ? body.byok.apiKey.trim()
+      : useArk
+        ? context.env.ARK_API_KEY!.trim()
+        : context.env.LLM_API_KEY?.trim() || context.env.ARK_API_KEY?.trim() || "";
+
+    const baseUrl = body.byok?.baseUrl?.trim()
+      ? body.byok.baseUrl.trim()
+      : useArk || (!context.env.LLM_API_KEY?.trim() && !!context.env.ARK_API_KEY?.trim())
+        ? ARK_BASE
+        : context.env.LLM_BASE_URL?.trim() || "https://api.deepseek.com/v1";
+
+    const model = body.byok?.model?.trim()
+      ? body.byok.model.trim()
+      : useArk
+        ? requestedModel
+        : context.env.LLM_MODEL?.trim() || "deepseek-chat";
 
     let result;
     if (apiKey) {
       try {
         result = await generateVariantWithLLM(input, { apiKey, baseUrl, model });
       } catch {
-        result = buildStructuredFallback(input);
+        // If an Ark model isn't activated yet, automatically fall back to live DeepSeek before deterministic skeleton!
+        if (useArk && context.env.LLM_API_KEY?.trim()) {
+          try {
+            result = await generateVariantWithLLM(input, {
+              apiKey: context.env.LLM_API_KEY.trim(),
+              baseUrl: context.env.LLM_BASE_URL?.trim() || "https://api.deepseek.com/v1",
+              model: context.env.LLM_MODEL?.trim() || "deepseek-chat",
+            });
+          } catch {
+            result = buildStructuredFallback(input);
+          }
+        } else {
+          result = buildStructuredFallback(input);
+        }
       }
     } else {
       result = buildStructuredFallback(input);
