@@ -98,13 +98,14 @@ export function searchCorpus(
   opts: {
     query?: string;
     tier?: PerformanceTier | "all";
-    hypitOnly?: boolean;
+    /** 只返回「结构可直接套用」的条目 */
+    templateOnly?: boolean;
     disabledIntentIds?: string[];
   }
 ): SearchResponse {
   const rawQuery = (opts.query || "").trim();
   const tier = opts.tier || "all";
-  const hypitOnly = Boolean(opts.hypitOnly);
+  const templateOnly = Boolean(opts.templateOnly);
   const disabled = new Set(opts.disabledIntentIds || []);
 
   const parsedIntents = parseCreativeIntents(rawQuery).map((it) => ({
@@ -114,7 +115,7 @@ export function searchCorpus(
 
   const pool = corpus.filter((item) => {
     if (tier !== "all" && item.meta.performance_tier !== tier) return false;
-    if (hypitOnly && !item.reusability.hypit_template_ready) return false;
+    if (templateOnly && !item.reusability.template_ready) return false;
     return true;
   });
 
@@ -205,7 +206,7 @@ export function searchCorpus(
     if (activeIds.has("editorial_visual")) {
       adjustNotes.push("可在 Creative Composer 中替换为更克制的视觉基因");
     }
-    if (!item.reusability.hypit_template_ready) {
+    if (!item.reusability.template_ready) {
       adjustNotes.push("建议仅抽取局部钩子或用于对照避坑");
     } else {
       adjustNotes.push("可直接进入 Studio 替换产品与口播台词");
@@ -231,7 +232,8 @@ export function searchCorpus(
     }
   }
 
-  scored.sort((a, b) => b.score - a.score || b.item.meta.metrics.collects - a.item.meta.metrics.collects);
+  // 同分时不再按点赞/收藏数排序：合成样本没有互动数据，按序号稳定排序即可
+  scored.sort((a, b) => b.score - a.score || a.item.video_id.localeCompare(b.item.video_id));
 
   if (scored.length === 0) {
     return {

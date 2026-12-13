@@ -1,0 +1,53 @@
+{
+  "asset_id": "TEST_SYN_001",
+  "meta": {
+    "title": "入库脚本冒烟测试用（合成样本）",
+    "platform": "self",
+    "published_at": null,
+    "duration_sec": 24.0,
+    "resolution": "432x768",
+    "fps": 20.0
+  },
+  "provenance": {
+    "asset_nature": "synthetic_control_sample",
+    "source_url": "internal",
+    "collected_at": "2026-12-11",
+    "collector": "owner",
+    "creator_tier": "unknown",
+    "license_ref": null,
+    "tier_label": "none",
+    "tier_basis": null,
+    "pair_id": null,
+    "snapshot_path": null,
+    "can_infer_real_performance": false
+  },
+  "observations": {
+    "analysis_status": "measured",
+    "shot_count": 10,
+    "avg_shot_duration_sec": 2.4,
+    "detected_cuts_sec": [
+      0.0,
+      1.8,
+      5.3,
+      7.1,
+      9.0,
+      11.5,
+      14.0,
+      16.5,
+      19.0,
+      21.5
+    ],
+    "cut_count": 9,
+    "detector_engine": "PySceneDetect ContentDetector (threshold=27, min_scene_len=8)"
+  },
+  "keyframes": [
+    "data/assets/keyframes/TEST_SYN_001_kf1.jpg",
+    "data/assets/keyframes/TEST_SYN_001_kf2.jpg",
+    "data/assets/keyframes/TEST_SYN_001_kf3.jpg",
+    "data/assets/keyframes/TEST_SYN_001_kf4.jpg"
+  ],
+  "inferences": null,
+  "narrative_segments": [],
+  "annotation_status": "pending",
+  "notes": "本文件只含确定性测量结果；推断字段与四段结构需人工标注或模型分析后写入。"
+}

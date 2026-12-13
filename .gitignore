@@ -7,3 +7,21 @@ out/
 __pycache__/
 *.pyc
 .promptfoo/
+
+data/assets/raw/
+data/assets/keyframes/
+tools/.tmp/
+tools/_patch_*.py
+tools/_*.cjs
+eval/runs/
+eval/labels/*.jsonl
+tsconfig.tsbuildinfo
+
+# Local operations and private release notes
+HANDOFF.md
+HYPIT-REMIX.md
+ONLINE.md
+.wrangler/
+tools/render-queue/wrangler.toml
+*.key
+.env.*.local

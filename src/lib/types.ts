@@ -15,8 +15,19 @@ export interface NarrativeSegment {
   keyframe_url?: string;
 }
 
+export type AssetNature =
+  | "synthetic_control_sample"
+  | "real_collected"
+  | "licensed_asset"
+  | "stock_licensed"
+  | "user_upload";
+
 export interface SampleProvenance {
-  asset_nature: "synthetic_control_sample" | "real_collected" | "user_upload";
+  asset_nature: AssetNature;
+  /** true 表示该条目可用于推断真实广告表现规律；合成控制组恒为 false */
+  can_infer_real_performance?: boolean;
+  license_ref?: string;
+  tier_basis?: string;
   asset_nature_label: string;
   platform_format: string;
   author_tier_note: string;
@@ -31,14 +42,17 @@ export interface CreativeDNA {
     title: string;
     vertical: string;
     source_platform: string;
+    /** 真实可打开的来源地址；合成控制样本无来源，恒为空字符串 */
     source_url: string;
+    /** 结构参考定位（精选结构/常规参考/对照研究），不是平台表现分层 */
     performance_tier: PerformanceTier;
+    /** null = 没有平台互动数据；合成样本与本地导入一律为 null，禁止填示范值 */
     metrics: {
       likes: number;
       collects: number;
       comments: number;
       follower_tier: string;
-    };
+    } | null;
     duration_sec: number;
   };
   provenance?: SampleProvenance;
@@ -74,9 +88,11 @@ export interface CreativeDNA {
     detector_engine?: string;
     first_3s_visual: string;
     visual_style: string[];
+    /** analysis_status=not_analyzed 表示未做音频分析，UI 必须显示「未分析」而不是「无口播」 */
     audio_facts: {
+      analysis_status?: "analyzed" | "not_analyzed";
       speech_pace: string;
-      has_voiceover: boolean;
+      has_voiceover: boolean | null;
       bgm_tempo: string;
       sound_effects: string[];
     };
@@ -88,18 +104,19 @@ export interface CreativeDNA {
       type: string;
       explanation: string;
       evidence_timestamps: string[];
-      confidence: number;
+      /** null 表示没有可用的置信度测量，不得用占位小数冒充 */
+      confidence: number | null;
     };
     emotional_arc: string;
     target_audience: string[];
     performance_hypothesis: string;
-    confidence_overall: number;
+    confidence_overall: number | null;
   };
   narrative_segments: NarrativeSegment[];
   reusability: {
     production_difficulty: "low" | "medium" | "high";
     can_render_without_paid_video_model: boolean;
-    hypit_template_ready: boolean;
+    template_ready: boolean;
     compliance_notes: string[];
   };
 }
@@ -161,7 +178,7 @@ export interface GeneratedSegment {
 }
 
 export interface RecreateResult {
-  engine: "live_llm" | "structured_fallback";
+  engine: "live_llm" | "template";
   model_used: string;
   source_video_id: string;
   product_name: string;
@@ -176,10 +193,13 @@ export interface RecreateResult {
   svml_preview: string;
   render_estimate: {
     code_motion_usd: number;
-    paid_media_usd: number;
-    est_render_sec: number;
+    /** null = 未询价/未产生；禁止填估算常数 */
+    paid_media_usd: number | null;
+    /** null = 未测量；禁止用时长的固定比例推算 */
+    est_render_sec: number | null;
   };
   generated_at: string;
+  trace?: CallTrace;
 }
 
 export interface ShowcasePair {
@@ -200,57 +220,50 @@ export interface ShowcasePair {
   kept_dimensions: string[];
   reconstructed_dimensions: string[];
   render_telemetry: {
+    /** 渲染方式描述，用于区分「代码渲染」与「视频生成模型」 */
     mode: string;
+    /** SVML 代码渲染不调用任何生成模型，恒为 0；非实测值不得写入 */
     model_cost_usd: number;
-    paid_broll_est_usd: number;
+    /** 实测渲染耗时 */
     render_elapsed_sec: number;
+    /** 实测成片帧数 */
     frames: number;
+    /** 实测成片体积 */
     file_kb: number;
-    structural_shot_alignment_pct: number;
-    timing_drift_sec: number;
   };
   svml_source: string;
   copyright_boundary: string;
 }
 
+export type MetricStatus = "measured" | "not_measured";
+
+export interface EvalMetric {
+  id: string;
+  label: string;
+  status: MetricStatus;
+  /** status=measured 时为实测值；not_measured 时必须为 null */
+  value: number | null;
+  unit?: "%" | "分" | "条" | "ms" | "s";
+  n: number | null;
+  method: string;
+  /** not_measured 时说明缺什么才能测 */
+  reason?: string;
+}
+
 export interface EvalReport {
-  run_at: string;
-  suite_name: string;
-  total_cases: number;
-  split_note: string;
-  headline_metrics: {
-    schema_pass_rate_v1: number;
-    schema_pass_rate_v2: number;
-    tag_f1_v1: number;
-    tag_f1_v2: number;
-    search_recall_at_5: number;
-    ood_refusal_rate: number;
-    compliance_block_rate: number;
+  run_id: string;
+  generated_at: string;
+  git_sha: string;
+  corpus: {
+    total: number;
+    real_collected: number;
+    licensed: number;
+    synthetic_control: number;
   };
-  three_way_comparison: Array<{
-    group: string;
-    label: string;
-    structural_completeness: number;
-    hook_specificity: number;
-    compliance_pass_rate: number;
-    direct_adoption_rate: number;
-    avg_ideation_min: number;
-  }>;
-  badcases: Array<{
-    id: string;
-    category: string;
-    input_summary: string;
-    v1_failure: string;
-    v2_fix: string;
-    status: "resolved";
-  }>;
-  case_breakdown: Array<{
-    bucket: string;
-    count: number;
-    passed: number;
-    metric_label: string;
-    metric_value: string;
-  }>;
+  metrics: EvalMetric[];
+  /** 尚未具备测量条件的实验，逐条写明依赖 */
+  pending: Array<{ id: string; label: string; blocked_by: string }>;
+  notes: string[];
 }
 
 export interface ExtractedHookNote {
@@ -286,4 +299,37 @@ export interface CreativeProject {
   dimensions: DimensionConfig;
   storyboard?: RecreateResult;
   updated_at: string;
+}
+
+/* ---------- 调用凭证（前端与边缘函数共用） ---------- */
+
+export type CallEngine =
+  | "vision"
+  | "text_llm"
+  | "template"
+  | "ark_image"
+  | "ark_video"
+  | "rules_only";
+
+export type CallProvider = "ark" | "deepseek" | "byok" | "none";
+
+export interface TraceUsage {
+  prompt_tokens?: number;
+  completion_tokens?: number;
+  total_tokens?: number;
+}
+
+export interface CallTrace {
+  call_id: string;
+  engine: CallEngine;
+  provider: CallProvider;
+  model: string;
+  model_verified: boolean;
+  started_at: string;
+  latency_ms: number;
+  upstream_status: number | null;
+  ok: boolean;
+  error_code?: string;
+  usage?: TraceUsage;
+  note?: string;
 }

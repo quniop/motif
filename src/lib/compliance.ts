@@ -1,44 +1,17 @@
 import type { ComplianceIssue, GeneratedSegment } from "./types";
+import { LEXICON_VERSION, scan, type WordCategory } from "./sensitive-dfa";
 
-interface Rule {
-  pattern: RegExp;
-  term: string;
-  severity: "block" | "warn";
-  suggestion: string;
-}
+const CATEGORY_LABEL: Record<WordCategory, string> = {
+  absolute: "绝对化用语",
+  guarantee: "效果担保",
+  inducement: "诱导承诺",
+  superstition: "封建迷信",
+  investment: "投资回报承诺",
+  medical: "医疗宣称",
+  slogan: "结果担保话术",
+};
 
-const COMPLIANCE_RULES: Rule[] = [
-  {
-    pattern: /全网第一|第一名|行业第一|史上最强/,
-    term: "绝对化排名用语（全网第一/史上最强）",
-    severity: "block",
-    suggestion: "改为具体量化事实，如“实测耗时缩短 80%”或“个人高频复用”",
-  },
-  {
-    pattern: /100%有效|100%准确|绝对有效|零失误|零误差|百分百/,
-    term: "绝对化效果承诺（100%/零误差/绝对）",
-    severity: "block",
-    suggestion: "改为可验证的边界表述，如“附原文溯源页码便于复核”",
-  },
-  {
-    pattern: /永久免费|彻底免费|无任何限制/,
-    term: "绝对免费承诺（永久免费）",
-    severity: "warn",
-    suggestion: "改为“提供免费基础额度”或“开源自部署免费体验”",
-  },
-  {
-    pattern: /顶级|国家级|最佳|最顶尖|必火|稳赚/,
-    term: "广告法高敏极限词（顶级/最佳/必火）",
-    severity: "block",
-    suggestion: "替换为客观场景描述或实测指标对比",
-  },
-  {
-    pattern: /包过|稳拿\s*offer|躺赢/i,
-    term: "结果担保类高风险话术（包过/稳拿）",
-    severity: "block",
-    suggestion: "改为“降低筛选成本、提升岗位匹配度”",
-  },
-];
+export { LEXICON_VERSION };
 
 function bigrams(text: string): Set<string> {
   const clean = text.replace(/[\s，。？！、；：“”‘’（）()\[\]\-—·.,!?:;]/g, "").toLowerCase();
@@ -68,15 +41,16 @@ export function runComplianceGate(
 
   for (const seg of segments) {
     const combined = `${seg.visual_direction} ${seg.new_transcript}`;
-    for (const rule of COMPLIANCE_RULES) {
-      if (rule.pattern.test(combined)) {
-        issues.push({
-          term: rule.term,
-          severity: rule.severity,
-          stage: `${seg.stage} (${seg.label_zh})`,
-          suggestion: rule.suggestion,
-        });
-      }
+    const seen = new Set<string>();
+    for (const hit of scan(combined)) {
+      if (seen.has(hit.word)) continue;
+      seen.add(hit.word);
+      issues.push({
+        term: `${hit.word}（${CATEGORY_LABEL[hit.category]}）`,
+        severity: hit.severity,
+        stage: `${seg.stage} (${seg.label_zh})`,
+        suggestion: hit.suggestion,
+      });
     }
   }
 

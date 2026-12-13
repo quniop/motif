@@ -1,7 +1,10 @@
 "use client";
+import { MediaPlayer } from "./MediaPlayer";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { PanelLeft, PanelRight, ChevronDown, X } from "lucide-react";
 import { runComplianceGate } from "@/lib/compliance";
+import { recordCall } from "@/lib/call-log";
 import {
   buildStructuredFallback,
   buildSvmlFromSegments,
@@ -9,6 +12,7 @@ import {
   generateVariantWithLLM,
 } from "@/lib/recreate-engine";
 import type {
+  CallTrace,
   CreativeDNA,
   CreativeProject,
   DimensionConfig,
@@ -46,6 +50,7 @@ interface StudioViewProps {
   corpus: CreativeDNA[];
   selectedVideo: CreativeDNA;
   activeProject: CreativeProject;
+  onConvert:(file:File)=>void;
   initialMode: StudioMode;
   uploadScanningPct: number | null;
   onSelectVideo: (item: CreativeDNA) => void;
@@ -76,27 +81,27 @@ interface ShotAiVideo {
 }
 
 const TEXT_MODEL_OPTIONS = [
-  { id: "deepseek-chat", label: "DeepSeek Chat (已就绪)" },
-  { id: "deepseek-v4-1-flash-261017", label: "DeepSeek V4.1 Flash (方舟)" },
-  { id: "doubao-seed-2-1-pro-260915", label: "Doubao Seed 2.1 Pro (方舟)" },
-  { id: "kimi-k3-1-pro-261024", label: "Kimi K3.1 Pro (方舟)" },
-  { id: "glm-5-4-261123", label: "GLM 5.4 (方舟)" },
+  { id: "deepseek-flash", label: "DeepSeek Flash" },
+  { id: "deepseek-v4-1-flash-261017", label: "DeepSeek V4.1 Flash" },
+  { id: "doubao-seed-2-1-pro-260915", label: "Doubao Seed 2.1 Pro" },
+  { id: "kimi-k3-1-pro-261024", label: "Kimi K3.1 Pro" },
+  { id: "glm-5-4-261123", label: "GLM 5.4" },
 ] as const;
 
 const IMAGE_MODEL_OPTIONS = [
   { id: "doubao-seedream-5-5-261028", label: "Seedream 5.5 旗舰 (已就绪)" },
-  { id: "doubao-seedream-5-0-flash-260915", label: "Seedream 5.0 Flash (方舟)" },
+  { id: "doubao-seedream-5-0-flash-260915", label: "Seedream 5.0 Flash" },
 ] as const;
 
 const VIDEO_MODEL_OPTIONS = [
-  { id: "doubao-seedance-2-5-flash-261115", label: "Seedance 2.5 Flash (方舟)" },
-  { id: "doubao-seedance-2-5-260628", label: "Seedance 2.5 Pro (方舟)" },
+  { id: "doubao-seedance-2-5-260628", label: "Seedance 2.5（官方已核实）" },
 ] as const;
 
 export function StudioView({
   corpus,
   selectedVideo,
   activeProject,
+  onConvert,
   initialMode,
   uploadScanningPct,
   onSelectVideo,
@@ -120,6 +125,8 @@ export function StudioView({
   const [selectedShotIdx, setSelectedShotIdx] = useState(0);
   const [shotInstruction, setShotInstruction] = useState("");
   const [isGeneratingAll, setIsGeneratingAll] = useState(false);
+  const [genError, setGenError] = useState<string | null>(null);
+  const [shotError, setShotError] = useState<string | null>(null);
   const [isRegeningShot, setIsRegeningShot] = useState(false);
   const [shotHistory, setShotHistory] = useState<Record<number, ShotVersion[]>>({});
   const [showSvmlDrawer, setShowSvmlDrawer] = useState(false);
@@ -127,7 +134,7 @@ export function StudioView({
   const [copiedSvml, setCopiedSvml] = useState(false);
 
   // Optional BYOK override (Cloudflare already has live DeepSeek + Volcengine Ark secrets configured!)
-  const [selectedTextModel, setSelectedTextModel] = useState<string>("deepseek-chat");
+  const [selectedTextModel, setSelectedTextModel] = useState<string>("deepseek-flash");
   const [selectedImageModel, setSelectedImageModel] = useState<string>("doubao-seedream-5-5-261028");
   const [selectedVideoModel, setSelectedVideoModel] = useState<string>("doubao-seedance-2-5-flash-261115");
   const [shotFrames, setShotFrames] = useState<Record<number, ShotAiFrame>>({});
@@ -139,7 +146,7 @@ export function StudioView({
   const [showByok, setShowByok] = useState(false);
   const [byokKey, setByokKey] = useState("");
   const [byokBaseUrl, setByokBaseUrl] = useState("https://api.deepseek.com/v1");
-  const [byokModel, setByokModel] = useState("deepseek-chat");
+  const [byokModel, setByokModel] = useState("deepseek-flash");
 
   useEffect(() => {
     const timers = pollTimersRef.current;
@@ -228,7 +235,7 @@ export function StudioView({
       extracted_elements: [note, ...activeProject.extracted_elements],
       updated_at: new Date().toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" }),
     });
-    showToast(`已将「${seg.label_zh}」骨架提取至当前项目`);
+    showToast(`已将「${seg.label_zh}」添加至当前项目`);
   };
 
   // --- Workbench A × B × C Reference Sources ---
@@ -292,7 +299,7 @@ export function StudioView({
         targetAudience: activeProject.target_audience,
         corePain: activeProject.core_pain,
         coreBenefit: activeProject.core_benefit,
-        visualTone: `${visualStyleLabel} (${visualSrc.creative_style?.visual_signature || ""}) · ${pacingSrc.observations.avg_shot_duration_sec}s/镜`,
+        visualTone: `${visualStyleLabel} (${visualSrc.creative_style?.visual_signature || ""}) · ${pacingSrc.observations.avg_shot_duration_sec} 秒/镜`,
         dimensions: activeProject.dimensions,
       },
       storyboard.segments
@@ -339,18 +346,42 @@ export function StudioView({
     });
   };
 
-  // --- Full 4-Shot Generation via Live DeepSeek (/api/recreate) ---
+  // --- 全片方案：真实模型调用。失败必须显性失败，不许静默回落模板 ---
+  const composedVisualTone = () =>
+    `${visualStyleLabel}（${visualSrc.creative_style?.visual_signature || ""}），参考节奏 ${pacingSrc.observations.avg_shot_duration_sec} 秒/镜`;
+
+  const applyStoryboard = (nextRes: RecreateResult) => {
+    const targetDur = pacingSrc.meta.duration_sec;
+    const rawDur = nextRes.segments[nextRes.segments.length - 1]?.end_sec || 24;
+    const scale = targetDur / Math.max(1, rawDur);
+    const scaled: RecreateResult = {
+      ...nextRes,
+      segments: nextRes.segments.map((seg) => ({
+        ...seg,
+        start_sec: Math.round(seg.start_sec * scale * 10) / 10,
+        end_sec: Math.round(seg.end_sec * scale * 10) / 10,
+      })),
+    };
+    onUpdateProject({
+      ...activeProject,
+      status: "storyboard_ready",
+      storyboard: scaled,
+      updated_at: new Date().toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" }),
+    });
+    setShotHistory({});
+    setPreviewTime(0);
+  };
+
   const generateFullStoryboard = async () => {
     setIsGeneratingAll(true);
-    const composedVisualTone = `${visualStyleLabel}（${visualSrc.creative_style?.visual_signature || ""}），参考节奏 ${pacingSrc.observations.avg_shot_duration_sec}s/镜`;
-
+    setGenError(null);
     const payload = {
       source_video_id: narrativeSrc.video_id,
       productName: activeProject.product_name,
       targetAudience: activeProject.target_audience,
       corePain: activeProject.core_pain,
       coreBenefit: activeProject.core_benefit,
-      visualTone: composedVisualTone,
+      visualTone: composedVisualTone(),
       dimensions: activeProject.dimensions,
       model: selectedTextModel,
       byok: byokKey.trim()
@@ -358,91 +389,92 @@ export function StudioView({
         : undefined,
     };
 
-    let nextRes: RecreateResult | null = null;
     try {
-      const resp = await fetch("/api/recreate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      if (resp.ok) nextRes = (await resp.json()) as RecreateResult;
-    } catch {
-      // ignore
-    }
+      let nextRes: RecreateResult | null = null;
+      let failure = "";
 
-    if (!nextRes && byokKey.trim()) {
       try {
-        nextRes = await generateVariantWithLLM(
-          {
-            source: narrativeSrc,
-            productName: payload.productName,
-            targetAudience: payload.targetAudience,
-            corePain: payload.corePain,
-            coreBenefit: payload.coreBenefit,
-            visualTone: payload.visualTone,
-            dimensions: payload.dimensions,
-          },
-          { apiKey: byokKey.trim(), baseUrl: byokBaseUrl.trim(), model: byokModel.trim() }
-        );
+        const resp = await fetch("/api/recreate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = (await resp.json().catch(() => null)) as
+          | (RecreateResult & { error?: string; error_code?: string })
+          | null;
+        if (data?.trace) recordCall(data.trace as CallTrace);
+        if (resp.ok && data?.segments?.length === 4) {
+          nextRes = data;
+        } else {
+          failure = data?.error
+            ? `${data.error}${data.error_code ? `（${data.error_code}）` : ""}`
+            : `生成接口返回 ${resp.status}`;
+        }
       } catch {
-        // fallback below
+        failure = "无法连接生成接口（纯静态预览下无后端属正常；未产生任何方案）";
       }
+
+      if (!nextRes && byokKey.trim()) {
+        try {
+          nextRes = await generateVariantWithLLM(
+            {
+              source: narrativeSrc,
+              productName: payload.productName,
+              targetAudience: payload.targetAudience,
+              corePain: payload.corePain,
+              coreBenefit: payload.coreBenefit,
+              visualTone: payload.visualTone,
+              dimensions: payload.dimensions,
+            },
+            { apiKey: byokKey.trim(), baseUrl: byokBaseUrl.trim(), model: byokModel.trim() }
+          );
+        } catch (err) {
+          failure = `自定义 Key 直连失败：${err instanceof Error ? err.message : String(err)}`;
+        }
+      }
+
+      if (!nextRes) {
+        setGenError(failure || "生成失败，未产出任何方案");
+        showToast(`未生成方案：${failure || "未知原因"}`);
+        return;
+      }
+
+      applyStoryboard(nextRes);
+      showToast(
+        nextRes.engine === "live_llm"
+          ? `已由 ${nextRes.model_used} 生成 4 镜方案`
+          : "已生成模板大纲（确定性模板，未调用模型）"
+      );
+    } finally {
+      setIsGeneratingAll(false);
     }
-
-    if (!nextRes) {
-      nextRes = buildStructuredFallback({
-        source: narrativeSrc,
-        productName: payload.productName,
-        targetAudience: payload.targetAudience,
-        corePain: payload.corePain,
-        coreBenefit: payload.coreBenefit,
-        visualTone: payload.visualTone,
-        dimensions: payload.dimensions,
-      });
-    }
-
-    // Align segment total duration to Reference C pacing source
-    const targetDur = pacingSrc.meta.duration_sec;
-    const rawDur = nextRes.segments[nextRes.segments.length - 1]?.end_sec || 24;
-    const scale = targetDur / Math.max(1, rawDur);
-    nextRes = {
-      ...nextRes,
-      segments: nextRes.segments.map((s) => ({
-        ...s,
-        start_sec: Math.round(s.start_sec * scale * 10) / 10,
-        end_sec: Math.round(s.end_sec * scale * 10) / 10,
-      })),
-    };
-
-    onUpdateProject({
-      ...activeProject,
-      status: "storyboard_ready",
-      storyboard: nextRes,
-      updated_at: new Date().toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" }),
-    });
-    setShotHistory({});
-    setPreviewTime(0);
-    setIsGeneratingAll(false);
-    showToast(
-      nextRes.engine === "live_llm"
-        ? `已由实时 DeepSeek (${nextRes.model_used}) 按 A×B×C 配方生成全新 4 镜方案`
-        : "已按 A×B×C 配方生成全新 4 镜方案"
-    );
   };
 
-  // --- L5 Single-Shot Regeneration with v1 / v2 Version History (Live DeepSeek!) ---
+  // --- 显式模板大纲：不调用模型，产物性质在 UI 上必须写明 ---
+  const generateTemplateStoryboard = () => {
+    const template = buildStructuredFallback({
+      source: narrativeSrc,
+      productName: activeProject.product_name,
+      targetAudience: activeProject.target_audience,
+      corePain: activeProject.core_pain,
+      coreBenefit: activeProject.core_benefit,
+      visualTone: composedVisualTone(),
+      dimensions: activeProject.dimensions,
+    });
+    applyStoryboard(template);
+    setGenError(null);
+    showToast("已生成模板大纲：确定性模板输出，未调用任何模型");
+  };
+
+  // --- 单镜头重生成：真实模型调用，失败不伪造新版本 ---
   const regenerateSingleShot = async () => {
     setIsRegeningShot(true);
+    setShotError(null);
     const idx = selectedShotIdx;
     const prevSeg = storyboard.segments[idx];
-
-    // Snapshot v1 if first regeneration for this shot
     const existing = shotHistory[idx] || [
       { version: 1, segment: prevSeg, model: storyboard.model_used, note: "初始版本" },
     ];
-
-    let nextSeg: GeneratedSegment | null = null;
-    let usedModel = "deepseek-chat";
 
     try {
       const resp = await fetch("/api/regenerate-shot", {
@@ -454,55 +486,55 @@ export function StudioView({
           targetAudience: activeProject.target_audience,
           visualStyle: `${visualStyleLabel} (${visualSrc.creative_style?.visual_signature || ""})`,
           instruction: shotInstruction.trim() || "强化第一秒画面与句式张力，精简字数、提升科技高级感",
-          referenceSource: `Ref A (${narrativeSrc.video_id}) + Ref B (${visualStyleLabel}) + Ref C (${pacingSrc.observations.avg_shot_duration_sec}s/镜)`,
+          referenceSource: `Ref A (${narrativeSrc.video_id}) + Ref B (${visualStyleLabel}) + Ref C (${pacingSrc.observations.avg_shot_duration_sec} 秒/镜)`,
           model: selectedTextModel,
           byok: byokKey.trim()
             ? { apiKey: byokKey.trim(), baseUrl: byokBaseUrl.trim(), model: byokModel.trim() }
             : undefined,
         }),
       });
-      if (resp.ok) {
-        const data = (await resp.json()) as {
-          segment?: GeneratedSegment;
-          model_used?: string;
-        };
-        if (data.segment) {
-          nextSeg = data.segment;
-          usedModel = data.model_used || "deepseek-chat";
-        }
+
+      const data = (await resp.json().catch(() => null)) as
+        | {
+            segment?: GeneratedSegment;
+            model_used?: string;
+            error?: string;
+            error_code?: string;
+            trace?: CallTrace;
+          }
+        | null;
+
+      if (data?.trace) recordCall(data.trace as CallTrace);
+
+      if (!resp.ok || !data?.segment) {
+        const reason = data?.error
+          ? `${data.error}${data.error_code ? `（${data.error_code}）` : ""}`
+          : `精修接口返回 ${resp.status}`;
+        setShotError(reason);
+        showToast(`未生成新镜头：${reason}`);
+        return;
       }
-    } catch {
-      // fallback below
-    }
 
-    if (!nextSeg) {
-      nextSeg = {
-        ...prevSeg,
-        visual_direction: `【v${existing.length + 1} · ${visualStyleLabel}】${prevSeg.visual_direction}`,
-        new_transcript: `${activeProject.product_name}：${shotInstruction.trim() || "更直接地把痛点压缩在 3 秒内讲透"}，让${activeProject.target_audience}一眼看懂价值。`,
+      const newVer: ShotVersion = {
+        version: existing.length + 1,
+        segment: data.segment,
+        model: data.model_used || selectedTextModel,
+        note: shotInstruction.trim() || "强化节奏与表达",
       };
-      usedModel = "MOTIF-Local-Refiner";
+      const updatedHistory = [...existing, newVer];
+      setShotHistory((prev) => ({ ...prev, [idx]: updatedHistory }));
+
+      const nextSegments = storyboard.segments.map((seg, i) => (i === idx ? newVer.segment : seg));
+      onUpdateProject({
+        ...activeProject,
+        storyboard: { ...storyboard, segments: nextSegments },
+        updated_at: new Date().toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" }),
+      });
+      setShotInstruction("");
+      showToast(`镜头 0${idx + 1} 已生成 v${newVer.version}（${newVer.model}）`);
+    } finally {
+      setIsRegeningShot(false);
     }
-
-    const newVer: ShotVersion = {
-      version: existing.length + 1,
-      segment: nextSeg,
-      model: usedModel,
-      note: shotInstruction.trim() || "强化节奏与表达",
-    };
-
-    const updatedHistory = [...existing, newVer];
-    setShotHistory((prev) => ({ ...prev, [idx]: updatedHistory }));
-
-    const nextSegments = storyboard.segments.map((s, i) => (i === idx ? nextSeg! : s));
-    onUpdateProject({
-      ...activeProject,
-      storyboard: { ...storyboard, segments: nextSegments },
-      updated_at: new Date().toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" }),
-    });
-    setShotInstruction("");
-    setIsRegeningShot(false);
-    showToast(`镜头 0${idx + 1} 已生成 v${newVer.version}（${usedModel}），可点击版本标签随时对比切换`);
   };
 
   const applyShotVersion = (idx: number, ver: ShotVersion) => {
@@ -650,7 +682,7 @@ export function StudioView({
             clearInterval(pollTimersRef.current[idx]);
             delete pollTimersRef.current[idx];
             if (st === "succeeded") {
-              showToast(`镜头 0${idx + 1} 的 Seedance 2.5 真 AI 视频已渲染完成！`);
+              showToast(`镜头 0${idx + 1} 的 Seedance 2.5 视频已生成`);
             }
           }
         } catch {
@@ -712,97 +744,30 @@ export function StudioView({
     100,
     Math.max(0, (anatomyTime / Math.max(0.1, selectedVideo.meta.duration_sec)) * 100)
   );
-  const workbenchPlayheadPct = Math.min(
-    100,
-    Math.max(0, (previewTime / Math.max(0.1, totalWorkbenchDur)) * 100)
-  );
 
+  const [showRefs,setShowRefs]=useState(false);
+  const [inspector,setInspector]=useState(true);
+  const [exportHost,setExportHost]=useState<HTMLDivElement|null>(null);
   const curVersions = shotHistory[selectedShotIdx] || [];
-
   return (
-    <div className="space-y-6">
-      {/* Studio Top Bar */}
-      <header className="flex flex-col justify-between gap-4 border-b border-white/8 pb-4 lg:flex-row lg:items-center">
-        <div className="flex flex-wrap items-center gap-2.5">
-          <span className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#ebe0cc]">
-            MOTIF / STUDIO
-          </span>
-          <span className="text-white/20" aria-hidden="true">/</span>
-          <span className="text-[14px] font-semibold text-[#f5f4f0]">{activeProject.name}</span>
+    <div className={"mf-studio "+(mode==="workbench"?"editing":"reading")}>
+      <header className="mf-top">
+        <details className="mf-menu" onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node|null))e.currentTarget.open=false;}}>
+          <summary aria-label="导航">MOTIF <ChevronDown/></summary>
+          <nav>
+            <a href="#quick">首页</a><a href="#discover">灵感库</a>
+            <a href="#projects">我的项目</a><a href="#lab">模型与评估</a>
+          </nav>
+        </details>
+        <a href="#projects" className="mf-project">{activeProject.name}</a>
+        <div className="mf-tabs">
+          <button onClick={()=>location.hash="studio"}>剪辑</button>
+          <button aria-pressed={mode==="workbench"} onClick={()=>setMode("workbench")}>分镜</button>
+          <button aria-pressed={mode==="anatomy"} onClick={()=>{setPreviewPlaying(false);setMode("anatomy")}}>参考拆解</button>
         </div>
-
-        <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-white/10 bg-[#121216] p-1">
-          {(
-            [
-              { id: "workbench", label: "AI 创作工作台（组合 · 预览 · 重生成）", icon: Layers },
-              { id: "anatomy", label: "参考视频解剖台（3栏 · 4轨）", icon: Scissors },
-            ] as const
-          ).map((tab) => {
-            const Icon = tab.icon;
-            const active = mode === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setMode(tab.id)}
-                className={`inline-flex h-8 items-center gap-1.5 rounded-lg px-3.5 text-[12px] font-medium ${
-                  active ? "bg-[#ebe0cc] text-[#111113]" : "text-[#a1a1a8] hover:text-[#f5f4f0]"
-                }`}
-              >
-                <Icon className="size-3.5" aria-hidden="true" />
-                {tab.label}
-              </button>
-            );
-          })}
-        </div>
-      </header>
-
-      {uploadScanningPct !== null && (
-        <div className="rounded-xl border border-[#ebe0cc]/30 bg-[#121216] px-4 py-2.5 text-[12.5px] text-[#ebe0cc]">
-          正在浏览器内逐帧计算像素帧差切镜点并调用 Doubao Seed 2.1 Pro 多模态视觉读帧（{uploadScanningPct}%）...
-        </div>
-      )}
-
-      {toastMsg && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="rounded-xl border border-[#ebe0cc]/30 bg-[#ebe0cc]/10 px-4 py-2.5 text-[12.5px] text-[#ebe0cc]"
-        >
-          {toastMsg}
-        </div>
-      )}
-
-      {/* =====================================================================
-          MODE 02 (DEFAULT WORKBENCH): AI-NATIVE L3-L5 STUDIO
-          Left References (A/B/C) | Center Live Preview & Storyboard | Right Shot Inspector (Regen + v1/v2)
-         ===================================================================== */}
-      {mode === "workbench" && (
-        <div className="space-y-5">
-          {/* Top Compliance & Project Strip */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/8 bg-[#121216] px-4 py-3 text-[12px]">
-            <div className="flex flex-wrap items-center gap-3">
-              <span
-                className={`inline-flex items-center gap-1.5 font-medium ${
-                  liveCompliance.passed ? "text-[#34d399]" : "text-[#f87171]"
-                }`}
-              >
-                <span
-                  className={`size-2 rounded-full ${
-                    liveCompliance.passed ? "bg-[#34d399]" : "bg-[#f87171]"
-                  }`}
-                />
-                {liveCompliance.passed
-                  ? "合规与版权门禁 PASS"
-                  : `门禁阻断（命中 ${liveCompliance.issues.length} 项高敏风险）`}
-              </span>
-              <span className="font-mono-tech text-[11px] text-[#8a8a93]">
-                原台词重合 {liveCompliance.transcript_overlap_pct}% (≤35%) · 配方：{visualStyleLabel} × {pacingSrc.observations.avg_shot_duration_sec}s/镜
-              </span>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
+        {mode==="workbench" && <div className="mf-actions">
+          <button aria-pressed={showRefs} title="创作参考" onClick={()=>setShowRefs(!showRefs)}><PanelLeft/><span>参考</span></button>
+          <button aria-pressed={inspector} title="镜头设置" onClick={()=>setInspector(!inspector)}><PanelRight/></button>
               <select
                 aria-label="选择脚本推理模型"
                 value={selectedTextModel}
@@ -815,31 +780,34 @@ export function StudioView({
                   </option>
                 ))}
               </select>
-              <button
-                type="button"
-                onClick={() => setShowDimLocks((s) => !s)}
-                className="rounded-md border border-white/12 px-2.5 py-1 text-[11.5px] text-[#a1a1a8] hover:text-[#f5f4f0]"
-              >
-                {showDimLocks ? "收起维度锁" : "8 维保留/重构锁"}
-              </button>
-              <button
-                type="button"
-                onClick={() => setShowSvmlDrawer((s) => !s)}
-                className="rounded-md border border-white/12 px-2.5 py-1 text-[11.5px] text-[#a1a1a8] hover:text-[#f5f4f0]"
-              >
-                {showSvmlDrawer ? "收起 SVML" : "查看/导出 SVML"}
-              </button>
-              <button
-                type="button"
-                disabled={isGeneratingAll}
-                onClick={generateFullStoryboard}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#ebe0cc] px-3.5 text-[12px] font-semibold text-[#111113] hover:bg-[#f5ecdc] disabled:opacity-50"
-              >
-                {isGeneratingAll ? <RefreshCw className="size-3.5 animate-spin" /> : <Sparkles className="size-3.5" />}
-                {isGeneratingAll ? "正在按配方生成..." : "按配方重生成全片"}
-              </button>
+
+          <div ref={setExportHost}/>
+        </div>}
+      </header>
+      <div className="mf-alerts">
+      {uploadScanningPct !== null && (
+        <div className="rounded-xl border border-[#ebe0cc]/30 bg-[#121216] px-4 py-2.5 text-[12.5px] text-[#ebe0cc]">
+          {uploadScanningPct === 100 ? "正在请求模型分析…" : "正在采样并检测切点（" + uploadScanningPct + "%）…"}
+        </div>
+      )}
+
+      {toastMsg && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="rounded-xl border border-[#ebe0cc]/30 bg-[#ebe0cc]/10 px-4 py-2.5 text-[12.5px] text-[#ebe0cc]"
+        >
+          {toastMsg}
+        </div>
+      )}
+          {genError && (
+            <div className="rounded-xl border-l-2 border-[#f87171] bg-[#121216] px-4 py-3 text-[12px] text-[#f87171]">
+              未生成方案：{genError}
+              <span className="ml-2 text-[#8a8a93]">
+                可先使用模板。
+              </span>
             </div>
-          </div>
+          )}
 
           {!liveCompliance.passed && (
             <div className="rounded-xl border-l-2 border-[#f87171] bg-[#121216] px-4 py-3 text-[12px] text-[#f87171]">
@@ -850,48 +818,26 @@ export function StudioView({
               ))}
             </div>
           )}
+</div>
+      {mode==="workbench" && (
+        <div className={"mf-work"+(inspector?"":" wide")}>
+          <CanvasPreviewPlayer onConvert={onConvert} exportHost={exportHost} canExport={liveCompliance.passed}
+                segments={storyboard.segments}
+                productName={activeProject.product_name}
+                visualStyleKey={visualStyleKey}
+                visualStyleLabel={visualStyleLabel}
+                avgShotSec={pacingSrc.observations.avg_shot_duration_sec}
+              referenceLabel={activeProject.product_name}
+                currentTime={previewTime}
+                isPlaying={previewPlaying}
+                shotImages={shotImageDataUris}
+                onTimeChange={setPreviewTime}
+                onPlayingChange={setPreviewPlaying}
+                onSelectSegmentIdx={setSelectedShotIdx}
+              />
 
-          {/* Optional Collapsible 8-Dimension Policy Bar */}
-          {showDimLocks && (
-            <div className="studio-surface grid gap-2 rounded-2xl p-4 sm:grid-cols-2 lg:grid-cols-4">
-              {DIMENSION_META.map((dim) => {
-                const val = activeProject.dimensions[dim.key];
-                return (
-                  <div key={dim.key} className="flex items-center justify-between rounded-lg bg-[#0b0b0d] px-3 py-2 text-[11.5px]">
-                    <span className="text-[#d4d4d8]">{dim.label}</span>
-                    <div className="flex gap-1">
-                      <button
-                        type="button"
-                        onClick={() => toggleDimension(dim.key, "keep")}
-                        className={`rounded px-2 py-0.5 ${val === "keep" ? "bg-[#ebe0cc] font-semibold text-[#111113]" : "text-[#6e6e76]"}`}
-                      >
-                        保留
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => toggleDimension(dim.key, "reconstruct")}
-                        className={`rounded px-2 py-0.5 ${val === "reconstruct" ? "bg-white/15 text-[#f5f4f0]" : "text-[#6e6e76]"}`}
-                      >
-                        重构
-                      </button>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          )}
-
-          {/* 3-Column AI-Native Studio (Matching Review Mockup!) */}
-          <div className="grid items-start gap-4 lg:grid-cols-[260px_1fr_320px] xl:grid-cols-[276px_1fr_340px]">
-            {/* LEFT COLUMN: REFERENCES (A Narrative × B Visual × C Pacing) */}
-            <section aria-label="多参考基因源" className="studio-surface space-y-4 rounded-2xl p-4">
-              <div className="flex items-baseline justify-between">
-                <h2 className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#8a8a93]">
-                  REFERENCES · 基因源
-                </h2>
-                <span className="text-[10.5px] text-[#ebe0cc]">切换即变画布</span>
-              </div>
-
+          {showRefs && <aside className="mf-references mf-panel" aria-label="创作参考">
+            <div className="mf-row"><strong>创作参考</strong><button aria-label="关闭参考" onClick={()=>setShowRefs(false)}><X/></button></div>
               {/* Ref A: Narrative */}
               <div className="space-y-1.5 rounded-xl border border-white/8 bg-[#0b0b0d] p-2.5">
                 <div className="flex items-center gap-2.5">
@@ -964,7 +910,7 @@ export function StudioView({
                   <div className="min-w-0">
                     <div className="font-mono-tech text-[10px] text-[#ebe0cc]">参考 C · 剪辑节奏</div>
                     <div className="truncate text-[11.5px] font-medium text-[#f5f4f0]">
-                      {pacingSrc.observations.avg_shot_duration_sec}s/镜 · {pacingSrc.meta.duration_sec}s
+                      {pacingSrc.observations.avg_shot_duration_sec} 秒/镜 · {pacingSrc.meta.duration_sec}s
                     </div>
                   </div>
                 </div>
@@ -976,12 +922,12 @@ export function StudioView({
                 >
                   {selectedVideo.provenance?.asset_nature === "user_upload" && (
                     <option value={selectedVideo.video_id}>
-                      [上传原片] {selectedVideo.observations.avg_shot_duration_sec}s/镜
+                      [上传原片] {selectedVideo.observations.avg_shot_duration_sec} 秒/镜
                     </option>
                   )}
                   {corpus.map((c) => (
                     <option key={c.video_id} value={c.video_id}>
-                      {c.observations.avg_shot_duration_sec}s/镜（{c.observations.shot_count}镜 · {c.meta.duration_sec}s）
+                      {c.observations.avg_shot_duration_sec} 秒/镜（{c.observations.shot_count}镜 · {c.meta.duration_sec}s）
                     </option>
                   ))}
                 </select>
@@ -1008,123 +954,124 @@ export function StudioView({
                   />
                 </label>
               </div>
-            </section>
 
-            {/* CENTER COLUMN: LIVE CANVAS PREVIEW + 4 STORYBOARD SHOT CARDS */}
-            <section aria-label="实时分镜画布预览" className="studio-surface space-y-4 rounded-2xl p-4">
-              <div className="flex items-center justify-between">
-                <h2 className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#8a8a93]">
-                  PREVIEW · 实时合成画布（{visualStyleLabel}）
-                </h2>
-                <span className="font-mono-tech text-[10.5px] text-[#34d399]">
-                  {storyboard.engine === "live_llm" ? `LIVE: ${storyboard.model_used}` : "READY · 实时引擎"}
-                </span>
-              </div>
-
-              <CanvasPreviewPlayer
-                segments={storyboard.segments}
-                productName={activeProject.product_name}
-                visualStyleKey={visualStyleKey}
-                visualStyleLabel={visualStyleLabel}
-                avgShotSec={pacingSrc.observations.avg_shot_duration_sec}
-                referenceLabel={`Ref A (${narrativeSrc.video_id}) × Ref B (${visualStyleLabel}) × Ref C (${pacingSrc.observations.avg_shot_duration_sec}s/cut)`}
-                currentTime={previewTime}
-                isPlaying={previewPlaying}
-                shotImages={shotImageDataUris}
-                onTimeChange={setPreviewTime}
-                onPlayingChange={setPreviewPlaying}
-                onSelectSegmentIdx={setSelectedShotIdx}
-              />
-
-              {/* Storyboard 4 Shot Selector Strip */}
-              <div className="space-y-2 border-t border-white/8 pt-3.5">
-                <div className="font-mono-tech text-[10.5px] uppercase tracking-wider text-[#8a8a93]">
-                  STORYBOARD · 点击镜头进入右侧 Inspector 精修、生图或生成 AI 视频
-                </div>
-                <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-                  {storyboard.segments.map((seg, idx) => {
-                    const isSel = selectedShotIdx === idx;
-                    const vCount = shotHistory[idx]?.length || 1;
-                    const aiFrame = shotFrames[idx];
-                    const aiVid = shotVideos[idx];
-                    return (
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                disabled={isGeneratingAll}
+                onClick={generateFullStoryboard}
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#ebe0cc] px-3.5 text-[12px] font-semibold text-[#111113] hover:bg-[#f5ecdc] disabled:opacity-50"
+              >
+                {isGeneratingAll ? <RefreshCw className="size-3.5 animate-spin" /> : <Sparkles className="size-3.5" />}
+                {isGeneratingAll ? "正在生成中..." : "生成分镜"}
+              </button>
+              <button
+                type="button"
+                onClick={generateTemplateStoryboard}
+                title="确定性模板输出，不调用任何模型，不产生费用"
+                className="rounded-md border border-white/12 px-2.5 py-1.5 text-[11.5px] text-[#a1a1a8] hover:border-white/25 hover:text-[#f5f4f0]"
+              >
+                使用模板
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowDimLocks((s) => !s)}
+                className="rounded-md border border-white/12 px-2.5 py-1 text-[11.5px] text-[#a1a1a8] hover:text-[#f5f4f0]"
+              >
+                {showDimLocks ? "收起改编设置" : "改编设置"}
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowSvmlDrawer((s) => !s)}
+                className="rounded-md border border-white/12 px-2.5 py-1 text-[11.5px] text-[#a1a1a8] hover:text-[#f5f4f0]"
+              >
+                {showSvmlDrawer ? "收起工程" : "工程文件"}
+              </button>
+</div>
+          {showDimLocks && (
+            <div className="studio-surface grid gap-2 rounded-2xl p-4 sm:grid-cols-2 lg:grid-cols-1">
+              {DIMENSION_META.map((dim) => {
+                const val = activeProject.dimensions[dim.key];
+                return (
+                  <div key={dim.key} className="flex items-center justify-between rounded-lg bg-[#0b0b0d] px-3 py-2 text-[11.5px]">
+                    <span className="text-[#d4d4d8]">{dim.label}</span>
+                    <div className="flex gap-1">
                       <button
-                        key={seg.stage}
                         type="button"
-                        onClick={() => selectShotAndJump(idx)}
-                        className={`overflow-hidden rounded-xl border p-2.5 text-left transition-colors ${
-                          isSel
-                            ? "border-[#ebe0cc] bg-[#ebe0cc]/12"
-                            : "border-white/8 bg-[#0b0b0d] hover:border-white/22"
-                        }`}
+                        onClick={() => toggleDimension(dim.key, "keep")}
+                        className={`rounded px-2 py-0.5 ${val === "keep" ? "bg-[#ebe0cc] font-semibold text-[#111113]" : "text-[#6e6e76]"}`}
                       >
-                        {aiFrame?.dataUri && (
-                          <img
-                            src={aiFrame.dataUri}
-                            alt={`镜头 0${idx + 1} AI 画面`}
-                            className="mb-2 aspect-video w-full rounded-md object-cover"
-                          />
-                        )}
-                        <div className="flex items-center justify-between font-mono-tech text-[10px]">
-                          <span className="text-[#ebe0cc]">0{idx + 1} {seg.stage}</span>
-                          <span className="text-[#6e6e76]">
-                            {aiVid?.status === "succeeded" ? "MP4" : aiFrame ? "IMG" : `v${vCount}`}
-                          </span>
-                        </div>
-                        <div className="mt-1 truncate text-[12px] font-medium text-[#f5f4f0]">
-                          {seg.label_zh}
-                        </div>
-                        <div className="mt-0.5 font-mono-tech text-[10px] text-[#8a8a93]">
-                          {(seg.end_sec - seg.start_sec).toFixed(1)}s
-                        </div>
+                        保留
                       </button>
-                    );
-                  })}
+                      <button
+                        type="button"
+                        onClick={() => toggleDimension(dim.key, "reconstruct")}
+                        className={`rounded px-2 py-0.5 ${val === "reconstruct" ? "bg-white/15 text-[#f5f4f0]" : "text-[#6e6e76]"}`}
+                      >
+                        重构
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+          {showSvmlDrawer && (
+            <section aria-label="SVML 导出源码" className="studio-surface rounded-2xl p-4">
+              <div className="flex items-center justify-between border-b border-white/8 pb-2.5">
+                <span className="font-mono-tech text-[11px] text-[#f5f4f0]">
+                  {activeProject.id}.svml · 结构草案（自研格式，未经外部运行时编译）
+                </span>
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={copySvml}
+                    className="inline-flex h-7 items-center gap-1 rounded-md border border-white/12 px-2.5 text-[11px] text-[#d4d4d8]"
+                  >
+                    {copiedSvml ? <Check className="size-3" /> : <Copy className="size-3" />}
+                    {copiedSvml ? "已复制" : "复制"}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={!liveCompliance.passed}
+                    onClick={downloadSvml}
+                    className="inline-flex h-7 items-center gap-1 rounded-md bg-[#ebe0cc] px-2.5 text-[11px] font-semibold text-[#111113] disabled:opacity-35"
+                  >
+                    <Download className="size-3" />
+                    导出 .svml
+                  </button>
                 </div>
               </div>
+              <pre className="motif-scroll-pane font-mono-tech mt-3 max-h-[220px] text-[10.5px] leading-relaxed text-[#a1a1a8]">
+                {liveSvml}
+              </pre>
             </section>
+          )}
 
-            {/* RIGHT COLUMN: SHOT INSPECTOR (L5 Single-Shot Regeneration + v1/v2 Comparison!) */}
-            <section aria-label="单镜头检视与重生成" className="studio-surface space-y-4 rounded-2xl p-4">
+          </aside>}
+          {inspector && <aside className="mf-inspector mf-panel" aria-label="镜头设置">
               <div className="flex items-baseline justify-between border-b border-white/8 pb-2.5">
                 <div>
                   <div className="font-mono-tech text-[10.5px] uppercase tracking-wider text-[#8a8a93]">
-                    INSPECTOR · 镜头 0{selectedShotIdx + 1}
+                    镜头 0{selectedShotIdx + 1}
                   </div>
                   <h2 className="mt-0.5 text-[15px] font-semibold text-[#f5f4f0]">
-                    {currentShot.stage} · {currentShot.label_zh}
+                    {currentShot.label_zh}
                   </h2>
                 </div>
                 <span className="font-mono-tech text-[11px] text-[#ebe0cc]">
                   {(currentShot.end_sec - currentShot.start_sec).toFixed(1)} 秒
                 </span>
               </div>
-
-              {/* Provenance Attribution per Shot (Why this shot exists & where it came from!) */}
-              <dl className="grid grid-cols-2 gap-2 rounded-xl bg-[#0b0b0d] p-3 text-[11.5px]">
-                <div>
-                  <dt className="text-[10px] text-[#6e6e76]">视觉语言</dt>
-                  <dd className="mt-0.5 font-medium text-[#f5f4f0]">{visualStyleLabel}</dd>
-                </div>
-                <div>
-                  <dt className="text-[10px] text-[#6e6e76]">创意来源</dt>
-                  <dd className="mt-0.5 font-mono-tech text-[#ebe0cc]">Ref A + B + C</dd>
-                </div>
-                <div className="col-span-2 border-t border-white/6 pt-2">
-                  <dt className="text-[10px] text-[#6e6e76]">保留骨架</dt>
-                  <dd className="mt-0.5 text-[#a1a1a8]">{currentShot.kept_skeleton}</dd>
-                </div>
-              </dl>
-
               {/* Inline Shot Copy & Direction Editors (Live Canvas Updates on Every Keystroke!) */}
               <div className="space-y-3 text-[12px]">
                 <div>
                   <label htmlFor="shot-script" className="block text-[11px] text-[#8a8a93]">
-                    镜头旁白 / 字幕（改字实时更新画布）
+                    旁白与字幕
                   </label>
                   <textarea
                     id="shot-script"
-                    rows={3}
+                    rows={2}
                     value={currentShot.new_transcript}
                     onChange={(e) => updateShotField(selectedShotIdx, "new_transcript", e.target.value)}
                     className="mt-1 w-full rounded-lg border border-white/12 bg-[#0b0b0d] p-2.5 text-[#f5f4f0]"
@@ -1147,7 +1094,7 @@ export function StudioView({
               {/* L5 Single-Shot AI Regeneration */}
               <div className="space-y-2.5 border-t border-white/8 pt-3.5">
                 <label htmlFor="regen-prompt" className="block text-[11px] font-medium text-[#ebe0cc]">
-                  单镜头文案精修指令（实时调用所选大模型）
+                  AI 精修指令
                 </label>
                 <input
                   id="regen-prompt"
@@ -1164,15 +1111,20 @@ export function StudioView({
                   className="flex h-9 w-full items-center justify-center gap-1.5 rounded-lg bg-[#ebe0cc] text-[12px] font-semibold text-[#111113] hover:bg-[#f5ecdc] disabled:opacity-50"
                 >
                   {isRegeningShot ? <RefreshCw className="size-3.5 animate-spin" /> : <Sparkles className="size-3.5" />}
-                  {isRegeningShot ? "重做当前镜头中..." : "重新生成当前镜头（保留版本对比）"}
+                  {isRegeningShot ? "生成中…" : "重新生成镜头"}
                 </button>
+                {shotError && (
+                  <p className="rounded-lg border-l-2 border-[#f87171] bg-[#0b0b0d] px-2.5 py-1.5 text-[11px] text-[#f87171]">
+                    未生成新镜头：{shotError}
+                  </p>
+                )}
               </div>
 
-              {/* Volcengine Ark Multimodal Generation: Seedream 5.5 Image + Seedance 2.5 Video */}
+            <details><summary>画面与视频生成</summary>
               <div className="space-y-3 border-t border-white/8 pt-3.5">
                 <div className="flex items-center justify-between">
                   <span className="font-mono-tech text-[10.5px] uppercase tracking-wider text-[#ebe0cc]">
-                    VOLCENGINE ARK · 真画面与视频生成
+                    生成素材
                   </span>
                   {shotFrames[selectedShotIdx] && (
                     <button
@@ -1231,7 +1183,7 @@ export function StudioView({
                 <div className="space-y-2 rounded-xl border border-white/8 bg-[#0b0b0d] p-2.5">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[11px] font-medium text-[#d4d4d8]">
-                      AI 实景短视频 (5s 有声)
+                      视频 · 5 秒
                     </span>
                     <select
                       aria-label="选择视频生成模型"
@@ -1266,12 +1218,12 @@ export function StudioView({
                     {submittingVideoIdx === selectedShotIdx
                       ? "提交 Seedance 任务..."
                       : shotVideos[selectedShotIdx]?.status === "queued"
-                        ? "排队中 (queued)..."
+                        ? "排队中…"
                         : shotVideos[selectedShotIdx]?.status === "running"
                           ? "Seedance 云端渲染中..."
                           : shotFrames[selectedShotIdx]
-                            ? "以当前分镜图为首帧生成 5s 视频"
-                            : "文生 5s 真 AI 视频 (Seedance 2.5)"}
+                            ? "用分镜图生成视频"
+                            : "生成 5 秒视频"}
                   </button>
 
                   {shotVideos[selectedShotIdx]?.error && (
@@ -1280,9 +1232,9 @@ export function StudioView({
 
                   {shotVideos[selectedShotIdx]?.videoUrl && (
                     <div className="space-y-1.5 pt-1">
-                      <video
+                      <MediaPlayer
                         src={shotVideos[selectedShotIdx].videoUrl || undefined}
-                        controls
+
                         loop
                         playsInline
                         className="aspect-video w-full rounded-lg border border-white/10 bg-black"
@@ -1305,13 +1257,29 @@ export function StudioView({
                   )}
                 </div>
               </div>
-
+</details>
+            <details><summary>分镜参考</summary>
+              <dl className="grid grid-cols-2 gap-2 rounded-xl bg-[#0b0b0d] p-3 text-[11.5px]">
+                <div>
+                  <dt className="text-[10px] text-[#6e6e76]">视觉语言</dt>
+                  <dd className="mt-0.5 font-medium text-[#f5f4f0]">{visualStyleLabel}</dd>
+                </div>
+                <div>
+                  <dt className="text-[10px] text-[#6e6e76]">创意来源</dt>
+                  <dd className="mt-0.5 font-mono-tech text-[#ebe0cc]">结构、风格与节奏</dd>
+                </div>
+                <div className="col-span-2 border-t border-white/6 pt-2">
+                  <dt className="text-[10px] text-[#6e6e76]">参考结构</dt>
+                  <dd className="mt-0.5 text-[#a1a1a8]">{currentShot.kept_skeleton}</dd>
+                </div>
+              </dl>
+</details>
               {/* Version Comparison Strip (v1 / v2 / v3) */}
               {curVersions.length > 1 && (
                 <div className="space-y-2 border-t border-white/8 pt-3">
                   <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#a1a1a8]">
                     <History className="size-3.5 text-[#ebe0cc]" aria-hidden="true" />
-                    镜头版本历史对比（点击切换预览）
+                    镜头版本
                   </div>
                   <div className="space-y-1.5">
                     {curVersions.map((ver) => {
@@ -1346,7 +1314,7 @@ export function StudioView({
                   onClick={() => setShowByok((s) => !s)}
                   className="text-[#6e6e76] hover:text-[#a1a1a8]"
                 >
-                  {showByok ? "收起自定义模型 Key" : "默认已接 DeepSeek 实时引擎 · 可选自定义 Key"}
+                  {showByok ? "收起设置" : "自定义模型"}
                 </button>
                 {showByok && (
                   <div className="mt-2 space-y-1.5">
@@ -1375,103 +1343,11 @@ export function StudioView({
                   </div>
                 )}
               </div>
-            </section>
-          </div>
 
-          {/* BOTTOM FULL-WIDTH 4-TRACK SYNCHRONIZED TIMELINE (Matching Screenshot 8!) */}
-          <section aria-label="四轨联动成片时间轴" className="studio-surface rounded-2xl p-4">
-            <div className="mb-3 flex items-center justify-between text-[11px]">
-              <span className="font-mono-tech uppercase tracking-wider text-[#a1a1a8]">
-                AI-NATIVE TIMELINE · 点击任意轨道联动跳转画布与右侧镜头检视器
-              </span>
-              <span className="font-mono-tech text-[#ebe0cc]">
-                {formatTimecode(previewTime)} / {formatTimecode(totalWorkbenchDur)}
-              </span>
-            </div>
-
-            <div className="relative space-y-2">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 z-10 w-[1.5px] bg-[#ebe0cc]"
-                style={{ left: `calc(54px + (100% - 54px) * ${workbenchPlayheadPct / 100})` }}
-              />
-
-              {[
-                { label: "画面", bg: "bg-[#3b4252]", activeBg: "bg-[#566178]", field: "visual" },
-                { label: "旁白", bg: "bg-[#38334c]", activeBg: "bg-[#514970]", field: "script" },
-                { label: "音乐", bg: "bg-[#25423c]", activeBg: "bg-[#346158]", field: "audio" },
-                { label: "结构", bg: "bg-[#54462c]", activeBg: "bg-[#75613c]", field: "stage" },
-              ].map((track) => (
-                <div key={track.label} className="grid grid-cols-[50px_1fr] items-center gap-2">
-                  <span className="text-[11px] text-[#8a8a93]">{track.label}</span>
-                  <div className="flex h-7 gap-1 overflow-hidden rounded-lg bg-[#0b0b0d] p-0.5">
-                    {storyboard.segments.map((seg, idx) => {
-                      const widthPct =
-                        ((seg.end_sec - seg.start_sec) / Math.max(1, totalWorkbenchDur)) * 100;
-                      const isSel = selectedShotIdx === idx;
-                      const text =
-                        track.field === "visual"
-                          ? `${visualStyleLabel} · ${seg.visual_direction}`
-                          : track.field === "script"
-                            ? seg.new_transcript
-                            : track.field === "audio"
-                              ? `${pacingSrc.observations.audio_facts.bgm_tempo} (${pacingSrc.observations.avg_shot_duration_sec}s/cut)`
-                              : `0${idx + 1} ${seg.stage} · ${seg.label_zh}`;
-                      return (
-                        <button
-                          key={`${track.label}-${seg.stage}`}
-                          type="button"
-                          onClick={() => selectShotAndJump(idx)}
-                          style={{ width: `${widthPct}%` }}
-                          className={`h-full truncate rounded px-2 text-left text-[10px] text-white/90 transition-colors ${
-                            isSel ? track.activeBg : track.bg
-                          }`}
-                        >
-                          {text}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* Optional SVML Blueprint Drawer */}
-          {showSvmlDrawer && (
-            <section aria-label="SVML 导出源码" className="studio-surface rounded-2xl p-4">
-              <div className="flex items-center justify-between border-b border-white/8 pb-2.5">
-                <span className="font-mono-tech text-[11px] text-[#f5f4f0]">
-                  {activeProject.id}.svml · Powered by Hypit Architecture
-                </span>
-                <div className="flex gap-2">
-                  <button
-                    type="button"
-                    onClick={copySvml}
-                    className="inline-flex h-7 items-center gap-1 rounded-md border border-white/12 px-2.5 text-[11px] text-[#d4d4d8]"
-                  >
-                    {copiedSvml ? <Check className="size-3" /> : <Copy className="size-3" />}
-                    {copiedSvml ? "已复制" : "复制"}
-                  </button>
-                  <button
-                    type="button"
-                    disabled={!liveCompliance.passed}
-                    onClick={downloadSvml}
-                    className="inline-flex h-7 items-center gap-1 rounded-md bg-[#ebe0cc] px-2.5 text-[11px] font-semibold text-[#111113] disabled:opacity-35"
-                  >
-                    <Download className="size-3" />
-                    导出 .svml
-                  </button>
-                </div>
-              </div>
-              <pre className="motif-scroll-pane font-mono-tech mt-3 max-h-[220px] text-[10.5px] leading-relaxed text-[#a1a1a8]">
-                {liveSvml}
-              </pre>
-            </section>
-          )}
+            <div className="mf-info">{storyboard.engine==="live_llm"?"AI 分镜":"模板分镜"} · {visualStyleLabel} · 台词重合 {liveCompliance.transcript_overlap_pct}%</div>
+          </aside>}
         </div>
       )}
-
       {/* =====================================================================
           MODE 01: 3-COLUMN + 4-TRACK CREATIVE ANATOMY (Dissect any reference or real uploaded video)
          ===================================================================== */}
@@ -1480,7 +1356,7 @@ export function StudioView({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2.5">
               <label htmlFor="anatomy-video-select" className="text-[12px] text-[#a1a1a8]">
-                当前解剖视频：
+                参考视频
               </label>
               <select
                 id="anatomy-video-select"
@@ -1523,7 +1399,7 @@ export function StudioView({
                 className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/14 bg-[#121216] px-3 text-[12px] text-[#f5f4f0] hover:border-white/30"
               >
                 <Upload className="size-3.5" aria-hidden="true" />
-                上传真实视频切镜
+                导入视频
               </button>
               <button
                 type="button"
@@ -1594,9 +1470,9 @@ export function StudioView({
             <section aria-label="叙事结构分析" className="studio-surface rounded-2xl p-4">
               <div className="mb-3 flex items-baseline justify-between border-b border-white/8 pb-2.5">
                 <h2 className="text-[13.5px] font-semibold text-[#f5f4f0]">
-                  叙事结构分析（点击任意结论定位秒数）
+                  叙事结构
                 </h2>
-                <span className="font-mono-tech text-[10.5px] text-[#6e6e76]">4 STAGES</span>
+                <span className="font-mono-tech text-[10.5px] text-[#6e6e76]">四个阶段</span>
               </div>
               <div className="space-y-2.5">
                 {selectedVideo.narrative_segments.map((seg, idx) => {
@@ -1680,7 +1556,7 @@ export function StudioView({
                   </div>
                   {selectedVideo.provenance && (
                     <div className="space-y-1.5 border-t border-white/8 pt-3 text-[11px] text-[#a1a1a8]">
-                      <div className="font-mono-tech text-[10px] text-[#ebe0cc]">PROVENANCE · 数据口径</div>
+                      <div className="font-mono-tech text-[10px] text-[#ebe0cc]">分析依据</div>
                       <div>性质：{selectedVideo.provenance.asset_nature_label}</div>
                       <div>引擎：{selectedVideo.provenance.analysis_version}</div>
                       <p className="rounded-lg bg-[#0b0b0d] p-2 text-[#8a8a93]">{selectedVideo.provenance.metrics_disclaimer}</p>
@@ -1712,7 +1588,7 @@ export function StudioView({
           </div>
 
           {/* 4-Track Anatomy Timeline */}
-          <section aria-label="解剖四轨时间轴" className="studio-surface rounded-2xl p-4">
+          <section aria-label="拆解四轨时间轴" className="studio-surface rounded-2xl p-4">
             <div className="relative space-y-2">
               <div
                 aria-hidden="true"

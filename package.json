@@ -4,11 +4,17 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prestudio": "node tools/build-contract.mjs",
+    "studio": "node tools/local-studio.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
     "eval:local": "node eval/run_local_eval.mjs",
-    "eval:promptfoo": "npx promptfoo eval -c eval/promptfooconfig.yaml"
+    "eval:promptfoo": "npx promptfoo eval -c eval/promptfooconfig.yaml",
+    "eval:verify": "node eval/verify_report.mjs",
+    "test:contract": "node tools/build-contract.mjs && node tools/test-api-contract.mjs",
+    "test:studio": "node tools/build-contract.mjs && node --test tools/test-cut-project.mjs tools/test-edit-plan.mjs tools/test-cut-engine.mjs",
+    "test:all": "npm run eval:local && npm run eval:verify && npm run test:contract"
   },
   "dependencies": {
     "clsx": "^2.1.1",

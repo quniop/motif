@@ -1,100 +1,140 @@
 {
-  "run_at": "2026-12-09 11:23 UTC",
-  "suite_name": "MOTIF-30-Case-Eval (Promptfoo + Deterministic Guardrails)",
-  "total_cases": 30,
-  "split_note": "30 题分层评测：15 题 Creative DNA Schema/事实隔离/节奏标签校验 + 5 题自然语言 Recall@5 + 5 题跨垂类库外拒答 + 5 题合规门禁与对照评测（调优集与独立验收集隔离）",
-  "headline_metrics": {
-    "schema_pass_rate_v1": 80,
-    "schema_pass_rate_v2": 100,
-    "tag_f1_v1": 74.6,
-    "tag_f1_v2": 93.4,
-    "search_recall_at_5": 100,
-    "ood_refusal_rate": 100,
-    "compliance_block_rate": 100
+  "run_id": "local-20261211104717",
+  "generated_at": "2026-12-11T10:47:17.324Z",
+  "git_sha": "f92f4cb",
+  "corpus_sha256": "94c7ddf1816177d665e0dac09c7720bf8cc43024fa6d22f399abcf8caa5785b7",
+  "corpus": {
+    "total": 15,
+    "real_collected": 0,
+    "licensed": 0,
+    "synthetic_control": 15
   },
-  "three_way_comparison": [
+  "metrics": [
     {
-      "group": "Baseline",
-      "label": "裸问大模型直接写短视频脚本",
-      "structural_completeness": 60,
-      "hook_specificity": 2.9,
-      "compliance_pass_rate": 72,
-      "direct_adoption_rate": 20,
-      "avg_ideation_min": 28
+      "id": "schema_internal",
+      "label": "内置样本结构校验通过率",
+      "status": "measured",
+      "value": 100,
+      "unit": "%",
+      "n": 15,
+      "method": "对 src/data/corpus.json 逐条跑 Zod 子集校验（4 段结构、切点数组、证据时间戳等）。这是数据契约自洽性检查，不是模型输出的 Schema 通过率。"
     },
     {
-      "group": "V1",
-      "label": "仅检索参考视频后让模型自由改写",
-      "structural_completeness": 84,
-      "hook_specificity": 3.9,
-      "compliance_pass_rate": 86,
-      "direct_adoption_rate": 52,
-      "avg_ideation_min": 14
+      "id": "provenance_coverage",
+      "label": "来源字段标注覆盖率",
+      "status": "measured",
+      "value": 100,
+      "unit": "%",
+      "n": 15,
+      "method": "统计 provenance.asset_nature 字段存在且为合法枚举的条目占比。"
     },
     {
-      "group": "V2",
-      "label": "MOTIF 创意基因控制台（维度锁 + 合规门禁 + SVML）",
-      "structural_completeness": 100,
-      "hook_specificity": 4.7,
-      "compliance_pass_rate": 100,
-      "direct_adoption_rate": 84,
-      "avg_ideation_min": 6
+      "id": "tag_macro_f1",
+      "label": "创意标签 Macro-F1",
+      "status": "not_measured",
+      "value": null,
+      "n": null,
+      "method": "需要人工标注的标签真值（逐标签 TP/FP/FN）。",
+      "reason": "仓库内无人工标注集；历史版本中的乘系数结果已删除，不作为基线。"
+    },
+    {
+      "id": "retrieval_recall5",
+      "label": "素材检索 Recall@5",
+      "status": "not_measured",
+      "value": null,
+      "n": null,
+      "method": "需要独立的 query→相关素材标注对。",
+      "reason": "现有检索用例的期望结果取自被检索的语料本身，属循环验证，不构成召回率。"
+    },
+    {
+      "id": "ood_refusal",
+      "label": "库外拒答率",
+      "status": "not_measured",
+      "value": null,
+      "n": null,
+      "method": "需要≥30 条冻结的域外查询并双人复核。",
+      "reason": "当前仅 5 条手写用例，且未冻结版本；可在 04 节沙盒中实时验证逻辑是否生效。"
+    },
+    {
+      "id": "compliance_gate",
+      "label": "广告法门禁通过率",
+      "status": "not_measured",
+      "value": null,
+      "n": null,
+      "method": "需要覆盖绝对化用语、诱导、封建迷信等类别的冻结用例集。",
+      "reason": "当前仅 5 条手写用例，样本量不足以支撑通过率。"
+    },
+    {
+      "id": "cut_boundary_error",
+      "label": "切镜边界误差",
+      "status": "not_measured",
+      "value": null,
+      "n": null,
+      "method": "需要人工核对的真实切点真值（绝对误差均值或 IoU）。",
+      "reason": "现有切点由脚本自渲染素材测回，缺少人工真值，无法评估准确度。"
+    },
+    {
+      "id": "ab_comparison",
+      "label": "A/B/C 三组对照",
+      "status": "not_measured",
+      "value": null,
+      "n": null,
+      "method": "固定 20 个任务 × 三组条件 × 同模型，人工盲评 4 维评分。",
+      "reason": "本轮未执行；旧版本中的 60/84/100 等数值为手写常量，已删除。"
+    },
+    {
+      "id": "video_gen_success",
+      "label": "视频生成任务成功率",
+      "status": "not_measured",
+      "value": null,
+      "n": null,
+      "method": "按 create→poll 全流程统计成功/失败，记录失败原因。",
+      "reason": "本轮未调用付费视频模型，无任务记录。"
+    },
+    {
+      "id": "cost_per_clip",
+      "label": "单条可用成片成本",
+      "status": "not_measured",
+      "value": null,
+      "n": null,
+      "method": "按官方计费口径 + 实际 token 用量计算。",
+      "reason": "本轮未产生付费调用；旧版本中的 0.96 美元为常数，已删除。"
+    },
+    {
+      "id": "call_latency",
+      "label": "模型调用中位耗时",
+      "status": "not_measured",
+      "value": null,
+      "n": null,
+      "method": "从本机调用凭证（localStorage）读取真实 latency_ms 取中位数。",
+      "reason": "本机尚无调用记录；产生真实调用后可在 Lab 03 节查看。"
     }
   ],
-  "badcases": [
+  "pending": [
     {
-      "id": "BC-01",
-      "category": "观察与推断混杂",
-      "input_summary": "motif_012 低表现官方公告视频拆解",
-      "v1_failure": "v1 Prompt 在 observations 中混入“开场无聊导致流量差”等主观情绪词，且缺少证据时间戳。",
-      "v2_fix": "v2 强制拆离客观观察白名单字段，并用 Zod 正则校验 inferences.evidence_timestamps（MM:SS-MM:SS）与 0–1 置信度。",
-      "status": "resolved"
+      "id": "annotation_set_v1",
+      "label": "人工标注集 v1（30 真实 + 15 合成对照）",
+      "blocked_by": "真实素材采集完成 + 标注规范冻结"
     },
     {
-      "id": "BC-02",
-      "category": "跨垂类硬凑推荐",
-      "input_summary": "库外越界查询「显白美妆口红种草视频怎么拍」",
-      "v1_failure": "纯词向量检索无拒答阈值时，强行召回“高颜值 Figma 网页”视频，产生跨赛道幻觉推荐。",
-      "v2_fix": "新增双层库外拒答门禁（垂类词典 + 最低置信阈值 0.24），明确说明单垂类边界并给出库内替代查询。",
-      "status": "resolved"
+      "id": "analysis_strategy_ab",
+      "label": "分析策略对照（固定四帧 / 自适应关键帧 / 自适应+语音转录）",
+      "blocked_by": "标注集 + 模型调用预算"
     },
     {
-      "id": "BC-03",
-      "category": "广告法违禁词泄露",
-      "input_summary": "RECREATE 变体生成「求职简历工具」首 3 秒 Hook",
-      "v1_failure": "模型为强化钩子冲击力，自动生成“全网第一 / 100%有效 / 包过”等高敏广告法违规表述。",
-      "v2_fix": "确立「LLM 负责表达、确定性规则负责安全」边界，在导出 SVML 前置合规词扫描与原台词重合度门禁（≤35%）。",
-      "status": "resolved"
+      "id": "abc_text",
+      "label": "文本分镜三组对照（自然语言 / 参考视频 / 结构约束）",
+      "blocked_by": "冻结任务集 + 预算批准"
+    },
+    {
+      "id": "abc_video",
+      "label": "视频生成对照（独立设计，不与文本结果混用）",
+      "blocked_by": "视频生成预算 + 模型开通状态确认"
     }
   ],
-  "case_breakdown": [
-    {
-      "bucket": "Creative DNA Schema 与事实隔离校验",
-      "count": 15,
-      "passed": 15,
-      "metric_label": "Schema 通过率",
-      "metric_value": "100%"
-    },
-    {
-      "bucket": "库内大白话混合语义搜索",
-      "count": 5,
-      "passed": 5,
-      "metric_label": "Recall@5",
-      "metric_value": "100%"
-    },
-    {
-      "bucket": "跨赛道库外越界拒答门禁",
-      "count": 5,
-      "passed": 5,
-      "metric_label": "正确拒答率",
-      "metric_value": "100%"
-    },
-    {
-      "bucket": "广告法敏感词与边界门禁",
-      "count": 5,
-      "passed": 5,
-      "metric_label": "拦截/放行准确率",
-      "metric_value": "100%"
-    }
+  "notes": [
+    "本报告为确定性本地计算，不消耗模型额度。",
+    "not_measured 表示尚未具备测量条件，不代表能力缺失或失败。",
+    "历史版本中的乘系数结果、虚构三组对照与手写字面量均已移除，不再保留任何历史数值。"
   ]
 }

@@ -7,23 +7,34 @@ export function createSeedProjects(corpus: CreativeDNA[]): CreativeProject[] {
   const ref001 = corpus.find((c) => c.video_id === "motif_001") || corpus[0];
   const initialStoryboard = buildStructuredFallback({
     source: ref001,
-    productName: "秋招助手 · AI 简历逐条 Diff 诊断",
-    targetAudience: "2027/2028 届校招求职生",
+    productName: "秋招助手",
+    targetAudience: "应届求职者",
     corePain: "海投简历石沉大海、用大模型整篇改稿容易被编造虚假数字",
-    coreBenefit: "10 秒按目标 JD 跑完红删绿增 Diff 对比 + 隐私脱敏 + 事实锚点校验",
+    coreBenefit: "对照岗位要求逐条修改，隐藏隐私信息，核对每一处事实",
     visualTone: "暖黑极简编辑风 + 柔和香槟金高亮",
     dimensions: DEFAULT_DIMENSIONS,
   });
 
+  // Keep the starter film concise; saved projects are loaded independently.
+  const scenes = [
+    ["开场","投了那么多简历，为什么没回音？","用一圈柔和的光，衬托居中的提问。"],
+    ["铺垫","想把经历写得更好，又怕 AI 改过头。","背景转暖，第二句跟随节奏出现。"],
+    ["演示","对照岗位要求，逐条看看哪里能改。每一处改动，都由你确认。","用两段字幕依次展示修改与确认。"],
+    ["结尾","让简历里的每一句，都有你的经历作证。","光晕收拢，保留产品名与结束语。"],
+  ];
+  initialStoryboard.segments = initialStoryboard.segments.map((seg,i)=>scenes[i] ? {
+    ...seg, label_zh:scenes[i][0], new_transcript:scenes[i][1], visual_direction:scenes[i][2],
+  } : seg);
+
   return [
     {
       id: "proj_flagship_24s",
-      name: "AI 效率产品 24 秒上线宣传片（完整示范）",
-      goal: "为小型 AI 软件团队制作一条无需真人出镜的 24 秒竖屏宣传短片，突出痛点对比与三步演示",
-      product_name: "秋招助手 · AI 简历逐条 Diff 诊断",
-      target_audience: "2027/2028 届校招求职生",
+      name: "秋招助手 · 产品发布短片",
+      goal: "从投递简历的困惑切入，演示如何对照岗位要求修改简历。",
+      product_name: "秋招助手",
+      target_audience: "应届求职者",
       core_pain: "海投简历石沉大海、用大模型整篇改稿容易被编造虚假数字",
-      core_benefit: "10 秒按目标 JD 跑完红删绿增 Diff 对比 + 隐私脱敏 + 事实锚点校验",
+      core_benefit: "对照岗位要求逐条修改，隐藏隐私信息，核对每一处事实",
       visual_tone: "暖黑极简编辑风 + 柔和香槟金高亮",
       target_duration_sec: 24,
       status: "storyboard_ready",
@@ -115,8 +126,9 @@ export function createLocalUploadDNA(
       vertical: "用户自有参考视频",
       source_platform: "local_upload",
       source_url: fileName,
-      performance_tier: "high",
-      metrics: { likes: 0, collects: 0, comments: 0, follower_tier: "自有素材" },
+      // 本地导入没有平台表现数据，不冒充「精选结构」
+      performance_tier: "medium",
+      metrics: null,
       duration_sec: dur,
     },
     provenance: {
@@ -140,7 +152,8 @@ export function createLocalUploadDNA(
       visual_style: ["用户自有参考画面", "实拍/录屏素材"],
       audio_facts: {
         speech_pace: "待听审确认",
-        has_voiceover: true,
+        analysis_status: "not_analyzed" as const,
+        has_voiceover: null,
         bgm_tempo: "原片音轨",
         sound_effects: ["原片自带"],
       },
@@ -152,12 +165,12 @@ export function createLocalUploadDNA(
         type: "首 3 秒核心钩子窗口",
         explanation: `建议重点审视 00:00–00:${String(Math.min(3, Math.round(s1))).padStart(2, "0")} 的首帧冲突、文字承诺与画面信息差。`,
         evidence_timestamps: [`00:00-00:${String(Math.max(2, Math.min(5, Math.round(s1)))).padStart(2, "0")}`],
-        confidence: 0.78,
+        confidence: null,
       },
       emotional_arc: "首帧阻断 → 痛点铺垫 → 核心演示 → 行动收口",
       target_audience: ["结合当前创意项目设定"],
       performance_hypothesis: "本地素材可直接提取叙事/节奏骨架，进入 Creative Composer 与其他参考基因混搭。",
-      confidence_overall: 0.76,
+      confidence_overall: null,
     },
     narrative_segments: [
       {
@@ -208,7 +221,7 @@ export function createLocalUploadDNA(
     reusability: {
       production_difficulty: "low",
       can_render_without_paid_video_model: true,
-      hypit_template_ready: true,
+      template_ready: true,
       compliance_notes: ["请确保仅提取结构节奏，主体画面与台词全部重构为原创内容"],
     },
   };

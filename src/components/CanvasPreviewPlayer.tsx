@@ -13,7 +13,14 @@ export type VisualStyleKey =
   | "scenario_story"
   | "abstract_concept";
 
+import { createPortal } from "react-dom";
+import { SkipBack, SkipForward, Maximize2 } from "lucide-react";
+import { EditTimeline, timeLabel } from "./EditTimeline";
+
 interface CanvasPreviewPlayerProps {
+  onConvert:(file:File)=>void;
+  exportHost: HTMLDivElement | null;
+  canExport: boolean;
   segments: GeneratedSegment[];
   productName: string;
   visualStyleKey: VisualStyleKey;
@@ -62,10 +69,7 @@ function drawSceneOnCanvas(
   referenceLabel: string,
   loadedImages: Record<number, HTMLImageElement>
 ) {
-  const segIdx = Math.max(
-    0,
-    segments.findIndex((s) => t >= s.start_sec && t < s.end_sec)
-  );
+  const segIdx=segments.findIndex(s=>t>=s.start_sec && t<s.end_sec);
   const activeIdx = segIdx === -1 ? segments.length - 1 : segIdx;
   const seg = segments[activeIdx] || segments[0];
   const segDur = Math.max(0.5, seg.end_sec - seg.start_sec);
@@ -107,15 +111,6 @@ function drawSceneOnCanvas(
     ctx.fillStyle = scrim;
     ctx.fillRect(0, 0, w, h);
 
-    // Top subtle badge
-    ctx.fillStyle = "rgba(11,11,13,0.68)";
-    ctx.beginPath();
-    ctx.roundRect(24, 30, 210, 24, 6);
-    ctx.fill();
-    ctx.fillStyle = "#ebe0cc";
-    ctx.font = "600 10.5px monospace";
-    ctx.fillText(`AI FRAME · 0${activeIdx + 1} ${seg.stage.toUpperCase()}`, 34, 46);
-
     // Editorial bottom caption
     ctx.textAlign = "center";
     ctx.fillStyle = "#f8f7f3";
@@ -126,18 +121,6 @@ function drawSceneOnCanvas(
     });
     ctx.textAlign = "left";
 
-    // Top progress hairline & bottom metadata
-    ctx.fillStyle = "rgba(255,255,255,0.18)";
-    ctx.fillRect(24, 18, w - 48, 2);
-    ctx.fillStyle = "#ebe0cc";
-    ctx.fillRect(24, 18, (w - 48) * Math.min(1, t / Math.max(0.1, totalDur)), 2);
-
-    ctx.fillStyle = "rgba(235,224,204,0.82)";
-    ctx.font = "500 10.5px monospace";
-    ctx.fillText(referenceLabel, 24, h - 16);
-    ctx.textAlign = "right";
-    ctx.fillText(`${formatTimecode(t)} / ${formatTimecode(totalDur)}`, w - 24, h - 16);
-    ctx.textAlign = "left";
     return;
   }
 
@@ -169,32 +152,33 @@ function drawSceneOnCanvas(
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, w, h);
 
-    // Subtle geometric halo frame
-    ctx.strokeStyle = "rgba(235,224,204,0.24)";
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.roundRect(w * 0.22, h * 0.22, w * 0.56, h * 0.52, 24);
-    ctx.stroke();
-
-    ctx.textAlign = "center";
-    ctx.fillStyle = "rgba(235,224,204,0.75)";
-    ctx.font = "600 12px monospace";
-    ctx.fillText(`0${activeIdx + 1} · ${seg.stage.toUpperCase()}  /  ${styleLabel}`, w / 2, h * 0.34);
-
-    ctx.fillStyle = "#f8f7f3";
-    ctx.font = "700 28px 'Noto Sans SC', sans-serif";
-    const lines = wrapCanvasText(ctx, seg.new_transcript, w * 0.68).slice(0, 2);
-    lines.forEach((ln, i) => {
-      ctx.fillText(ln, w / 2, h * 0.47 + i * 38 + (1 - ease) * 14);
-    });
-
-    ctx.fillStyle = "rgba(200,200,206,0.82)";
-    ctx.font = "400 14px 'Noto Sans SC', sans-serif";
-    const vLines = wrapCanvasText(ctx, seg.visual_direction, w * 0.66).slice(0, 2);
-    vLines.forEach((ln, i) => {
-      ctx.fillText(ln, w / 2, h * 0.64 + i * 22);
-    });
-    ctx.textAlign = "left";
+    ctx.save();
+    ctx.translate(w/2,h/2);
+    for(let ring=0;ring<16;ring++){
+      ctx.beginPath();
+      ctx.ellipse(0,0,248+ring*5,126+ring*3,Math.sin(t*.32+ring*.05)*.32,0,Math.PI*2);
+      ctx.strokeStyle="rgba(255,222,185,"+(.06+ring*.004)+")";
+      ctx.lineWidth=.85;
+      ctx.stroke();
+    }
+    ctx.restore();
+    ctx.textAlign="center";
+    ctx.fillStyle="#e9d9bf";
+    ctx.font="600 14px sans-serif";
+    ctx.fillText(productName.slice(0,32),w/2,111);
+    ctx.fillStyle="#faf8f6";
+    let size=34;
+    ctx.font="700 "+size+"px sans-serif";
+    let lines=wrapCanvasText(ctx,seg.new_transcript,w*.76);
+    while(lines.length>2 && size>29){
+      size-=2; ctx.font="700 "+size+"px sans-serif";
+      lines=wrapCanvasText(ctx,seg.new_transcript,w*.76);
+    }
+    const pageCount=Math.max(1,Math.ceil(lines.length/2));
+    const page=Math.min(pageCount-1,Math.floor(localT/segDur*pageCount));
+    const visible=lines.slice(page*2,page*2+2);
+    visible.forEach((ln,i)=>ctx.fillText(ln,w/2,h*.52+(i-(visible.length-1)/2)*size*1.35+(1-ease)*10));
+    ctx.textAlign="left";
   } else if (styleKey === "kinetic_type") {
     // Swiss Brutalist High-Contrast Kinetic Typography (alternating obsidian & ivory cuts!)
     const isLightBeat = beatIdx % 2 === 1;
@@ -217,7 +201,7 @@ function drawSceneOnCanvas(
 
     ctx.fillStyle = accent;
     ctx.font = "700 13px monospace";
-    ctx.fillText(`BEAT #${beatIdx + 1} · ${seg.stage.toUpperCase()} (${avgShotSec}s/CUT)`, 48, 86);
+    ctx.fillText(productName,48,86);
 
     ctx.fillStyle = ink;
     ctx.font = "800 38px 'Noto Sans SC', sans-serif";
@@ -232,8 +216,7 @@ function drawSceneOnCanvas(
 
     ctx.fillStyle = muted;
     ctx.font = "400 14px 'Noto Sans SC', sans-serif";
-    const dLine = wrapCanvasText(ctx, seg.visual_direction, w - 96)[0] || "";
-    ctx.fillText(dLine, 48, h - 98);
+
   } else if (styleKey === "software_motion") {
     // Floating Dark-Glass SaaS UI Showcase Window
     ctx.fillStyle = "#0a0c10";
@@ -274,7 +257,7 @@ function drawSceneOnCanvas(
 
     ctx.fillStyle = "#ebe0cc";
     ctx.font = "600 11px monospace";
-    ctx.fillText(`0${activeIdx + 1} · ${seg.label_zh} · ${seg.kept_skeleton.slice(0, 30)}`, 98, 148);
+    ctx.fillText(`0${activeIdx + 1} · ${seg.label_zh} · ${productName.slice(0, 28)}`, 98, 148);
 
     ctx.fillStyle = "#f5f4f0";
     ctx.font = "700 22px 'Noto Sans SC', sans-serif";
@@ -295,7 +278,7 @@ function drawSceneOnCanvas(
 
     ctx.fillStyle = "#9aa0b0";
     ctx.font = "400 13px 'Noto Sans SC', sans-serif";
-    wrapCanvasText(ctx, seg.visual_direction, w - 160)
+    wrapCanvasText(ctx, productName, w - 160)
       .slice(0, 2)
       .forEach((ln, i) => ctx.fillText(ln, 78, 326 + i * 22));
   } else if (styleKey === "brand_visual") {
@@ -319,7 +302,7 @@ function drawSceneOnCanvas(
 
     ctx.fillStyle = "#5c5952";
     ctx.font = "400 14px 'Noto Sans SC', sans-serif";
-    wrapCanvasText(ctx, seg.visual_direction, w - 120)
+    wrapCanvasText(ctx, productName, w - 120)
       .slice(0, 2)
       .forEach((ln, i) => ctx.fillText(ln, 60, h - 124 + i * 22));
   } else if (styleKey === "scenario_story") {
@@ -343,7 +326,7 @@ function drawSceneOnCanvas(
 
     ctx.fillStyle = "#f5f4f0";
     ctx.font = "500 23px 'Noto Sans SC', sans-serif";
-    wrapCanvasText(ctx, seg.visual_direction, w - 96)
+    wrapCanvasText(ctx, seg.new_transcript, w - 96)
       .slice(0, 3)
       .forEach((ln, i) => ctx.fillText(ln, 48, 168 + i * 36));
 
@@ -381,29 +364,16 @@ function drawSceneOnCanvas(
 
     ctx.fillStyle = "#a1a1aa";
     ctx.font = "400 14px 'Noto Sans SC', sans-serif";
-    wrapCanvasText(ctx, seg.visual_direction, w - 104)
+    wrapCanvasText(ctx, productName, w - 104)
       .slice(0, 2)
       .forEach((ln, i) => ctx.fillText(ln, 52, h - 106 + i * 22));
   }
 
-  // Persistent crisp top hairline progress bar & source provenance stamp
-  const isBrightBg =
-    styleKey === "brand_visual" || (styleKey === "kinetic_type" && beatIdx % 2 === 1);
-  ctx.fillStyle = isBrightBg ? "rgba(0,0,0,0.12)" : "rgba(255,255,255,0.14)";
-  ctx.fillRect(24, 18, w - 48, 2);
-  ctx.fillStyle = isBrightBg ? "#0a0a0a" : "#ebe0cc";
-  ctx.fillRect(24, 18, (w - 48) * Math.min(1, t / Math.max(0.1, totalDur)), 2);
 
-  ctx.fillStyle = isBrightBg ? "rgba(20,20,20,0.65)" : "rgba(235,224,204,0.75)";
-  ctx.font = "500 10.5px monospace";
-  ctx.fillText(referenceLabel, 24, h - 16);
-  const tcText = `${formatTimecode(t)} / ${formatTimecode(totalDur)}`;
-  ctx.textAlign = "right";
-  ctx.fillText(tcText, w - 24, h - 16);
-  ctx.textAlign = "left";
 }
 
 export function CanvasPreviewPlayer({
+  onConvert,exportHost,canExport,
   segments,
   productName,
   visualStyleKey,
@@ -514,7 +484,50 @@ export function CanvasPreviewPlayer({
   }, [isPlaying, isExporting, totalDur, segments, onTimeChange, onPlayingChange, onSelectSegmentIdx]);
 
   // Zero-Server Browser Video Export (HTML5 Canvas + MediaRecorder -> real .webm video download!)
-  const exportBrowserVideo = async () => {
+  const [images,setImages]=useState<string[]>([]);
+  const [confirmExport,setConfirmExport]=useState(false);
+  useEffect(()=>{
+    if(!exportNote || isExporting)return;
+    const timer=setTimeout(()=>setExportNote(""),4500);
+    return ()=>clearTimeout(timer);
+  },[exportNote,isExporting]);
+  const frame=useRef<HTMLDivElement>(null);
+  const seek=(t:number)=>{
+    if (isExporting) return;
+    onPlayingChange(false);
+    onTimeChange(t);
+    const idx=segments.findIndex(s=>t>=s.start_sec && t<s.end_sec);
+    onSelectSegmentIdx?.(idx<0 ? segments.length-1 : idx);
+  };
+  useEffect(()=>{
+    const timer=setTimeout(()=>{
+      const off=document.createElement("canvas");
+      off.width=192; off.height=108;
+      const ctx=off.getContext("2d");
+      if(!ctx)return;
+      ctx.scale(.24,.24);
+      setImages(segments.map(s=>{
+        ctx.save();
+        drawSceneOnCanvas(ctx,800,450,s.start_sec+Math.min(.55,(s.end_sec-s.start_sec)/2),totalDur,
+          segments,productName,visualStyleKey,visualStyleLabel,avgShotSec,referenceLabel,loadedImagesRef.current);
+        ctx.restore();
+        return off.toDataURL("image/jpeg",.82);
+      }));
+    },100);
+    return ()=>clearTimeout(timer);
+  },[paint,imageTick]);
+  useEffect(()=>{
+    function keyboard(e:KeyboardEvent) {
+      if(e.target instanceof HTMLElement && e.target.closest("input,textarea,select,button,summary,[contenteditable],[role=slider]"))return;
+      if(e.code==="Space" && !isExporting && !confirmExport) { e.preventDefault();onPlayingChange(!isPlaying); }
+    }
+    window.addEventListener("keydown",keyboard);
+    return ()=>window.removeEventListener("keydown",keyboard);
+  },[isPlaying,isExporting,confirmExport,onPlayingChange]);
+
+  const exportBrowserVideo = async (mode:"cut"|"mp4"|"webm") => {
+    setConfirmExport(false);
+    if(!canExport || isExporting)return;
     const canvas = canvasRef.current;
     if (!canvas || typeof MediaRecorder === "undefined") {
       setExportNote("当前浏览器不支持 MediaRecorder，请使用最新版 Chrome / Edge。");
@@ -522,7 +535,7 @@ export function CanvasPreviewPlayer({
     }
     setIsExporting(true);
     onPlayingChange(false);
-    setExportNote("正在浏览器内实时合成视频帧（零服务器，约 6–8 秒完成）...");
+    setExportNote("正在导出视频，请保持页面可见");
 
     try {
       const stream = canvas.captureStream(24);
@@ -539,9 +552,9 @@ export function CanvasPreviewPlayer({
         recorder.onstop = () => resolve(new Blob(chunks, { type: "video/webm" }));
       });
 
+      paint(0);
       recorder.start();
-      // Render at 2.5x real-time preview speed for crisp fast download (~8s for 24s film)
-      const speed = 2.5;
+      const speed = 1;
       const startPerf = performance.now();
       await new Promise<void>((resolve) => {
         const step = (now: number) => {
@@ -560,74 +573,62 @@ export function CanvasPreviewPlayer({
 
       recorder.stop();
       const blob = await donePromise;
-      const url = URL.createObjectURL(blob);
+      stream.getTracks().forEach(t=>t.stop());
+      if(!blob.size) throw new Error("空视频");
+      let final=blob;
+      if(mode!=="webm"){
+        const res=await fetch("/api/story-render",{method:"POST",headers:{"X-Motif-Seconds":String(totalDur)},body:blob});
+        if(!res.ok||!res.headers.get("content-type")?.includes("video/mp4"))throw new Error("合成失败");
+        final=await res.blob();
+        if(!final.size)throw new Error("合成失败");
+        if(mode==="cut"){onConvert(new File([final],productName+" · 分镜.mp4",{type:"video/mp4"}));return;}
+      }
+      const url = URL.createObjectURL(final);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `motif_${visualStyleKey}_${Date.now().toString(36)}.webm`;
+      a.download = `motif_${visualStyleKey}_${Date.now().toString(36)}.${mode}`;
       a.click();
       URL.revokeObjectURL(url);
-      setExportNote(`导出成功（${Math.round(blob.size / 1024)} KB），已下载到本地！`);
+      setExportNote(`导出成功（${Math.round(final.size / 1024)} KB），已下载到本地！`);
     } catch {
       setExportNote("视频导出中断，请重试。");
     } finally {
       setIsExporting(false);
+      onTimeChange(0);onSelectSegmentIdx?.(0);
     }
   };
-
-  return (
-    <div className="space-y-3">
-      <div
-        className="relative overflow-hidden rounded-xl border border-white/10 bg-[#08080a]"
-        style={{ aspectRatio: "16 / 9" }}
-      >
-        <canvas ref={canvasRef} width={800} height={450} className="h-full w-full" />
+  const index=segments.findIndex(s=>currentTime<s.end_sec);
+  return <>
+    <section className="mf-preview" aria-label="画布预览">
+      <div className="mf-screen" ref={frame}>
+        <canvas ref={canvasRef} width={800} height={450} onClick={()=>!isExporting&&onPlayingChange(!isPlaying)} />
       </div>
-
-      {/* Transport Controls */}
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            disabled={isExporting}
-            onClick={() => onPlayingChange(!isPlaying)}
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#ebe0cc] px-3.5 text-[12px] font-semibold text-[#111113] disabled:opacity-50"
-          >
-            {isPlaying ? <Pause className="size-3.5" /> : <Play className="size-3.5 fill-current" />}
-            {isPlaying ? "暂停预览" : "实时播放预览"}
-          </button>
-          <button
-            type="button"
-            disabled={isExporting}
-            onClick={() => {
-              onTimeChange(0);
-              onPlayingChange(true);
-            }}
-            aria-label="从头播放"
-            className="inline-flex size-8 items-center justify-center rounded-lg border border-white/12 text-[#a1a1a8] hover:text-[#f5f4f0]"
-          >
-            <RotateCcw className="size-3.5" />
-          </button>
-          <span className="font-mono-tech text-[11px] text-[#8a8a93]">
-            {formatTimecode(currentTime)} / {formatTimecode(totalDur)}
-          </span>
+      <div className="mf-transport">
+        <span>{timeLabel(currentTime)}<small> / {timeLabel(totalDur)}</small></span>
+        <div>
+          <button title="上个镜头" disabled={isExporting} onClick={()=>seek(segments[Math.max(0,(index<0?segments.length:index)-1)].start_sec)}><SkipBack/></button>
+          <button aria-label={isPlaying?"暂停":"播放"} disabled={isExporting} onClick={()=>onPlayingChange(!isPlaying)}>{isPlaying?<Pause/>:<Play/>}</button>
+          <button title="下个镜头" disabled={isExporting} onClick={()=>seek(index<0?totalDur:segments[index+1]?.start_sec??totalDur)}><SkipForward/></button>
         </div>
-
-        <button
-          type="button"
-          disabled={isExporting}
-          onClick={exportBrowserVideo}
-          className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#ebe0cc]/40 bg-[#ebe0cc]/12 px-3 text-[11.5px] font-semibold text-[#ebe0cc] transition-colors hover:bg-[#ebe0cc] hover:text-[#111113] disabled:opacity-50"
-        >
-          {isExporting ? <Loader2 className="size-3.5 animate-spin" /> : <Download className="size-3.5" />}
-          {isExporting ? "浏览器合成中..." : "浏览器导出成片 (.webm)"}
-        </button>
+        <div><button title="从头播放" disabled={isExporting} onClick={()=>{seek(0);onPlayingChange(true)}}><RotateCcw/></button>
+          <button title="全屏预览" onClick={()=>frame.current?.requestFullscreen()}><Maximize2/></button></div>
       </div>
-
-      {exportNote && (
-        <p role="status" aria-live="polite" className="text-[11.5px] text-[#ebe0cc]">
-          {exportNote}
-        </p>
-      )}
-    </div>
-  );
+      {exportNote && <button className="mf-notice" onClick={()=>setExportNote("")}>{exportNote}</button>}
+    </section>
+    <EditTimeline segments={segments} duration={totalDur} time={currentTime} playing={isPlaying} disabled={isExporting} seek={seek} images={images}/>
+    {exportHost && createPortal(<>
+      <button className="mf-primary" disabled={!canExport||isExporting} onClick={()=>setConfirmExport(!confirmExport)}>
+        {isExporting?<Loader2 className="animate-spin"/>:<Download/>}{isExporting?"导出中":"导出视频"}
+      </button>
+      {confirmExport && <div className="mf-export" role="dialog" aria-label="导出设置">
+        <strong>导出分镜视频</strong>
+        <p>800 × 450 · {totalDur} 秒</p>
+        <p>包含画布画面与字幕，不含声音。导出期间请保持页面可见。</p>
+        <button onClick={()=>setConfirmExport(false)}>取消</button>
+        <button onClick={()=>exportBrowserVideo("webm")}>下载 WebM</button>
+        <button onClick={()=>exportBrowserVideo("cut")}>转入剪辑</button>
+        <button className="mf-primary" onClick={()=>exportBrowserVideo("mp4")}>导出 MP4</button>
+      </div>}
+    </>,exportHost)}
+  </>;
 }

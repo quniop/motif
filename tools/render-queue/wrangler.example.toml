@@ -1,0 +1,15 @@
+name = "motif-render-queue"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+workers_dev = false
+preview_urls = false
+[vars]
+KEY_DIGEST = "REPLACE_WITH_SHA256_OF_RENDER_KEY"
+
+[[durable_objects.bindings]]
+name = "QUEUE"
+class_name = "RenderQueue"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RenderQueue"]

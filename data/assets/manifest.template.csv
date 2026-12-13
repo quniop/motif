@@ -1,0 +1,3 @@
+﻿asset_id,asset_nature,source_url,platform,collected_at,collector,creator_tier,published_at,duration_sec,resolution,fps,pair_id,tier_label,tier_basis,license_ref,snapshot_path,video_path,keyframes_dir,status,notes
+EXAMPLE_001,real_collected,https://example.com/note/xxxx,小红书,2026-12-12,owner,1w-5w,2026-11-20,24.0,1080x1920,30,P01,high,"同账号同时段 10 条中互动最高，仅作配对参照，非平台口径",quote_only,,,pending,"示例行：请整行删除后填入真实数据"
+EXAMPLE_002,licensed_asset,https://example.com/brand/case-a,品牌官网,2026-12-12,owner,品牌自营,2026-10-01,30.0,1920x1080,25,P01,none,"",license_2026_brandA,,,pending,"示例行：请整行删除后填入真实数据"

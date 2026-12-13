@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MOTIF 标注台 · v1</title>
+<style>
+  :root {
+    --bg: #0b0b0d;
+    --surface: #121216;
+    --raised: #19191f;
+    --border: rgba(255,255,255,0.10);
+    --ink: #f5f4f0;
+    --muted: #8a8a93;
+    --accent: #ebe0cc;
+    --ok: #34d399;
+    --warn: #eab308;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 13px/1.6 "Inter", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  }
+  header {
+    position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 14px;
+    padding: 10px 18px; background: rgba(11,11,13,0.94); border-bottom: 1px solid var(--border);
+  }
+  header strong { letter-spacing: .16em; font-weight: 600; font-size: 13px; }
+  .badge { font-family: ui-monospace, Consolas, monospace; font-size: 11px; color: var(--accent); border: 1px solid rgba(235,224,204,.3); border-radius: 4px; padding: 1px 6px; }
+  main { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(360px,.9fr); gap: 18px; padding: 18px; max-width: 1440px; margin: 0 auto; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .kfs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .kfs figure { margin: 0; background: #000; border-radius: 8px; overflow: hidden; }
+  .kfs img { display: block; width: 100%; aspect-ratio: 9/16; object-fit: cover; background: #111; }
+  .kfs figcaption { font: 11px ui-monospace, monospace; color: var(--muted); padding: 4px 6px; }
+  .row { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
+  label.f { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+  select, input[type="text"], input[type="number"], textarea {
+    width: 100%; background: var(--bg); color: var(--ink); border: 1px solid var(--border);
+    border-radius: 8px; padding: 7px 9px; font: inherit;
+  }
+  select:focus, input:focus, textarea:focus { outline: 2px solid rgba(235,224,204,.35); outline-offset: 1px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { border: 1px solid var(--border); border-radius: 999px; padding: 3px 10px; font-size: 12px; cursor: pointer; color: var(--muted); }
+  .chip[aria-pressed="true"] { background: rgba(235,224,204,.14); border-color: rgba(235,224,204,.5); color: var(--ink); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  button { font: inherit; border-radius: 8px; border: 1px solid var(--border); background: var(--raised); color: var(--ink); padding: 7px 12px; cursor: pointer; }
+  button.primary { background: var(--accent); color: #111113; border-color: transparent; font-weight: 600; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  .meta { font: 11.5px ui-monospace, monospace; color: var(--muted); }
+  .list { max-height: 200px; overflow: auto; border: 1px solid var(--border); border-radius: 8px; }
+  .list div { padding: 5px 8px; border-bottom: 1px solid rgba(255,255,255,.05); font-size: 12px; display: flex; justify-content: space-between; gap: 8px; }
+  .list div:last-child { border-bottom: 0; }
+  .hint { color: var(--muted); font-size: 11.5px; line-height: 1.55; }
+  .warnbar { border-left: 2px solid var(--warn); background: var(--raised); padding: 8px 10px; border-radius: 6px; font-size: 11.5px; color: #d8c9a6; margin-bottom: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <strong>MOTIF</strong>
+  <span class="badge">标注台 v1</span>
+  <span class="meta" id="progress">未载入</span>
+  <span style="flex:1"></span>
+  <input type="file" id="loader" accept=".json,application/json" multiple style="display:none" />
+  <button onclick="document.getElementById('loader').click()">载入 DNA JSON</button>
+  <button class="primary" id="exportBtn" disabled>导出 JSONL</button>
+</header>
+
+<main>
+  <section class="panel">
+    <div class="row" style="justify-content:space-between">
+      <div>
+        <div style="font-size:15px;font-weight:600" id="assetTitle">—</div>
+        <div class="meta" id="assetMeta"></div>
+      </div>
+      <div class="meta" id="assetIdx"></div>
+    </div>
+    <div class="warnbar">
+      只标注你能在画面上确认的东西。「客观观察」与「你的推断」要分开填；
+      填不出依据的字段留空，不要猜。
+    </div>
+    <div class="kfs" id="kfs"></div>
+    <div class="row" style="margin-top:12px">
+      <div style="flex:1">
+        <label class="f">切镜（实测，只读）</label>
+        <div class="meta" id="cuts">—</div>
+      </div>
+    </div>
+    <div class="grid4" style="margin-top:8px">
+      <div><label class="f">四段切点 1</label><input type="number" step="0.1" id="b1" /></div>
+      <div><label class="f">切点 2</label><input type="number" step="0.1" id="b2" /></div>
+      <div><label class="f">切点 3</label><input type="number" step="0.1" id="b3" /></div>
+      <div><label class="f">总时长</label><input type="number" step="0.1" id="dur" readonly /></div>
+    </div>
+    <div class="row" style="margin-top:6px">
+      <button id="autoBtn">按实测切点自动填充四段</button>
+      <span class="hint">自动填充只是建议值，必须人工确认后再保存</span>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div style="font-size:13px;font-weight:600;margin-bottom:10px">结构标签</div>
+
+    <label class="f">创意风格（单选）</label>
+    <div class="chips" id="styleChips"></div>
+
+    <div class="grid2" style="margin-top:12px">
+      <div>
+        <label class="f">画面骨架</label>
+        <select id="blueprint">
+          <option value="">未判定</option>
+          <option value="split_contrast">双屏/分屏对比</option>
+          <option value="macro_detail">微距特写堆叠</option>
+          <option value="kinetic_type">大字动态排版</option>
+          <option value="ui_motion">界面动效演示</option>
+          <option value="single_take">单镜长镜叙事</option>
+          <option value="montage">快切蒙太奇</option>
+        </select>
+      </div>
+      <div>
+        <label class="f">开场钩子类型</label>
+        <select id="hookType">
+          <option value="">未判定</option>
+          <option value="pain_point">痛点/负面结果</option>
+          <option value="suspense">悬念/反常识</option>
+          <option value="result_first">结果前置</option>
+          <option value="visual_shock">强视觉冲击</option>
+          <option value="hard_sell">直接叫卖/利益</option>
+          <option value="uncertain">无法归类（计入分母）</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-top:12px">
+      <div>
+        <label class="f">叙事骨架（主导）</label>
+        <select id="narrative">
+          <option value="">未判定</option>
+          <option value="problem_solution">问题→解法→证明</option>
+          <option value="reveal">悬念→揭晓→体验</option>
+          <option value="before_after">前后对比→结论</option>
+          <option value="mood_arc">场景→情绪→品牌</option>
+        </select>
+      </div>
+      <div>
+        <label class="f">卖点表达（占时最长）</label>
+        <select id="selling">
+          <option value="">未判定</option>
+          <option value="ingredient">成分/材质</option>
+          <option value="effect">效果/体验</option>
+          <option value="value">价格/利益</option>
+          <option value="mixed">平分（备注写占比）</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="margin-top:12px">
+      <label class="f">是否反结构样本（不并入主分母）</label>
+      <select id="outlier">
+        <option value="false">否</option>
+        <option value="true">是 · structural_outlier</option>
+      </select>
+    </div>
+
+    <div style="margin-top:12px">
+      <label class="f">客观观察：开场 3 秒画面（只写看到的）</label>
+      <textarea id="first3s" rows="2" placeholder="例：上半屏是红底报错的表格，下半屏是极简深色界面"></textarea>
+    </div>
+
+    <div style="margin-top:12px">
+      <label class="f">你的推断：为什么这么开场（可留空）</label>
+      <textarea id="hookWhy" rows="2" placeholder="例：用视觉反差在 1 秒内建立效率落差"></textarea>
+    </div>
+
+    <div class="grid2" style="margin-top:12px">
+      <div>
+        <label class="f">表现分级</label>
+        <select id="tier">
+          <option value="none">未分级（无依据）</option>
+          <option value="user_judged">主观分级</option>
+        </select>
+      </div>
+      <div>
+        <label class="f">分级依据（选主观分级时必填）</label>
+        <input type="text" id="tierBasis" placeholder="例：同账号同时段 10 条中互动最高" />
+      </div>
+    </div>
+
+    <div style="margin-top:12px">
+      <label class="f">备注 / 存疑点</label>
+      <textarea id="notes" rows="2" placeholder="例：第 7 秒起有花字遮挡，主体判断存疑"></textarea>
+    </div>
+
+    <div class="row" style="margin-top:14px">
+      <button id="saveBtn" class="primary" disabled>保存并下一条</button>
+      <button id="skipBtn" disabled>跳过</button>
+      <span class="hint" id="status"></span>
+    </div>
+
+    <div style="margin-top:16px">
+      <div class="meta" style="margin-bottom:6px">已标注</div>
+      <div class="list" id="doneList"><div class="hint" style="padding:8px">暂无</div></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const STYLES = [
+  ["product_hero", "产品揭幕/特写"],
+  ["usage_story", "使用场景叙事"],
+  ["comparison_test", "对比/实测"],
+  ["creator_review", "达人口播测评"],
+  ["text_driven", "字幕/大字驱动"],
+  ["brand_mood", "品牌情绪片"],
+];
+
+const TAXONOMY_VERSION = "taxonomy_v1_fmcg";
+
+const state = {
+  queue: [],
+  idx: 0,
+  records: {},
+  style: "",
+};
+
+const $ = (id) => document.getElementById(id);
+
+function renderChips() {
+  const wrap = $("styleChips");
+  wrap.innerHTML = "";
+  STYLES.forEach(([key, label]) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip";
+    b.textContent = label;
+    b.dataset.key = key;
+    b.setAttribute("aria-pressed", String(state.style === key));
+    b.onclick = () => {
+      state.style = state.style === key ? "" : key;
+      renderChips();
+    };
+    wrap.appendChild(b);
+  });
+}
+renderChips();
+
+$("loader").addEventListener("change", async (e) => {
+  const files = Array.from(e.target.files || []);
+  const loaded = [];
+  for (const f of files) {
+    try {
+      const data = JSON.parse(await f.text());
+      if (data && data.asset_id) loaded.push(data);
+    } catch (err) {
+      console.warn("跳过无效文件", f.name, err);
+    }
+  }
+  if (!loaded.length) {
+    $("status").textContent = "没有识别到有效 DNA（需要含 asset_id 字段）";
+    return;
+  }
+  state.queue = loaded.sort((a, b) => a.asset_id.localeCompare(b.asset_id));
+  state.idx = 0;
+  render();
+});
+
+function current() {
+  return state.queue[state.idx];
+}
+
+function segSuggestions(dna) {
+  const d = dna.meta?.duration_sec || 0;
+  const cuts = dna.observations?.detected_cuts_sec || [];
+  const near = (ratio) => {
+    const target = d * ratio;
+    let best = cuts[0] ?? 0;
+    for (const c of cuts) if (Math.abs(c - target) < Math.abs(best - target)) best = c;
+    return best;
+  };
+  return [near(0.16), near(0.42), near(0.8)];
+}
+
+function render() {
+  const dna = current();
+  $("exportBtn").disabled = Object.keys(state.records).length === 0;
+  if (!dna) {
+    $("progress").textContent = "未载入";
+    return;
+  }
+  $("progress").textContent = `第 ${state.idx + 1} / ${state.queue.length} 条 · 已存 ${Object.keys(state.records).length}`;
+  $("assetTitle").textContent = dna.meta?.title || dna.asset_id;
+  $("assetMeta").textContent = [
+    dna.asset_id,
+    dna.provenance?.asset_nature,
+    dna.meta?.duration_sec ? dna.meta.duration_sec + "s" : "",
+    dna.meta?.resolution || "",
+    (dna.observations?.shot_count ?? "?") + " 镜",
+  ].filter(Boolean).join(" · ");
+  $("assetIdx").textContent = dna.provenance?.source_url || "";
+  $("dur").value = dna.meta?.duration_sec ?? "";
+
+  const cuts = dna.observations?.detected_cuts_sec || [];
+  $("cuts").textContent = cuts.length ? cuts.join(" / ") : "无实测切点";
+
+  const kfWrap = $("kfs");
+  kfWrap.innerHTML = "";
+  (dna.keyframes || []).forEach((p, i) => {
+    const fig = document.createElement("figure");
+    const img = document.createElement("img");
+    img.src = "../../" + p;
+    img.alt = `关键帧 ${i + 1}`;
+    img.onerror = () => { img.alt = "关键帧无法加载：" + p; };
+    const cap = document.createElement("figcaption");
+    cap.textContent = `KF${i + 1} · ${p.split("/").pop()}`;
+    fig.appendChild(img);
+    fig.appendChild(cap);
+    kfWrap.appendChild(fig);
+  });
+  if (!(dna.keyframes || []).length) {
+    kfWrap.innerHTML = '<div class="hint">该 DNA 没有关键帧路径</div>';
+  }
+
+  const prev = state.records[dna.asset_id];
+  const sug = segSuggestions(dna);
+  $("b1").value = prev?.boundaries?.[0] ?? sug[0];
+  $("b2").value = prev?.boundaries?.[1] ?? sug[1];
+  $("b3").value = prev?.boundaries?.[2] ?? sug[2];
+  state.style = prev?.creative_style || "";
+  renderChips();
+  $("blueprint").value = prev?.visual_blueprint || "";
+  $("hookType").value = prev?.hook_type || "";
+  $("narrative").value = prev?.narrative_stage || "";
+  $("selling").value = prev?.selling_point || "";
+  $("outlier").value = String(!!prev?.is_structural_outlier);
+  $("first3s").value = prev?.first_3s_visual || "";
+  $("hookWhy").value = prev?.hook_hypothesis || "";
+  $("tier").value = prev?.tier_label || "none";
+  $("tierBasis").value = prev?.tier_basis || "";
+  $("notes").value = prev?.notes || "";
+  $("saveBtn").disabled = false;
+  $("skipBtn").disabled = false;
+  $("status").textContent = "";
+  refreshDone();
+}
+
+$("autoBtn").onclick = () => {
+  const dna = current();
+  if (!dna) return;
+  const [a, b, c] = segSuggestions(dna);
+  $("b1").value = a;
+  $("b2").value = b;
+  $("b3").value = c;
+  $("status").textContent = "已填入建议切点，请用画面确认边界是否合理";
+};
+
+function collect() {
+  const dna = current();
+  const b = [Number($("b1").value), Number($("b2").value), Number($("b3").value)];
+  const dur = Number($("dur").value);
+  const problems = [];
+  if (!state.style) problems.push("未选创意风格");
+  if (!$("hookType").value) problems.push("未选开场钩子（无法归类请选 uncertain）");
+  if (!$("narrative").value) problems.push("未选叙事骨架");
+  if (!$("selling").value) problems.push("未选卖点表达");
+  if (!(b[0] > 0 && b[0] < b[1] && b[1] < b[2] && b[2] < dur)) problems.push("四段切点必须递增且落在时长内");
+  if ($("tier").value === "user_judged" && !$("tierBasis").value.trim()) problems.push("主观分级必须写依据");
+  if ($("selling").value === "mixed" && !$("notes").value.trim()) problems.push("卖点平分时必须在备注写占比");
+  if (problems.length) {
+    $("status").textContent = "无法保存：" + problems.join("；");
+    return null;
+  }
+  return {
+    asset_id: dna.asset_id,
+    asset_nature: dna.provenance?.asset_nature || "",
+    annotator: "single_primary",
+    annotated_at: new Date().toISOString(),
+    taxonomy_version: TAXONOMY_VERSION,
+    creative_style: state.style,
+    visual_blueprint: $("blueprint").value || null,
+    hook_type: $("hookType").value || null,
+    narrative_stage: $("narrative").value || null,
+    selling_point: $("selling").value || null,
+    is_structural_outlier: $("outlier").value === "true",
+    first_3s_visual: $("first3s").value.trim() || null,
+    hook_hypothesis: $("hookWhy").value.trim() || null,
+    tier_label: $("tier").value,
+    tier_basis: $("tierBasis").value.trim() || null,
+    boundaries: b,
+    duration_sec: dur,
+    notes: $("notes").value.trim() || null,
+    source: "tools/annotate/index.html",
+    schema_version: "annotation_v1_fmcg",
+  };
+}
+
+$("saveBtn").onclick = () => {
+  const rec = collect();
+  if (!rec) return;
+  state.records[rec.asset_id] = rec;
+  persist();
+  advance();
+};
+
+$("skipBtn").onclick = () => advance();
+
+function advance() {
+  if (state.idx + 1 < state.queue.length) {
+    state.idx += 1;
+    render();
+  } else {
+    $("status").textContent = "已到最后一条，可以导出了";
+    refreshDone();
+  }
+}
+
+function persist() {
+  try {
+    localStorage.setItem("motif_annotation_v1", JSON.stringify(state.records));
+  } catch (err) {
+    console.warn("localStorage 不可写", err);
+  }
+}
+
+function refreshDone() {
+  const list = $("doneList");
+  const items = Object.values(state.records);
+  $("exportBtn").disabled = items.length === 0;
+  if (!items.length) {
+    list.innerHTML = '<div class="hint" style="padding:8px">暂无</div>';
+    return;
+  }
+  list.innerHTML = "";
+  items.forEach((r) => {
+    const d = document.createElement("div");
+    const left = document.createElement("span");
+    left.textContent = r.asset_id;
+    const right = document.createElement("span");
+    right.className = "meta";
+    right.textContent = `${r.creative_style} · ${r.tier_label}`;
+    d.appendChild(left);
+    d.appendChild(right);
+    list.appendChild(d);
+  });
+  $("progress").textContent = `第 ${Math.min(state.idx + 1, state.queue.length)} / ${state.queue.length} 条 · 已存 ${items.length}`;
+}
+
+$("exportBtn").onclick = () => {
+  const lines = Object.values(state.records).map((r) => JSON.stringify(r)).join("\n") + "\n";
+  const blob = new Blob([lines], { type: "application/x-ndjson" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "annotation_set_v1.jsonl";
+  a.click();
+  URL.revokeObjectURL(url);
+};
+
+(function restore() {
+  try {
+    const raw = localStorage.getItem("motif_annotation_v1");
+    if (raw) state.records = JSON.parse(raw);
+  } catch (err) {
+    state.records = {};
+  }
+  refreshDone();
+})();
+</script>
+</body>
+</html>

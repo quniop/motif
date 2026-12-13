@@ -1,7 +1,8 @@
 "use client";
 
+import {webOnly} from "@/lib/runtime";
 import { useEffect, useMemo, useState } from "react";
-import { analyzeVideoInBrowser, buildUploadedCreativeDNA } from "@/lib/browser-scene-detect";
+import { analyzeVideoInBrowser, buildUploadedCreativeDNA, requestAnalysis } from "@/lib/browser-scene-detect";
 import {
   createSeedProjects,
   loadProjects,
@@ -9,11 +10,15 @@ import {
 } from "@/lib/project-store";
 import type { CreativeDNA, CreativeProject, EvalReport, ShowcasePair } from "@/lib/types";
 import { DiscoverView } from "./DiscoverView";
+import { ModelMetrics } from "./ModelMetrics";
 import { LabView } from "./LabView";
 import { ProjectsView } from "./ProjectsView";
 import { StudioMode, StudioView } from "./StudioView";
+import { StartView, type Launch } from "./StartView";
+import { QuickCut } from "./QuickCut";
+import { LocalRenderPanel } from "./LocalRenderPanel";
 
-type PrimaryRoute = "discover" | "studio" | "projects" | "lab";
+type PrimaryRoute = "story" | "quick" | "discover" | "studio" | "projects" | "lab";
 
 interface MotifStudioAppProps {
   corpus: CreativeDNA[];
@@ -22,8 +27,9 @@ interface MotifStudioAppProps {
 }
 
 const PRIMARY_NAV: Array<{ id: PrimaryRoute; label: string }> = [
-  { id: "discover", label: "发现" },
-  { id: "studio", label: "创作工作室" },
+  { id: "quick", label: "首页" },
+  { id: "studio", label: "创作" },
+  { id: "discover", label: "灵感库" },
   { id: "projects", label: "我的项目" },
 ];
 
@@ -32,7 +38,8 @@ export function MotifStudioApp({
   showcasePairs,
   evalReport,
 }: MotifStudioAppProps) {
-  const [route, setRoute] = useState<PrimaryRoute>("discover");
+  const [launch,setLaunch]=useState<Launch>();
+  const [route,setRoute]=useState<PrimaryRoute>("quick");
   const [studioMode, setStudioMode] = useState<StudioMode>("workbench");
   const [projects, setProjects] = useState<CreativeProject[]>(() => createSeedProjects(corpus));
   // First-time visitors are NOT silently forced into a demo project header badge until they opt in or return
@@ -41,6 +48,7 @@ export function MotifStudioApp({
   const [selectedVideo, setSelectedVideo] = useState<CreativeDNA>(corpus[0]);
   const [prefillGoal, setPrefillGoal] = useState<string | undefined>(undefined);
   const [uploadScanningPct, setUploadScanningPct] = useState<number | null>(null);
+  const [analysisNotice, setAnalysisNotice] = useState<string | null>(null);
 
   useEffect(() => {
     try {
@@ -48,7 +56,8 @@ export function MotifStudioApp({
       if (saved) {
         const loaded = loadProjects(corpus);
         setProjects(loaded);
-        setActiveProjectId(loaded[0].id);
+        const previous=sessionStorage.getItem("motif.story");
+        setActiveProjectId(loaded.find(p=>p.id===previous)?.id??loaded[0].id);
         setHasUserEnteredProject(true);
       }
     } catch {
@@ -61,12 +70,38 @@ export function MotifStudioApp({
     [projects, activeProjectId]
   );
 
+  useEffect(()=>{
+    if(route==="story")sessionStorage.setItem("motif.story",activeProjectId);
+  },[route,activeProjectId]);
+  const start=(entry:Launch)=>{
+    setLaunch(entry);
+    navigate("studio");
+  };
   const navigate = (next: PrimaryRoute) => {
+    if(next!=="studio")setLaunch(undefined);
     setRoute(next);
     if (typeof window !== "undefined") {
+      // 轻量深链：刷新与分享时保留当前位置，不改变任何业务语义
+      if (window.location.hash.replace(/^#/, "") !== next) {
+        window.history.replaceState(null, "", `#${next}`);
+      }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
+
+  useEffect(() => {
+    const onHashChange = () => {
+      const hash = window.location.hash.replace(/^#/, "");
+      if ((["quick", "story", "discover", "studio", "projects", "lab"] as PrimaryRoute[]).includes(hash as PrimaryRoute)) {
+        setLaunch(undefined);
+        setRoute(hash as PrimaryRoute);
+        window.scrollTo(0,0);
+      }
+    };
+    onHashChange();
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
 
   const handleUpdateProject = (updated: CreativeProject) => {
     setHasUserEnteredProject(true);
@@ -87,7 +122,7 @@ export function MotifStudioApp({
     setActiveProjectId(proj.id);
     setPrefillGoal(undefined);
     setStudioMode("workbench");
-    navigate("studio");
+    navigate("story");
   };
 
   const handleDeleteProject = (id: string) => {
@@ -106,13 +141,13 @@ export function MotifStudioApp({
     setActiveProjectId("proj_flagship_24s");
     setHasUserEnteredProject(true);
     setStudioMode("workbench");
-    navigate("studio");
+    navigate("story");
   };
 
   const handleInspectInStudio = (item: CreativeDNA) => {
     setSelectedVideo(item);
     setStudioMode("anatomy");
-    navigate("studio");
+    navigate("story");
   };
 
   const handleAddToComposer = (item: CreativeDNA) => {
@@ -128,7 +163,7 @@ export function MotifStudioApp({
       },
     });
     setStudioMode("workbench");
-    navigate("studio");
+    navigate("story");
   };
 
   // Real browser-side pixel-delta cut detection + Ark Multimodal Vision (Doubao Seed 2.1 Pro) keyframe reading!
@@ -138,43 +173,21 @@ export function MotifStudioApp({
     try {
       const scan = await analyzeVideoInBrowser(objectUrl, (pct) => setUploadScanningPct(pct));
       let llmAnalysis = undefined;
+      setAnalysisNotice(null);
       try {
-        const resp = await fetch("/api/analyze", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            fileName: file.name,
-            durationSec: scan.durationSec,
-            shotCount: scan.shotCount,
-            avgShotSec: scan.avgShotSec,
-            cutsSec: scan.cutsSec,
-            dominantTone: scan.dominantTone,
-            keyframes: scan.keyframes,
-          }),
-        });
-        if (resp.ok) {
-          const data = (await resp.json()) as {
-            engine?: string;
-            model_used?: string;
-            analysis?: Record<string, unknown>;
-          };
-          if (data.analysis) {
-            llmAnalysis = {
-              ...data.analysis,
-              _engine: data.engine,
-              _model_used: data.model_used,
-            };
-          }
-        }
-      } catch {
-        // client-side real cut scan still succeeds cleanly
+        llmAnalysis = await requestAnalysis(scan);
+      } catch (e) {
+        setAnalysisNotice(e instanceof Error ? e.message : "仅保留切镜结果");
       }
 
       const uploadedDNA = buildUploadedCreativeDNA(file.name, objectUrl, scan, llmAnalysis);
       setSelectedVideo(uploadedDNA);
       setHasUserEnteredProject(true);
       setStudioMode("anatomy");
-      navigate("studio");
+      navigate("story");
+    } catch (error) {
+      URL.revokeObjectURL(objectUrl);
+      setAnalysisNotice(error instanceof Error ? error.message : "视频分析失败");
     } finally {
       setUploadScanningPct(null);
     }
@@ -182,17 +195,24 @@ export function MotifStudioApp({
 
   return (
     <div className="flex min-h-dvh flex-col bg-[#0b0b0d] text-[#f5f4f0]">
-      <header className="sticky top-0 z-40 border-b border-white/8 bg-[#0b0b0d]/90 backdrop-blur-md">
-        <div className="mx-auto flex h-14 max-w-[1360px] items-center justify-between gap-4 px-5 md:px-10">
+      {route!=="studio" && route!=="story" && <header className="mf-global sticky top-0 z-40 border-b border-white/8 bg-[#0b0b0d]/90 backdrop-blur-md">
+        <div className="mx-auto flex h-12 max-w-[1360px] items-center justify-between gap-1 px-3 sm:gap-4 sm:px-5 md:px-10">
           <div className="flex items-center gap-4">
             <button
               type="button"
-              onClick={() => navigate("discover")}
-              className="shrink-0 text-[15px] font-semibold tracking-[0.2em] text-[#f5f4f0]"
+              onClick={() => navigate("quick")}
+              aria-label="MOTIF 首页"
+              className="flex shrink-0 items-center gap-2 text-[15px] font-semibold tracking-[0.2em] text-[#f5f4f0]"
             >
-              MOTIF
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" className="shrink-0">
+                <rect x="2" y="2" width="9" height="9" rx="2.2" fill="currentColor" />
+                <rect x="13" y="2" width="9" height="9" rx="2.2" fill="currentColor" opacity="0.55" />
+                <rect x="2" y="13" width="9" height="9" rx="2.2" fill="currentColor" opacity="0.55" />
+                <rect x="14" y="14" width="7" height="7" rx="1.8" fill="none" stroke="currentColor" strokeWidth="2" />
+              </svg>
+              <span className="hidden min-[370px]:inline">MOTIF</span>
             </button>
-            {hasUserEnteredProject ? (
+            {hasUserEnteredProject && (
               <button
                 type="button"
                 onClick={() => navigate("projects")}
@@ -200,18 +220,10 @@ export function MotifStudioApp({
               >
                 当前项目：{activeProject.name}
               </button>
-            ) : (
-              <button
-                type="button"
-                onClick={handleOpenFlagshipDemo}
-                className="hidden rounded-full border border-[#ebe0cc]/25 bg-[#ebe0cc]/10 px-3 py-1 text-[11px] text-[#ebe0cc] hover:bg-[#ebe0cc]/20 lg:inline-block"
-              >
-                体验 24s 示范项目 →
-              </button>
             )}
           </div>
 
-          <nav aria-label="主导航" className="flex items-center gap-4 sm:gap-7">
+          <nav aria-label="主导航" className="flex items-center gap-1 sm:gap-7">
             {PRIMARY_NAV.map((item) => {
               const active = route === item.id;
               return (
@@ -243,30 +255,52 @@ export function MotifStudioApp({
                   : "text-[#6e6e76] hover:text-[#ebe0cc]"
               }`}
             >
-              MOTIF Lab
+              <span className="hidden sm:inline">MOTIF </span>Lab
             </button>
           </nav>
         </div>
-      </header>
+      </header>}
 
-      <main className="mx-auto w-full max-w-[1360px] flex-1 px-5 py-8 md:px-10 md:py-10">
+      {analysisNotice && (
+        <div className="fixed inset-x-0 top-14 z-50 mx-auto w-full max-w-[750px] px-5">
+          <div className="flex items-start gap-2 rounded-lg border-l-2 border-[#eab308] bg-[#121216] px-3.5 py-2.5 text-[12px] text-[#eab308]">
+            <span className="shrink-0 font-semibold">规则分析</span>
+            <span className="text-[#a1a1a8]">{analysisNotice}</span>
+            <button
+              type="button"
+              onClick={() => setAnalysisNotice(null)}
+              className="ml-auto shrink-0 text-[11px] text-[#6e6e76] hover:text-[#f5f4f0]"
+            >
+              知道了
+            </button>
+          </div>
+        </div>
+      )}
+
+      <main className={route==="studio"||route==="story"?"mf-main":"mx-auto w-full max-w-[1360px] flex-1 px-5 py-8 md:px-10"}>
+        {route==="quick" && <StartView start={start} corpus={corpus} story={handleOpenFlagshipDemo}/>}
+        {route==="studio" && <QuickCut key={launch?.file?.lastModified} launch={launch} openRemix={file=>start({file})} story={()=>{setStudioMode("workbench");navigate("story")}}/>}
         {route === "discover" && (
-          <DiscoverView
-            corpus={corpus}
-            uploadScanningPct={uploadScanningPct}
-            onInspectInStudio={handleInspectInStudio}
-            onAddToComposer={handleAddToComposer}
-            onCreateProject={(goal) => {
-              setPrefillGoal(goal);
-              navigate("projects");
-            }}
-            onOpenFlagshipDemo={handleOpenFlagshipDemo}
-            onImportLocalVideo={handleImportLocalVideo}
-          />
+          <>
+            <DiscoverView
+              onUseVideo={item=>start({url:item.media.video_url,name:item.meta.title})}
+              corpus={corpus}
+              uploadScanningPct={uploadScanningPct}
+              onInspectInStudio={handleInspectInStudio}
+              onAddToComposer={handleAddToComposer}
+              onCreateProject={(goal) => {
+                setPrefillGoal(goal);
+                navigate("projects");
+              }}
+              onOpenFlagshipDemo={handleOpenFlagshipDemo}
+              onImportLocalVideo={handleImportLocalVideo}
+            />
+          </>
         )}
 
-        {route === "studio" && (
+        {route === "story" && (
           <StudioView
+            onConvert={file=>start({file})}
             corpus={corpus}
             selectedVideo={selectedVideo}
             activeProject={activeProject}
@@ -280,6 +314,7 @@ export function MotifStudioApp({
 
         {route === "projects" && (
           <ProjectsView
+            onOpenCut={id=>start({id})}
             corpus={corpus}
             projects={projects}
             activeProjectId={activeProject.id}
@@ -294,7 +329,7 @@ export function MotifStudioApp({
               }
               if (openStudio) {
                 setStudioMode("workbench");
-                navigate("studio");
+                navigate("story");
               }
             }}
             onCreateProject={handleCreateProjectFromModal}
@@ -303,29 +338,20 @@ export function MotifStudioApp({
         )}
 
         {route === "lab" && (
-          <LabView corpus={corpus} pairs={showcasePairs} evalReport={evalReport} />
+          <><ModelMetrics />
+            <details className="my-5 text-xs text-zinc-300">
+              <summary className="cursor-pointer py-2">高级工具 · 本地渲染设置</summary>
+              {!webOnly&&<LocalRenderPanel/>}
+            </details><LabView corpus={corpus} pairs={showcasePairs} evalReport={evalReport} /></>
         )}
       </main>
 
-      <footer className="border-t border-white/8 py-7 text-[12px] text-[#6e6e76]">
-        <div className="mx-auto flex max-w-[1360px] flex-col justify-between gap-2 px-5 md:flex-row md:items-center md:px-10">
-          <div className="flex items-center gap-3">
-            <span className="font-semibold tracking-[0.18em] text-[#f5f4f0]">MOTIF</span>
-            <span>Creative Intelligence Studio</span>
-          </div>
-          <div className="flex items-center gap-4">
-            <button
-              type="button"
-              onClick={() => navigate("lab")}
-              className="text-[#8a8a93] transition-colors hover:text-[#ebe0cc]"
-            >
-              MOTIF Lab · 数据口径与公开评测
-            </button>
-            <span className="text-white/15" aria-hidden="true">/</span>
-            <span>Powered by Hypit</span>
-          </div>
+      {route!=="studio" && route!=="story" && <footer className="border-t border-white/10 text-xs text-zinc-400">
+        <div className="mx-auto flex max-w-[1360px] items-center justify-between px-5 py-5 md:px-10">
+          <span className="font-semibold tracking-[.18em]">MOTIF</span>
+          <button onClick={()=>navigate("lab")}>模型与评估</button>
         </div>
-      </footer>
+      </footer>}
     </div>
   );
 }

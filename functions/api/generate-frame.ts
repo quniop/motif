@@ -1,15 +1,22 @@
+import {
+  ARK_BASE,
+  ARK_IMAGE_SET,
+  DEFAULT_IMAGE_MODEL,
+  isVerifiedModel,
+} from "../_lib/models";
+import {
+  DEFAULT_TIMEOUT_MS,
+  errorResponse,
+  finishTrace,
+  jsonResponse,
+  logTrace,
+  makeTrace,
+  timeoutSignal,
+} from "../_lib/http";
+
 interface Env {
   ARK_API_KEY?: string;
 }
-
-const ARK_BASE = "https://ark.cn-beijing.volces.com/api/v3";
-
-const ALLOWED_IMAGE_MODELS = new Set([
-  "doubao-seedream-5-5-261028",
-  "doubao-seedream-5-0-flash-260915",
-  "doubao-seedream-5-0-pro-260628",
-  "doubao-seedream-4-0-20260415",
-]);
 
 function arrayBufferToBase64(buffer: ArrayBuffer): string {
   const bytes = new Uint8Array(buffer);
@@ -25,9 +32,10 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
   try {
     const arkKey = context.env.ARK_API_KEY?.trim() || "";
     if (!arkKey) {
-      return new Response(
-        JSON.stringify({ error: "ARK_API_KEY is not configured on Cloudflare Pages." }),
-        { status: 503, headers: { "Content-Type": "application/json; charset=utf-8" } }
+      return errorResponse(
+        503,
+        "NO_MODEL_CONFIGURED",
+        "未配置 ARK_API_KEY，本次未调用生图模型"
       );
     }
 
@@ -40,10 +48,16 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
       model?: string;
     };
 
-    const requestedModel = body.model?.trim() || "doubao-seedream-5-5-261028";
-    const model = ALLOWED_IMAGE_MODELS.has(requestedModel)
-      ? requestedModel
-      : "doubao-seedream-5-5-261028";
+    const requestedModel = body.model?.trim() || DEFAULT_IMAGE_MODEL;
+    const model = ARK_IMAGE_SET.has(requestedModel) ? requestedModel : DEFAULT_IMAGE_MODEL;
+
+    const trace = makeTrace({
+      engine: "ark_image",
+      provider: "ark",
+      model,
+      modelVerified: isVerifiedModel(model),
+    });
+    const t0 = Date.now();
 
     const prompt = [
       "16:9 widescreen cinematic commercial film still, ultra-clean art direction, no watermark, no messy gibberish text.",
@@ -70,6 +84,7 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
           "Content-Type": "application/json",
           Authorization: `Bearer ${arkKey}`,
         },
+        signal: timeoutSignal(DEFAULT_TIMEOUT_MS),
         body: JSON.stringify({
           model,
           prompt,
@@ -111,36 +126,40 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
 
     if (!imageUrl && !dataUri) {
       const notOpen = lastErr.includes("ModelNotOpen");
-      return new Response(
-        JSON.stringify({
-          error: notOpen
-            ? `模型 ${model} 尚未在火山方舟控制台开通，请切换为已开通的 Seedream 5.5 或在方舟「开通管理」一键开通。`
-            : `Seedream 生图失败：${lastErr.slice(0, 220)}`,
-        }),
-        { status: 502, headers: { "Content-Type": "application/json; charset=utf-8" } }
+      const done = finishTrace(trace, {
+        ok: false,
+        upstream_status: null,
+        error_code: "UPSTREAM_ERROR",
+        startedAtMs: t0,
+      });
+      logTrace(done);
+      return errorResponse(
+        502,
+        "UPSTREAM_ERROR",
+        notOpen
+          ? `模型 ${model} 尚未在火山方舟控制台开通，请切换为已开通的 Seedream 5.5 或在方舟「开通管理」一键开通。`
+          : `Seedream 生图失败：${lastErr.slice(0, 220)}`,
+        { trace: done }
       );
     }
 
-    return new Response(
-      JSON.stringify({
-        engine: "ark_seedream",
-        model_used: model,
-        image_url: imageUrl,
-        data_uri: dataUri || imageUrl,
-        prompt_used: prompt,
-      }),
-      {
-        status: 200,
-        headers: {
-          "Content-Type": "application/json; charset=utf-8",
-          "Cache-Control": "no-store",
-        },
-      }
-    );
+    const done = finishTrace(trace, { ok: true, upstream_status: 200, startedAtMs: t0 });
+    logTrace(done);
+
+    return jsonResponse({
+      engine: "ark_image",
+      model_used: model,
+      image_url: imageUrl,
+      data_uri: dataUri || imageUrl,
+      prompt_used: prompt,
+      trace: done,
+    });
   } catch (err) {
-    return new Response(
-      JSON.stringify({ error: err instanceof Error ? err.message : "Bad request" }),
-      { status: 400, headers: { "Content-Type": "application/json; charset=utf-8" } }
+    const aborted = err instanceof Error && err.name === "TimeoutError";
+    return errorResponse(
+      aborted ? 502 : 400,
+      aborted ? "UPSTREAM_TIMEOUT" : "BAD_REQUEST",
+      aborted ? "生图请求超时" : err instanceof Error ? err.message : "Bad request"
     );
   }
 };

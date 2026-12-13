@@ -5,14 +5,9 @@
       "title": "24秒表格报错一键自动化工具",
       "vertical": "AI与效率软件",
       "source_platform": "xiaohongshu",
-      "source_url": "https://www.xiaohongshu.com/explore/motif_001",
+      "source_url": "",
       "performance_tier": "high",
-      "metrics": {
-        "likes": 12800,
-        "collects": 6400,
-        "comments": 310,
-        "follower_tier": "1w-5w"
-      },
+      "metrics": null,
       "duration_sec": 24.0
     },
     "palette": {
@@ -155,7 +150,7 @@
     "reusability": {
       "production_difficulty": "low",
       "can_render_without_paid_video_model": true,
-      "hypit_template_ready": true,
+      "template_ready": true,
       "compliance_notes": [
         "避免使用“全网第一/100%无错”等绝对化宣传语"
       ]
@@ -172,7 +167,7 @@
       "author_tier_note": "1w–5w 粉基准控制量级",
       "collected_at": "2026-12-09",
       "analysis_version": "MOTIF Creative DNA v2.1 · PySceneDetect 0.7.4",
-      "metrics_disclaimer": "当前互动数为结构对照基准示范值，用于展示分层剖析与组合流程；支持随时导入真实外部视频核验。"
+      "metrics_disclaimer": "本条目为自制结构对照样本，不含任何平台互动数据；互动数已置空，不可用于推断真实广告表现。"
     },
     "creative_style": {
       "key": "software_motion",
@@ -188,14 +183,9 @@
       "title": "AI 论文速读：3分钟拆完40页英文PDF",
       "vertical": "AI与效率软件",
       "source_platform": "xiaohongshu",
-      "source_url": "https://www.xiaohongshu.com/explore/motif_002",
+      "source_url": "",
       "performance_tier": "high",
-      "metrics": {
-        "likes": 18200,
-        "collects": 11400,
-        "comments": 420,
-        "follower_tier": "1w-5w"
-      },
+      "metrics": null,
       "duration_sec": 22.0
     },
     "palette": {
@@ -333,7 +323,7 @@
     "reusability": {
       "production_difficulty": "low",
       "can_render_without_paid_video_model": true,
-      "hypit_template_ready": true,
+      "template_ready": true,
       "compliance_notes": [
         "注明需结合原文复核核心数据，避免夸大“零误差”"
       ]
@@ -350,7 +340,7 @@
       "author_tier_note": "1w–5w 粉基准控制量级",
       "collected_at": "2026-12-09",
       "analysis_version": "MOTIF Creative DNA v2.1 · PySceneDetect 0.7.4",
-      "metrics_disclaimer": "当前互动数为结构对照基准示范值，用于展示分层剖析与组合流程；支持随时导入真实外部视频核验。"
+      "metrics_disclaimer": "本条目为自制结构对照样本，不含任何平台互动数据；互动数已置空，不可用于推断真实广告表现。"
     },
     "creative_style": {
       "key": "kinetic_type",
@@ -366,14 +356,9 @@
       "title": "Notion 知识库自动归档工作流",
       "vertical": "AI与效率软件",
       "source_platform": "xiaohongshu",
-      "source_url": "https://www.xiaohongshu.com/explore/motif_003",
+      "source_url": "",
       "performance_tier": "high",
-      "metrics": {
-        "likes": 9600,
-        "collects": 5800,
-        "comments": 215,
-        "follower_tier": "1w-5w"
-      },
+      "metrics": null,
       "duration_sec": 21.0
     },
     "palette": {
@@ -509,7 +494,7 @@
     "reusability": {
       "production_difficulty": "low",
       "can_render_without_paid_video_model": true,
-      "hypit_template_ready": true,
+      "template_ready": true,
       "compliance_notes": [
         "避免对第三方平台名称做虚假官方背书"
       ]
@@ -526,7 +511,7 @@
       "author_tier_note": "1w–5w 粉基准控制量级",
       "collected_at": "2026-12-09",
       "analysis_version": "MOTIF Creative DNA v2.1 · PySceneDetect 0.7.4",
-      "metrics_disclaimer": "当前互动数为结构对照基准示范值，用于展示分层剖析与组合流程；支持随时导入真实外部视频核验。"
+      "metrics_disclaimer": "本条目为自制结构对照样本，不含任何平台互动数据；互动数已置空，不可用于推断真实广告表现。"
     },
     "creative_style": {
       "key": "scenario_story",
@@ -542,14 +527,9 @@
       "title": "开会1小时，AI 10秒拆出责任人待办",
       "vertical": "AI与效率软件",
       "source_platform": "xiaohongshu",
-      "source_url": "https://www.xiaohongshu.com/explore/motif_004",
+      "source_url": "",
       "performance_tier": "high",
-      "metrics": {
-        "likes": 14300,
-        "collects": 7900,
-        "comments": 290,
-        "follower_tier": "1w-5w"
-      },
+      "metrics": null,
       "duration_sec": 18.0
     },
     "palette": {
@@ -682,7 +662,7 @@
     "reusability": {
       "production_difficulty": "low",
       "can_render_without_paid_video_model": true,
-      "hypit_template_ready": true,
+      "template_ready": true,
       "compliance_notes": [
         "提醒会议录音需经参会人知情同意，涉密信息脱敏处理"
       ]
@@ -699,7 +679,7 @@
       "author_tier_note": "1w–5w 粉基准控制量级",
       "collected_at": "2026-12-09",
       "analysis_version": "MOTIF Creative DNA v2.1 · PySceneDetect 0.7.4",
-      "metrics_disclaimer": "当前互动数为结构对照基准示范值，用于展示分层剖析与组合流程；支持随时导入真实外部视频核验。"
+      "metrics_disclaimer": "本条目为自制结构对照样本，不含任何平台互动数据；互动数已置空，不可用于推断真实广告表现。"
     },
     "creative_style": {
       "key": "abstract_concept",
@@ -715,14 +695,9 @@
       "title": "别再手写周报了：多渠道数据自动汇总Skill",
       "vertical": "AI与效率软件",
       "source_platform": "xiaohongshu",
-      "source_url": "https://www.xiaohongshu.com/explore/motif_005",
+      "source_url": "",
       "performance_tier": "high",
-      "metrics": {
-        "likes": 15100,
-        "collects": 8700,
-        "comments": 356,
-        "follower_tier": "1w-5w"
-      },
+      "metrics": null,
       "duration_sec": 20.0
     },
     "palette": {
@@ -856,7 +831,7 @@
     "reusability": {
       "production_difficulty": "low",
       "can_render_without_paid_video_model": true,
-      "hypit_template_ready": true,
+      "template_ready": true,
       "compliance_notes": [
         "演示数据需做脱敏虚构，不得暴露真实客户投放明细"
       ]
@@ -873,7 +848,7 @@
       "author_tier_note": "1w–5w 粉基准控制量级",
       "collected_at": "2026-12-09",
       "analysis_version": "MOTIF Creative DNA v2.1 · PySceneDetect 0.7.4",
-      "metrics_disclaimer": "当前互动数为结构对照基准示范值，用于展示分层剖析与组合流程；支持随时导入真实外部视频核验。"
+      "metrics_disclaimer": "本条目为自制结构对照样本，不含任何平台互动数据；互动数已置空，不可用于推断真实广告表现。"
     },
     "creative_style": {
       "key": "kinetic_type",
@@ -889,14 +864,9 @@
       "title": "Figma 设计稿 15 秒直出响应式网页",
       "vertical": "AI与效率软件",
       "source_platform": "xiaohongshu",
-      "source_url": "https://www.xiaohongshu.com/explore/motif_006",
+      "source_url": "",
       "performance_tier": "high",
-      "metrics": {
-        "likes": 11900,
-        "collects": 6100,
-        "comments": 248,
-        "follower_tier": "1w-5w"
-      },
+      "metrics": null,
       "duration_sec": 19.0
     },
     "palette": {
@@ -1028,7 +998,7 @@
     "reusability": {
       "production_difficulty": "low",
       "can_render_without_paid_video_model": true,
-      "hypit_template_ready": true,
+      "template_ready": true,
       "compliance_notes": [
         "演示设计稿需使用原创或开源授权界面"
       ]
@@ -1045,7 +1015,7 @@
       "author_tier_note": "1w–5w 粉基准控制量级",
       "collected_at": "2026-12-09",
       "analysis_version": "MOTIF Creative DNA v2.1 · PySceneDetect 0.7.4",
-      "metrics_disclaimer": "当前互动数为结构对照基准示范值，用于展示分层剖析与组合流程；支持随时导入真实外部视频核验。"
+      "metrics_disclaimer": "本条目为自制结构对照样本，不含任何平台互动数据；互动数已置空，不可用于推断真实广告表现。"
     },
     "creative_style": {
       "key": "product_reveal",
@@ -1061,14 +1031,9 @@
       "title": "5 款学生党免费笔记软件横向对比",
       "vertical": "AI与效率软件",
       "source_platform": "xiaohongshu",
-      "source_url": "https://www.xiaohongshu.com/explore/motif_007",
+      "source_url": "",
       "performance_tier": "medium",
-      "metrics": {
-        "likes": 1840,
-        "collects": 920,
-        "comments": 64,
-        "follower_tier": "1w-5w"
-      },
+      "metrics": null,
       "duration_sec": 25.0
     },
     "palette": {
@@ -1195,7 +1160,7 @@
     "reusability": {
       "production_difficulty": "low",
       "can_render_without_paid_video_model": true,
-      "hypit_template_ready": false,
+      "template_ready": false,
       "compliance_notes": [
         "如对比升级为“前3秒直接给最终选型矩阵”，可显著提升表现"
       ]
@@ -1212,7 +1177,7 @@
       "author_tier_note": "1w–5w 粉基准控制量级",
       "collected_at": "2026-12-09",
       "analysis_version": "MOTIF Creative DNA v2.1 · PySceneDetect 0.7.4",
-      "metrics_disclaimer": "当前互动数为结构对照基准示范值，用于展示分层剖析与组合流程；支持随时导入真实外部视频核验。"
+      "metrics_disclaimer": "本条目为自制结构对照样本，不含任何平台互动数据；互动数已置空，不可用于推断真实广告表现。"
     },
     "creative_style": {
       "key": "brand_visual",
@@ -1228,14 +1193,9 @@
       "title": "我的 Mac 效率快捷键日常分享",
       "vertical": "AI与效率软件",
       "source_platform": "xiaohongshu",
-      "source_url": "https://www.xiaohongshu.com/explore/motif_008",
+      "source_url": "",
       "performance_tier": "medium",
-      "metrics": {
-        "likes": 1420,
-        "collects": 680,
-        "comments": 41,
-        "follower_tier": "1w-5w"
-      },
+      "metrics": null,
       "duration_sec": 23.0
     },
     "palette": {
@@ -1362,7 +1322,7 @@
     "reusability": {
       "production_difficulty": "low",
       "can_render_without_paid_video_model": true,
-      "hypit_template_ready": false,
+      "template_ready": false,
       "compliance_notes": [
         "建议重构 Hook 为“冷门效率翻倍对比”以提升首 3 秒完播"
       ]
@@ -1379,7 +1339,7 @@
       "author_tier_note": "1w–5w 粉基准控制量级",
       "collected_at": "2026-12-09",
       "analysis_version": "MOTIF Creative DNA v2.1 · PySceneDetect 0.7.4",
-      "metrics_disclaimer": "当前互动数为结构对照基准示范值，用于展示分层剖析与组合流程；支持随时导入真实外部视频核验。"
+      "metrics_disclaimer": "本条目为自制结构对照样本，不含任何平台互动数据；互动数已置空，不可用于推断真实广告表现。"
     },
     "creative_style": {
       "key": "brand_visual",
@@ -1395,14 +1355,9 @@
       "title": "用 AI 润色英文邮件的 3 个提示词模板",
       "vertical": "AI与效率软件",
       "source_platform": "xiaohongshu",
-      "source_url": "https://www.xiaohongshu.com/explore/motif_009",
+      "source_url": "",
       "performance_tier": "medium",
-      "metrics": {
-        "likes": 2150,
-        "collects": 1340,
-        "comments": 58,
-        "follower_tier": "1w-5w"
-      },
+      "metrics": null,
       "duration_sec": 21.0
     },
     "palette": {
@@ -1529,7 +1484,7 @@
     "reusability": {
       "production_difficulty": "low",
       "can_render_without_paid_video_model": true,
-      "hypit_template_ready": true,
+      "template_ready": true,
       "compliance_notes": [
         "若将首镜改为 Before/After 红绿 Diff 对比，可升级为高表现结构"
       ]
@@ -1546,7 +1501,7 @@
       "author_tier_note": "1w–5w 粉基准控制量级",
       "collected_at": "2026-12-09",
       "analysis_version": "MOTIF Creative DNA v2.1 · PySceneDetect 0.7.4",
-      "metrics_disclaimer": "当前互动数为结构对照基准示范值，用于展示分层剖析与组合流程；支持随时导入真实外部视频核验。"
+      "metrics_disclaimer": "本条目为自制结构对照样本，不含任何平台互动数据；互动数已置空，不可用于推断真实广告表现。"
     },
     "creative_style": {
       "key": "software_motion",
@@ -1562,14 +1517,9 @@
       "title": "Obsidian 双链笔记入门配置指南",
       "vertical": "AI与效率软件",
       "source_platform": "xiaohongshu",
-      "source_url": "https://www.xiaohongshu.com/explore/motif_010",
+      "source_url": "",
       "performance_tier": "medium",
-      "metrics": {
-        "likes": 1240,
-        "collects": 890,
-        "comments": 52,
-        "follower_tier": "1w-5w"
-      },
+      "metrics": null,
       "duration_sec": 26.0
     },
     "palette": {
@@ -1696,7 +1646,7 @@
     "reusability": {
       "production_difficulty": "medium",
       "can_render_without_paid_video_model": true,
-      "hypit_template_ready": false,
+      "template_ready": false,
       "compliance_notes": [
         "教程类建议拆成“20秒解决单一痛点”提升公域推荐率"
       ]
@@ -1713,7 +1663,7 @@
       "author_tier_note": "1w–5w 粉基准控制量级",
       "collected_at": "2026-12-09",
       "analysis_version": "MOTIF Creative DNA v2.1 · PySceneDetect 0.7.4",
-      "metrics_disclaimer": "当前互动数为结构对照基准示范值，用于展示分层剖析与组合流程；支持随时导入真实外部视频核验。"
+      "metrics_disclaimer": "本条目为自制结构对照样本，不含任何平台互动数据；互动数已置空，不可用于推断真实广告表现。"
     },
     "creative_style": {
       "key": "abstract_concept",
@@ -1729,14 +1679,9 @@
       "title": "把日程表同步到日历组件的周末折腾记录",
       "vertical": "AI与效率软件",
       "source_platform": "xiaohongshu",
-      "source_url": "https://www.xiaohongshu.com/explore/motif_011",
+      "source_url": "",
       "performance_tier": "medium",
-      "metrics": {
-        "likes": 960,
-        "collects": 410,
-        "comments": 35,
-        "follower_tier": "1w-5w"
-      },
+      "metrics": null,
       "duration_sec": 22.0
     },
     "palette": {
@@ -1861,7 +1806,7 @@
     "reusability": {
       "production_difficulty": "low",
       "can_render_without_paid_video_model": true,
-      "hypit_template_ready": false,
+      "template_ready": false,
       "compliance_notes": [
         "对照样本价值：证明“仅有审美没有前 3 秒钩子”难以突破中游流量池"
       ]
@@ -1878,7 +1823,7 @@
       "author_tier_note": "1w–5w 粉基准控制量级",
       "collected_at": "2026-12-09",
       "analysis_version": "MOTIF Creative DNA v2.1 · PySceneDetect 0.7.4",
-      "metrics_disclaimer": "当前互动数为结构对照基准示范值，用于展示分层剖析与组合流程；支持随时导入真实外部视频核验。"
+      "metrics_disclaimer": "本条目为自制结构对照样本，不含任何平台互动数据；互动数已置空，不可用于推断真实广告表现。"
     },
     "creative_style": {
       "key": "scenario_story",
@@ -1894,14 +1839,9 @@
       "title": "全新 AI 办公套件 V3.2 完整功能参数介绍",
       "vertical": "AI与效率软件",
       "source_platform": "xiaohongshu",
-      "source_url": "https://www.xiaohongshu.com/explore/motif_012",
+      "source_url": "",
       "performance_tier": "low",
-      "metrics": {
-        "likes": 142,
-        "collects": 38,
-        "comments": 7,
-        "follower_tier": "1w-5w"
-      },
+      "metrics": null,
       "duration_sec": 24.0
     },
     "palette": {
@@ -2024,7 +1964,7 @@
     "reusability": {
       "production_difficulty": "low",
       "can_render_without_paid_video_model": true,
-      "hypit_template_ready": false,
+      "template_ready": false,
       "compliance_notes": [
         "反面对照样本：用于对比展示为何“切镜慢 + 自我中心叙事”会拉垮表现"
       ]
@@ -2041,7 +1981,7 @@
       "author_tier_note": "1w–5w 粉基准控制量级",
       "collected_at": "2026-12-09",
       "analysis_version": "MOTIF Creative DNA v2.1 · PySceneDetect 0.7.4",
-      "metrics_disclaimer": "当前互动数为结构对照基准示范值，用于展示分层剖析与组合流程；支持随时导入真实外部视频核验。"
+      "metrics_disclaimer": "本条目为自制结构对照样本，不含任何平台互动数据；互动数已置空，不可用于推断真实广告表现。"
     },
     "creative_style": {
       "key": "product_reveal",
@@ -2057,14 +1997,9 @@
       "title": "为什么每个职场人都需要数字化转型思维",
       "vertical": "AI与效率软件",
       "source_platform": "xiaohongshu",
-      "source_url": "https://www.xiaohongshu.com/explore/motif_013",
+      "source_url": "",
       "performance_tier": "low",
-      "metrics": {
-        "likes": 89,
-        "collects": 19,
-        "comments": 4,
-        "follower_tier": "1w-5w"
-      },
+      "metrics": null,
       "duration_sec": 25.0
     },
     "palette": {
@@ -2187,7 +2122,7 @@
     "reusability": {
       "production_difficulty": "low",
       "can_render_without_paid_video_model": true,
-      "hypit_template_ready": false,
+      "template_ready": false,
       "compliance_notes": [
         "反面对照样本：验证“抽象说教 + 少切镜”与低表现的强关联"
       ]
@@ -2204,7 +2139,7 @@
       "author_tier_note": "1w–5w 粉基准控制量级",
       "collected_at": "2026-12-09",
       "analysis_version": "MOTIF Creative DNA v2.1 · PySceneDetect 0.7.4",
-      "metrics_disclaimer": "当前互动数为结构对照基准示范值，用于展示分层剖析与组合流程；支持随时导入真实外部视频核验。"
+      "metrics_disclaimer": "本条目为自制结构对照样本，不含任何平台互动数据；互动数已置空，不可用于推断真实广告表现。"
     },
     "creative_style": {
       "key": "kinetic_type",
@@ -2220,14 +2155,9 @@
       "title": "个人知识管理系统的底层架构演进复盘",
       "vertical": "AI与效率软件",
       "source_platform": "xiaohongshu",
-      "source_url": "https://www.xiaohongshu.com/explore/motif_014",
+      "source_url": "",
       "performance_tier": "low",
-      "metrics": {
-        "likes": 116,
-        "collects": 44,
-        "comments": 9,
-        "follower_tier": "1w-5w"
-      },
+      "metrics": null,
       "duration_sec": 24.0
     },
     "palette": {
@@ -2350,7 +2280,7 @@
     "reusability": {
       "production_difficulty": "low",
       "can_render_without_paid_video_model": true,
-      "hypit_template_ready": false,
+      "template_ready": false,
       "compliance_notes": [
         "极佳的对照案例：好洞察毁于低可读性与慢节奏，用 motif_003 的结构重构即可起死回生"
       ]
@@ -2367,7 +2297,7 @@
       "author_tier_note": "1w–5w 粉基准控制量级",
       "collected_at": "2026-12-09",
       "analysis_version": "MOTIF Creative DNA v2.1 · PySceneDetect 0.7.4",
-      "metrics_disclaimer": "当前互动数为结构对照基准示范值，用于展示分层剖析与组合流程；支持随时导入真实外部视频核验。"
+      "metrics_disclaimer": "本条目为自制结构对照样本，不含任何平台互动数据；互动数已置空，不可用于推断真实广告表现。"
     },
     "creative_style": {
       "key": "abstract_concept",
@@ -2383,14 +2313,9 @@
       "title": "一款刚上线的开源待办工具使用初体验",
       "vertical": "AI与效率软件",
       "source_platform": "xiaohongshu",
-      "source_url": "https://www.xiaohongshu.com/explore/motif_015",
+      "source_url": "",
       "performance_tier": "low",
-      "metrics": {
-        "likes": 165,
-        "collects": 52,
-        "comments": 6,
-        "follower_tier": "1w-5w"
-      },
+      "metrics": null,
       "duration_sec": 22.0
     },
     "palette": {
@@ -2513,7 +2438,7 @@
     "reusability": {
       "production_difficulty": "low",
       "can_render_without_paid_video_model": true,
-      "hypit_template_ready": false,
+      "template_ready": false,
       "compliance_notes": [
         "反面对照样本：红海工具类视频必须在前 3 秒亮出杀手级差异化"
       ]
@@ -2530,7 +2455,7 @@
       "author_tier_note": "1w–5w 粉基准控制量级",
       "collected_at": "2026-12-09",
       "analysis_version": "MOTIF Creative DNA v2.1 · PySceneDetect 0.7.4",
-      "metrics_disclaimer": "当前互动数为结构对照基准示范值，用于展示分层剖析与组合流程；支持随时导入真实外部视频核验。"
+      "metrics_disclaimer": "本条目为自制结构对照样本，不含任何平台互动数据；互动数已置空，不可用于推断真实广告表现。"
     },
     "creative_style": {
       "key": "software_motion",

@@ -7,6 +7,7 @@ import type {
   RecreateResult,
 } from "./types";
 import { z } from "zod";
+import { DEFAULT_TEXT_MODEL } from "./model-policy";
 
 export const DEFAULT_DIMENSIONS: DimensionConfig = {
   narrative_structure: "keep",
@@ -95,12 +96,12 @@ export function buildSvmlFromSegments(
 
   const lines = [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    `<svml version="1.0" engine="hypit-compatible" source_dna="${source.video_id}" render_mode="code_motion_zero_cost">`,
+    `<svml version="1.0" engine="motif-svml-draft" source_dna="${source.video_id}" render_mode="code_motion_zero_cost">`,
     "  <meta>",
     `    <title>${input.productName}</title>`,
     `    <audience>${input.targetAudience}</audience>`,
     `    <tone>${input.visualTone}</tone>`,
-    "    <attribution>Powered by Hypit SVML Architecture</attribution>",
+    "    <attribution>MOTIF 结构草案 · 未经外部运行时编译</attribution>",
     "  </meta>",
     "  <policy>",
     `    <keep>${kept.join(" | ") || "无"}</keep>`,
@@ -187,7 +188,7 @@ export function buildStructuredFallback(input: RecreateInput): RecreateResult {
       label_zh: "收尾引导",
       start_sec: origSegs[3].start_sec,
       end_sec: origSegs[3].end_sec,
-      visual_direction: `一屏展示处理前后耗时对比卡片 + 低压力「先收藏试用」引导标签，底部注明 Powered by Hypit SVML。`,
+      visual_direction: `一屏展示处理前后耗时对比卡片 + 低压力「先收藏试用」引导标签，底部标注「结构草案」水印。`,
       new_transcript: `经常需要处理这类任务的${targetAudience}，可以先收藏这份流程，下次动手前直接用 ${productName} 跑一遍。`,
       kept_skeleton: keepStructure
         ? origSegs[3].core_skeleton_to_keep.join(" + ")
@@ -201,8 +202,8 @@ export function buildStructuredFallback(input: RecreateInput): RecreateResult {
   const svml_preview = buildSvmlFromSegments(source, input, segments);
 
   return {
-    engine: "structured_fallback",
-    model_used: "MOTIF-Deterministic-Skeleton-v2 (可填入 API Key 切换实时大模型)",
+    engine: "template",
+    model_used: "deterministic-template",
     source_video_id: source.video_id,
     product_name: productName,
     target_audience: targetAudience,
@@ -212,8 +213,8 @@ export function buildStructuredFallback(input: RecreateInput): RecreateResult {
     svml_preview,
     render_estimate: {
       code_motion_usd: 0.0,
-      paid_media_usd: 0.96,
-      est_render_sec: Math.round(source.meta.duration_sec * 0.65),
+      paid_media_usd: null,
+      est_render_sec: null,
     },
     generated_at: new Date().toISOString(),
   };
@@ -221,10 +222,10 @@ export function buildStructuredFallback(input: RecreateInput): RecreateResult {
 
 export async function generateVariantWithLLM(
   input: RecreateInput,
-  llmConfig: { apiKey: string; baseUrl?: string; model?: string }
+  llmConfig: { apiKey: string; baseUrl?: string; model?: string; signal?: AbortSignal }
 ): Promise<RecreateResult> {
   const baseUrl = (llmConfig.baseUrl || "https://api.deepseek.com/v1").replace(/\/$/, "");
-  const model = llmConfig.model || "deepseek-chat";
+  const model = llmConfig.model || DEFAULT_TEXT_MODEL;
 
   const keptList = DIMENSION_META.filter((d) => input.dimensions[d.key] === "keep").map((d) => d.label);
   const rebuildList = DIMENSION_META.filter((d) => input.dimensions[d.key] === "reconstruct").map((d) => d.label);
@@ -261,6 +262,7 @@ ${input.source.narrative_segments
       "Content-Type": "application/json",
       Authorization: `Bearer ${llmConfig.apiKey}`,
     },
+    signal: llmConfig.signal,
     body: JSON.stringify({
       model,
       temperature: 0.65,
@@ -299,8 +301,8 @@ ${input.source.narrative_segments
     svml_preview: buildSvmlFromSegments(input.source, input, validated),
     render_estimate: {
       code_motion_usd: 0.0,
-      paid_media_usd: 0.96,
-      est_render_sec: Math.round(input.source.meta.duration_sec * 0.65),
+      paid_media_usd: null,
+      est_render_sec: null,
     },
     generated_at: new Date().toISOString(),
   };

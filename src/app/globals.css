@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "./editor.css";
+@import "./workspace.css";
 
 :root {
   /* Kive × Runway × Linear Warm Obsidian Creative Studio Palette */

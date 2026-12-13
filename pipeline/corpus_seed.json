@@ -105,7 +105,7 @@
     "reusability": {
       "production_difficulty": "low",
       "can_render_without_paid_video_model": true,
-      "hypit_template_ready": true,
+      "template_ready": true,
       "compliance_notes": ["避免使用“全网第一/100%无错”等绝对化宣传语"]
     }
   },
@@ -213,7 +213,7 @@
     "reusability": {
       "production_difficulty": "low",
       "can_render_without_paid_video_model": true,
-      "hypit_template_ready": true,
+      "template_ready": true,
       "compliance_notes": ["注明需结合原文复核核心数据，避免夸大“零误差”"]
     }
   },
@@ -322,7 +322,7 @@
     "reusability": {
       "production_difficulty": "low",
       "can_render_without_paid_video_model": true,
-      "hypit_template_ready": true,
+      "template_ready": true,
       "compliance_notes": ["避免对第三方平台名称做虚假官方背书"]
     }
   },
@@ -429,7 +429,7 @@
     "reusability": {
       "production_difficulty": "low",
       "can_render_without_paid_video_model": true,
-      "hypit_template_ready": true,
+      "template_ready": true,
       "compliance_notes": ["提醒会议录音需经参会人知情同意，涉密信息脱敏处理"]
     }
   },
@@ -536,7 +536,7 @@
     "reusability": {
       "production_difficulty": "low",
       "can_render_without_paid_video_model": true,
-      "hypit_template_ready": true,
+      "template_ready": true,
       "compliance_notes": ["演示数据需做脱敏虚构，不得暴露真实客户投放明细"]
     }
   },
@@ -643,7 +643,7 @@
     "reusability": {
       "production_difficulty": "low",
       "can_render_without_paid_video_model": true,
-      "hypit_template_ready": true,
+      "template_ready": true,
       "compliance_notes": ["演示设计稿需使用原创或开源授权界面"]
     }
   },
@@ -748,7 +748,7 @@
     "reusability": {
       "production_difficulty": "low",
       "can_render_without_paid_video_model": true,
-      "hypit_template_ready": false,
+      "template_ready": false,
       "compliance_notes": ["如对比升级为“前3秒直接给最终选型矩阵”，可显著提升表现"]
     }
   },
@@ -853,7 +853,7 @@
     "reusability": {
       "production_difficulty": "low",
       "can_render_without_paid_video_model": true,
-      "hypit_template_ready": false,
+      "template_ready": false,
       "compliance_notes": ["建议重构 Hook 为“冷门效率翻倍对比”以提升首 3 秒完播"]
     }
   },
@@ -958,7 +958,7 @@
     "reusability": {
       "production_difficulty": "low",
       "can_render_without_paid_video_model": true,
-      "hypit_template_ready": true,
+      "template_ready": true,
       "compliance_notes": ["若将首镜改为 Before/After 红绿 Diff 对比，可升级为高表现结构"]
     }
   },
@@ -1063,7 +1063,7 @@
     "reusability": {
       "production_difficulty": "medium",
       "can_render_without_paid_video_model": true,
-      "hypit_template_ready": false,
+      "template_ready": false,
       "compliance_notes": ["教程类建议拆成“20秒解决单一痛点”提升公域推荐率"]
     }
   },
@@ -1167,7 +1167,7 @@
     "reusability": {
       "production_difficulty": "low",
       "can_render_without_paid_video_model": true,
-      "hypit_template_ready": false,
+      "template_ready": false,
       "compliance_notes": ["对照样本价值：证明“仅有审美没有前 3 秒钩子”难以突破中游流量池"]
     }
   },
@@ -1270,7 +1270,7 @@
     "reusability": {
       "production_difficulty": "low",
       "can_render_without_paid_video_model": true,
-      "hypit_template_ready": false,
+      "template_ready": false,
       "compliance_notes": ["反面对照样本：用于对比展示为何“切镜慢 + 自我中心叙事”会拉垮表现"]
     }
   },
@@ -1373,7 +1373,7 @@
     "reusability": {
       "production_difficulty": "low",
       "can_render_without_paid_video_model": true,
-      "hypit_template_ready": false,
+      "template_ready": false,
       "compliance_notes": ["反面对照样本：验证“抽象说教 + 少切镜”与低表现的强关联"]
     }
   },
@@ -1476,7 +1476,7 @@
     "reusability": {
       "production_difficulty": "low",
       "can_render_without_paid_video_model": true,
-      "hypit_template_ready": false,
+      "template_ready": false,
       "compliance_notes": ["极佳的对照案例：好洞察毁于低可读性与慢节奏，用 motif_003 的结构重构即可起死回生"]
     }
   },
@@ -1579,7 +1579,7 @@
     "reusability": {
       "production_difficulty": "low",
       "can_render_without_paid_video_model": true,
-      "hypit_template_ready": false,
+      "template_ready": false,
       "compliance_notes": ["反面对照样本：红海工具类视频必须在前 3 秒亮出杀手级差异化"]
     }
   }

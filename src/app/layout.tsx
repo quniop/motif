@@ -1,25 +1,35 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+/**
+ * 字体自托管（不再走 next/font/google）
+ *
+ * 原实现从 Google Fonts 构建期拉取，网络一抖构建就失败（loader 解析出错），
+ * 而且 Google 返回的 CSS 会随 User-Agent 变化（ttf / woff2 / l.f?kit= 三种形态），
+ * 属于不可控的外部依赖。现改为仓库内置的可变字体子集：
+ *   - Inter（latin 子集，weight 轴 100–900）
+ *   - JetBrains Mono（latin 子集，weight 轴 100–800）
+ * 文件来自 Google Fonts 的公开分发，SIL Open Font License 1.1。
+ */
+const inter = localFont({
+  src: [{ path: "./fonts/inter-var.woff2", weight: "100 900", style: "normal" }],
   variable: "--font-sans",
   display: "swap",
+  fallback: ["system-ui", "-apple-system", "Segoe UI", "PingFang SC", "Microsoft YaHei", "sans-serif"],
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const jetbrainsMono = localFont({
+  src: [{ path: "./fonts/jbmono-var.woff2", weight: "100 800", style: "normal" }],
   variable: "--font-mono",
   display: "swap",
+  fallback: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
 });
 
 export const metadata: Metadata = {
-  title: "MOTIF — Creative Intelligence Studio",
+  title: "MOTIF — 视觉化 AI 视频复刻 Agent",
   description:
-    "从灵感，到下一部作品。发现、解构并重新组合优秀视频的创意结构（Creative DNA），快速生成可控的原创短片分镜与成片。",
+    "上传一条参考广告，拆成可编辑的创意结构，换成自己的商品与诉求，编译出真实成片。面向广告营销人员的复刻工作台。",
 };
 
 export default function RootLayout({

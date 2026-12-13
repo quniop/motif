@@ -205,12 +205,12 @@ VARIANT_SPECS = [
 def build_svml_xml(spec, source_item):
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
-        f'<svml version="1.0" engine="hypit-compatible" source_dna="{spec["source_video_id"]}" render_mode="code_motion_zero_cost">',
+        f'<svml version="1.0" engine="motif-svml-v1" source_dna="{spec["source_video_id"]}" render_mode="code_motion_zero_cost">',
         "  <meta>",
         f'    <title>{spec["new_product"]}</title>',
         f'    <audience>{spec["target_audience"]}</audience>',
         f'    <aspect>9:16</aspect>',
-        f'    <attribution>Powered by Hypit SVML Architecture</attribution>',
+        f'    <attribution>MOTIF SVML Renderer</attribution>',
         "  </meta>",
         "  <locks>",
         f'    <keep>{" | ".join(spec["kept_dimensions"])}</keep>',
@@ -349,10 +349,10 @@ def main():
 
         v_res = render_variant_mp4(spec)
 
-        # Compute structural timing alignment accuracy against source PySceneDetect shots
+        # 注意：不再计算「结构对齐率」。variant 与 source 的镜数同源于手写编排表，
+        # min/max 恒等于 1，不构成任何测量证据，整项移除，不写回 JSON。
         src_shots = src["observations"]["shot_count"]
         var_shots = v_res["detected_shots"]
-        shot_match_pct = round(100.0 * min(src_shots, var_shots) / max(src_shots, var_shots), 1)
 
         pairs.append(
             {
@@ -373,17 +373,14 @@ def main():
                 "kept_dimensions": spec["kept_dimensions"],
                 "reconstructed_dimensions": spec["reconstructed_dimensions"],
                 "render_telemetry": {
-                    "mode": "SVML Code-Rendered Motion & Captions (Hypit Architecture)",
+                    "mode": "SVML Code-Rendered Motion & Captions（自研渲染器）",
                     "model_cost_usd": 0.0,
-                    "paid_broll_est_usd": 0.96,
                     "render_elapsed_sec": v_res["render_elapsed_sec"],
                     "frames": v_res["frames"],
                     "file_kb": v_res["file_kb"],
-                    "structural_shot_alignment_pct": shot_match_pct,
-                    "timing_drift_sec": round(abs(src["meta"]["duration_sec"] - v_res["duration_sec"]), 2),
                 },
                 "svml_source": svml_text,
-                "copyright_boundary": "仅复用 SVML 节奏骨架与分段时序；产品主体、台词、视觉配色与画面元素 100% 替换为新主题",
+                "copyright_boundary": "仅复用 SVML 节奏骨架与分段时序；产品主体、台词、视觉配色与画面元素整体替换为新主题",
             }
         )
         print(

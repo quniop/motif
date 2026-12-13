@@ -19,14 +19,18 @@ export const CreativeDNASchema = z.object({
     title: z.string().min(3),
     vertical: z.string().min(2),
     source_platform: z.string().min(2),
-    source_url: z.string().min(4),
+    // 合成控制样本没有真实来源，允许为空；有来源时必须是真地址
+    source_url: z.string(),
     performance_tier: z.enum(["high", "medium", "low"]),
-    metrics: z.object({
-      likes: z.number().int().min(0),
-      collects: z.number().int().min(0),
-      comments: z.number().int().min(0),
-      follower_tier: z.string().min(2),
-    }),
+    // 没有平台互动数据时为 null，不再要求填示范值
+    metrics: z
+      .object({
+        likes: z.number().int().min(0),
+        collects: z.number().int().min(0),
+        comments: z.number().int().min(0),
+        follower_tier: z.string().min(2),
+      })
+      .nullable(),
     duration_sec: z.number().positive(),
   }),
   observations: z.object({
@@ -71,7 +75,7 @@ export const CreativeDNASchema = z.object({
   reusability: z.object({
     production_difficulty: z.enum(["low", "medium", "high"]),
     can_render_without_paid_video_model: z.boolean(),
-    hypit_template_ready: z.boolean(),
+    template_ready: z.boolean(),
     compliance_notes: z.array(z.string()),
   }),
 });
