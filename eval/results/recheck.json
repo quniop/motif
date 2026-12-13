@@ -1,0 +1,326 @@
+{
+  "revision": "0b63b19",
+  "baseline": "7a75f4c",
+  "commands": [
+    {
+      "category": "区间裁剪",
+      "command": "保留前 6 秒",
+      "speed": 1,
+      "expected": "0:6",
+      "actual": "0:6",
+      "ok": true
+    },
+    {
+      "category": "区间裁剪",
+      "command": "截取后4秒",
+      "speed": 1,
+      "expected": "8:12",
+      "actual": "8:12",
+      "ok": true
+    },
+    {
+      "category": "区间裁剪",
+      "command": "删掉前2秒",
+      "speed": 1,
+      "expected": "2:12",
+      "actual": "2:12",
+      "ok": true
+    },
+    {
+      "category": "区间裁剪",
+      "command": "删除结尾3秒",
+      "speed": 1,
+      "expected": "0:9",
+      "actual": "0:9",
+      "ok": true
+    },
+    {
+      "category": "区间裁剪",
+      "command": "只保留开头5秒",
+      "speed": 1,
+      "expected": "0:5",
+      "actual": "0:5",
+      "ok": true
+    },
+    {
+      "category": "区间裁剪",
+      "command": "去掉后1.5秒",
+      "speed": 1,
+      "expected": "0:10.5",
+      "actual": "0:10.5",
+      "ok": true
+    },
+    {
+      "category": "区间裁剪",
+      "command": "前2s",
+      "speed": 1,
+      "expected": "0:2",
+      "actual": "0:2",
+      "ok": true
+    },
+    {
+      "category": "区间裁剪",
+      "command": "截取开头2秒",
+      "speed": 1,
+      "expected": "0:2",
+      "actual": "0:2",
+      "ok": true
+    },
+    {
+      "category": "区间裁剪",
+      "command": "保留后2秒",
+      "speed": 2,
+      "expected": "8:12",
+      "actual": "8:12",
+      "ok": true
+    },
+    {
+      "category": "区间裁剪",
+      "command": "删除前1秒",
+      "speed": 1.5,
+      "expected": "1.5:12",
+      "actual": "1.5:12",
+      "ok": true
+    },
+    {
+      "category": "区间裁剪",
+      "command": "只保留前8秒",
+      "speed": 0.5,
+      "expected": "0:4",
+      "actual": "0:4",
+      "ok": true
+    },
+    {
+      "category": "区间裁剪",
+      "command": "删除最后3秒",
+      "speed": 1,
+      "expected": "0:9",
+      "actual": "0:9",
+      "ok": true
+    },
+    {
+      "category": "镜头选择",
+      "command": "保留第1段",
+      "speed": 1,
+      "expected": "0:4",
+      "actual": "0:4",
+      "ok": true
+    },
+    {
+      "category": "镜头选择",
+      "command": "删掉第 2 段",
+      "speed": 1,
+      "expected": "0:4,8:12",
+      "actual": "0:4,8:12",
+      "ok": true
+    },
+    {
+      "category": "镜头选择",
+      "command": "去掉第3个镜头",
+      "speed": 1,
+      "expected": "0:8",
+      "actual": "0:8",
+      "ok": true
+    },
+    {
+      "category": "镜头选择",
+      "command": "只保留第2镜头",
+      "speed": 1,
+      "expected": "4:8",
+      "actual": "4:8",
+      "ok": true
+    },
+    {
+      "category": "镜头选择",
+      "command": "删除第1个镜头",
+      "speed": 1,
+      "expected": "4:12",
+      "actual": "4:12",
+      "ok": true
+    },
+    {
+      "category": "镜头选择",
+      "command": "保留第3段",
+      "speed": 1,
+      "expected": "8:12",
+      "actual": "8:12",
+      "ok": true
+    },
+    {
+      "category": "镜头选择",
+      "command": "删除第二段",
+      "speed": 1,
+      "expected": "0:4,8:12",
+      "actual": "0:4,8:12",
+      "ok": true
+    },
+    {
+      "category": "镜头选择",
+      "command": "去掉最后一个镜头",
+      "speed": 1,
+      "expected": "0:8",
+      "actual": "0:8",
+      "ok": true
+    },
+    {
+      "category": "口语表达",
+      "command": "开头3秒",
+      "speed": 1,
+      "expected": "0:3",
+      "actual": "0:3",
+      "ok": true
+    },
+    {
+      "category": "口语表达",
+      "command": "结尾 2 秒",
+      "speed": 1,
+      "expected": "10:12",
+      "actual": "10:12",
+      "ok": true
+    },
+    {
+      "category": "口语表达",
+      "command": "只留前5秒",
+      "speed": 1,
+      "expected": "0:5",
+      "actual": "0:5",
+      "ok": true
+    },
+    {
+      "category": "口语表达",
+      "command": "掐掉开头两秒",
+      "speed": 1,
+      "expected": "2:12",
+      "actual": "2:12",
+      "ok": true
+    },
+    {
+      "category": "口语表达",
+      "command": "把最后4秒剪掉",
+      "speed": 1,
+      "expected": "0:8",
+      "actual": "0:8",
+      "ok": true
+    },
+    {
+      "category": "口语表达",
+      "command": "保留中间4秒",
+      "speed": 1,
+      "expected": "4:8",
+      "actual": "4:8",
+      "ok": true
+    },
+    {
+      "category": "越界保护",
+      "command": "删除第8段",
+      "speed": 1,
+      "expected": "拒绝",
+      "actual": "拒绝",
+      "ok": true
+    },
+    {
+      "category": "越界保护",
+      "command": "保留前15秒",
+      "speed": 1,
+      "expected": "拒绝",
+      "actual": "拒绝",
+      "ok": true
+    },
+    {
+      "category": "越界保护",
+      "command": "去掉前0秒",
+      "speed": 1,
+      "expected": "拒绝",
+      "actual": "拒绝",
+      "ok": true
+    },
+    {
+      "category": "越界保护",
+      "command": "只保留第0段",
+      "speed": 1,
+      "expected": "拒绝",
+      "actual": "拒绝",
+      "ok": true
+    }
+  ],
+  "render": [
+    {
+      "name": "motif_001",
+      "before": 200,
+      "after": 200,
+      "build": "bld_20261213T134850781Z_F0004A41E0",
+      "ms": 36750,
+      "video": {
+        "avg_frame_rate": "20/1",
+        "duration": "6.000000",
+        "nb_read_frames": "120"
+      },
+      "sha256": "c6f317f14c3362b48770b49a25895d94b150a06b0a6dd833e134bf2a84d02d5d"
+    },
+    {
+      "name": "motif_002",
+      "before": 409,
+      "after": 200,
+      "build": "bld_20261213T134931656Z_DC3C678240",
+      "ms": 38570,
+      "video": {
+        "avg_frame_rate": "20/1",
+        "duration": "6.000000",
+        "nb_read_frames": "120"
+      },
+      "sha256": "4eb370eb2272dd9bba5fef446acdd80250392b44882cfc3aebf338e80303bf89"
+    },
+    {
+      "name": "motif_003",
+      "before": 200,
+      "after": 200,
+      "build": "bld_20261213T135013043Z_4F7F997C78",
+      "ms": 42024,
+      "video": {
+        "avg_frame_rate": "20/1",
+        "duration": "6.000000",
+        "nb_read_frames": "120"
+      },
+      "sha256": "02f990a39ebd55c26cb4452c9df4455fda4eb22b591ee284c705c8151ce0bcbc"
+    },
+    {
+      "name": "motif_004",
+      "before": 409,
+      "after": 200,
+      "build": "bld_20261213T135058543Z_E1D7EED0FD",
+      "ms": 38581,
+      "video": {
+        "avg_frame_rate": "20/1",
+        "duration": "6.000000",
+        "nb_read_frames": "120"
+      },
+      "sha256": "9e841301d9608d7044024d7c20d003dd602a6298e9add20928433c56d6bd7c13"
+    },
+    {
+      "name": "motif_005",
+      "before": 200,
+      "after": 200,
+      "build": "bld_20261213T135138591Z_04854CFC77",
+      "ms": 37831,
+      "video": {
+        "avg_frame_rate": "20/1",
+        "duration": "6.000000",
+        "nb_read_frames": "120"
+      },
+      "sha256": "fca1d417610366e67cda8b16ac2750a6262cb1a924518d0ed1ac31d1f185ba88"
+    },
+    {
+      "name": "motif_006",
+      "before": 409,
+      "after": 200,
+      "build": "bld_20261213T135218062Z_13130205E8",
+      "ms": 36279,
+      "video": {
+        "avg_frame_rate": "20/1",
+        "duration": "6.000000",
+        "nb_read_frames": "120"
+      },
+      "sha256": "92d00e5822cae3dd7213491938eed8627634cd60f75afe11a0e5e8a00a9bb5c7"
+    }
+  ]
+}
