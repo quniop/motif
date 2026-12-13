@@ -25,3 +25,4 @@ ONLINE.md
 tools/render-queue/wrangler.toml
 *.key
 .env.*.local
+eval/results/bench/*.mp4
