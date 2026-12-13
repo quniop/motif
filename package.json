@@ -13,7 +13,7 @@
     "eval:promptfoo": "npx promptfoo eval -c eval/promptfooconfig.yaml",
     "eval:verify": "node eval/verify_report.mjs",
     "test:contract": "node tools/build-contract.mjs && node tools/test-api-contract.mjs",
-    "test:studio": "node tools/build-contract.mjs && node --test tools/test-cut-project.mjs tools/test-edit-plan.mjs tools/test-cut-engine.mjs",
+    "test:studio": "node tools/build-contract.mjs && node --test tools/test-cut-project.mjs tools/test-edit-plan.mjs tools/test-cut-engine.mjs tools/test-render-slot.mjs",
     "test:all": "npm run eval:local && npm run eval:verify && npm run test:contract"
   },
   "dependencies": {

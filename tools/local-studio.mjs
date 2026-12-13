@@ -1,3 +1,4 @@
+import {createRenderSlot} from "./render-slot.mjs";
 import { remix } from "./hypit-remix.mjs";
 import next from "next";
 import { onRequestPost } from "./.tmp/build/functions/api/analyze.js";
@@ -18,7 +19,7 @@ const hostname = "127.0.0.1", port = 3017;
 const origin = "http://" + hostname + ":" + port;
 const app = next({ dev: true, hostname, port });
 const handle = app.getRequestHandler();
-let busy = false;
+const acquireRender = createRenderSlot();
 
 await app.prepare();
 createServer(async(req,res)=>{
@@ -46,11 +47,12 @@ createServer(async(req,res)=>{
   if(!hypit && !speech && !story && req.url !== "/api/local-cut") return handle(req,res);
   if(req.method !== "POST" || req.headers.origin !== origin || (!hypit && !speech && !story && !req.headers["x-motif-plan"]))
     return res.writeHead(403).end();
-  if (busy) {
+  const release = await acquireRender(res);
+  if (!release) {
+    if(res.destroyed)return;
     const error = "本地正在处理其他视频，请稍后再试";
     return res.writeHead(409).end(speech ? JSON.stringify({error}) : error);
   }
-  busy = true;
   let dir;
   try {
     dir = await mkdtemp(join(tmpdir(),"motif-cut-"));
@@ -79,6 +81,6 @@ createServer(async(req,res)=>{
       e.cause === "input" ? e.message : e.code === "ENOENT" ? "请检查 FFmpeg 和 ffprobe 安装" : "导出失败，请检查视频格式或本地服务日志");
   } finally {
     if(dir) await rm(dir,{recursive:true,force:true,maxRetries:3}).catch(console.error);
-    busy = false;
+    release();
   }
 }).listen(port,hostname,()=>console.log("MOTIF Studio: "+origin));

@@ -4,8 +4,8 @@ import type { Analysis } from "./video-analysis";
 export type Clip = { id: number; start: number; end: number };
 export type Caption = { start: number; end: number; text: string };
 export type Edit =
-  | { type: "trim"; seconds: number; side: "head" | "tail"; mode: "keep" | "remove" }
-  | { type: "shot"; id: number; mode: "keep" | "remove" }
+  | { type: "trim"; seconds: number; side: "head" | "tail" | "center"; mode: "keep" | "remove" }
+  | { type: "shot"; id: number | "last"; mode: "keep" | "remove" }
   | { type: "speed"; value: 0.5 | 1 | 1.5 | 2 }
   | { type: "tone"; value: "original" | "warm" | "mono" }
   | { type: "mute"; value: boolean };
@@ -55,14 +55,37 @@ export function initialClips(scan: BrowserSceneScanResult) {
   return cuts.map((start,i) => ({ id: i+1, start, end: cuts[i+1] ?? scan.durationSec }));
 }
 
+// Normalize only self-contained edits. Leave multi-step or ambiguous requests to the planner.
+function chineseNumber(token: string): string {
+  const s=token.replace(/两/g,"二");
+  const digits="零一二三四五六七八九";
+  const digit=(c:string)=>digits.indexOf(c);
+  if (s.length===1 && digit(s)>=0) return String(digit(s));
+  if (/^[一二三四五六七八九]?十[一二三四五六七八九]?$/.test(s)) {
+    const [tens,units]=s.split("十");
+    return String((tens?digit(tens):1)*10+(units?digit(units):0));
+  }
+  return token;
+}
+
 export function parseLocal(text: string, speed: number): Edit | null {
-  const cmd = text.replace(/\s/g, "").replace("半分钟","30秒");
-  const shot = /^(删除|删掉|去掉|只保留|保留)第(\d+)(段|个镜头|镜头)$/.exec(cmd);
-  if (shot) return {type:"shot",id:Number(shot[2]),mode:shot[1].includes("保留")?"keep":"remove"};
-  const m = /^(只保留|保留|截取|删除|去掉|删掉)?(前|后|开头|结尾)(\d+(?:\.\d+)?)(秒|s)$/.exec(cmd);
-  if (!m) return null;
-  return {type:"trim",seconds:Number(m[3])*speed,side:["前","开头"].includes(m[2])?"head":"tail",
-    mode:["删除","去掉","删掉"].includes(m[1])?"remove":"keep"};
+  let cmd=text.normalize("NFKC").replace(/\s/g,"").replace(/[。.!！]+$/,"")
+    .replace(/^(?:请)?(?:帮我|给我|麻烦)?/,"")
+    .replace(/[零一二两三四五六七八九十]+/g,chineseNumber)
+    .replace("半分钟","30秒").replace(/(\d+)秒半$/,"$1.5秒").replace(/(?<!\d)半秒$/,"0.5秒")
+    .replace(/(\d+)点(\d+)秒$/,"$1.$2秒");
+  const post=/^(?:把|将)?(.+?)(剪掉|删掉|删除|去掉|掐掉|切掉|留下|保留)$/.exec(cmd);
+  if(post)cmd=post[2]+post[1];
+  cmd=cmd.replace(/^(?:只留(?:下)?|留下|只保留|截取)/,"保留")
+    .replace(/^(?:剪掉|切掉|掐掉|删掉|去掉)/,"删除");
+  const shot=/^(删除|保留)(?:第(\d+)|最后1?|倒数第1)(?:段|个?镜头|个?片段)$/.exec(cmd);
+  if(shot)return {type:"shot",id:shot[2]===undefined?"last":Number(shot[2]),mode:shot[1]==="保留"?"keep":"remove"};
+  const m=/^(保留|删除)?(前|后|开头|结尾|最后|最前|中间)(\d+(?:\.\d+)?)(?:秒钟?|s)$/i.exec(cmd);
+  if(!m)return null;
+  const side=m[2]==="中间"?"center":["前","开头","最前"].includes(m[2])?"head":"tail";
+  // Dropping the center can split one clip in two. Do not reinterpret it as trimming the tail.
+  if(side==="center" && m[1]==="删除")return null;
+  return {type:"trim",seconds:Number(m[3])*speed,side,mode:m[1]==="删除"?"remove":"keep"};
 }
 
 export function revise(p: Plan, action: Edit): Revision {
@@ -84,9 +107,10 @@ export function revise(p: Plan, action: Edit): Revision {
       break;
     case "shot": {
       const keep = action.mode === "keep";
-      if (!p.clips.some(c=>c.id===action.id)) throw new Error("当前方案里没有这个编号的镜头");
-      plan.clips = p.clips.filter(c=>(c.id===action.id)===keep);
-      label = (keep?"保留":"删除")+"第 "+action.id+" 段";
+      const id=action.id==="last"?p.clips.at(-1)?.id:action.id;
+      if (!p.clips.some(c=>c.id===id)) throw new Error("当前方案里没有这个编号的镜头");
+      plan.clips = p.clips.filter(c=>(c.id===id)===keep);
+      label = (keep?"保留":"删除")+"第 "+id+" 段";
       break;
     }
     case "trim": {
@@ -96,8 +120,10 @@ export function revise(p: Plan, action: Edit): Revision {
         throw new Error("请输入有效时长，当前成片为 "+lengthOf(p).toFixed(2)+" 秒");
       const keep = action.mode==="keep", front = action.side==="head";
       const retained = keep ? n : length-n;
-      const left = front===keep ? 0 : length-retained;
-      const right = front===keep ? retained : length;
+      const center = action.side==="center";
+      if(center&&!keep)throw new Error("请指定要保留的中间时长");
+      const left = center ? (length-retained)/2 : front===keep ? 0 : length-retained;
+      const right = left+retained;
       let offset = 0;
       plan.clips = p.clips.map(c=>{
         const start = Math.max(c.start,c.start + (left-offset));
@@ -105,7 +131,7 @@ export function revise(p: Plan, action: Edit): Revision {
         offset += c.end-c.start;
         return {...c,start,end};
       }).filter(c=>c.end-c.start>=0.04);
-      label = (keep?"保留":"删除")+(front?"前":"后")+Number((n/p.speed).toFixed(3))+" 秒";
+      label = (keep?"保留":"删除")+(center?"中间":front?"前":"后")+Number((n/p.speed).toFixed(3))+" 秒";
       break;
     }
     default: throw new Error("未识别的操作");

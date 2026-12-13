@@ -45,3 +45,25 @@ test("多段素材随裁剪调整起点，旧版本与未裁镜头不变", async
   assert.deepEqual(mediaOf(removed).map(m=>m.id),[1,3]);
   assert.throws(()=>replaceMedia(next,[{id:1,file,offset:0}],300*1024*1024));
 });
+
+test("口语：中文数字、后置动词和半秒，按成片时间计算",()=>{
+  for(const [text,seconds] of [
+    ["请帮我把开头两秒剪掉。",8],["只留前五秒半",5.5],
+    ["去掉最后半秒",9.5],["删掉开头一点五秒",8.5],
+    ["把前 ３ 秒留下！",3],["请把第二个镜头删掉",8]
+  ])assert.equal(lengthOf(revise(base,parseLocal(text,1)).plan),seconds,text);
+  assert.equal(parseLocal("保留前二十三秒",1).seconds,23);
+  for(const text of ["不要删除第二段","去掉中间两秒","去掉前两秒再保留后三秒","只留前三个镜头","删除最后两个镜头"])
+    assert.equal(parseLocal(text,1),null,text);
+});
+
+test("尾镜按重排后的位置定位，居中裁剪跨镜头并更新替换素材偏移",async()=>{
+  const {mediaOf}=await import("../src/lib/cut-project.ts");
+  const p={...base,clips:[base.clips[2],base.clips[1],base.clips[0]],speed:2};
+  const trim=t=>revise(p,parseLocal(t,p.speed)).plan;
+  assert.deepEqual(trim("去掉最后一个镜头").clips.map(c=>c.id),[3,2]);
+  assert.deepEqual(trim("保留倒数第一段").clips.map(c=>c.id),[1]);
+  assert.deepEqual(trim("保留中间两秒").clips.map(c=>[c.start,c.end]),[[9,10],[4,6],[0,1]]);
+  assert.equal(mediaOf(trim("保留中间半秒"))[0].offset,.5);
+  assert.throws(()=>trim("保留中间六秒"));
+});
