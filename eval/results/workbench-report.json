@@ -1,0 +1,899 @@
+{
+  "date": "2026-12-13T13:37:37.207013+00:00",
+  "revision": "7a75f4c",
+  "detection": {
+    "tp": 29,
+    "predicted": 42,
+    "expected": 40,
+    "precision": 0.6905,
+    "recall": 0.725,
+    "f1": 0.7073,
+    "mae": 0.0586,
+    "rows": [
+      {
+        "name": "shot00000000",
+        "label": "C",
+        "origin": "pexels:synthetic:test",
+        "cuts": [
+          2
+        ],
+        "hit": true,
+        "errorSec": 0
+      },
+      {
+        "name": "shot00000001",
+        "label": "T",
+        "origin": "pexels:synthetic:test",
+        "cuts": [
+          2
+        ],
+        "hit": true,
+        "errorSec": 0
+      },
+      {
+        "name": "shot00000002",
+        "label": "E",
+        "origin": "pexels:videos:test",
+        "cuts": [],
+        "hit": false,
+        "errorSec": null
+      },
+      {
+        "name": "shot00000003",
+        "label": "T",
+        "origin": "pexels:synthetic:test",
+        "cuts": [
+          1.7
+        ],
+        "hit": true,
+        "errorSec": 0.3
+      },
+      {
+        "name": "shot00000004",
+        "label": "T",
+        "origin": "clipshot:only_gradual:test",
+        "cuts": [
+          1.4,
+          2.7
+        ],
+        "hit": false,
+        "errorSec": null
+      },
+      {
+        "name": "shot00000005",
+        "label": "T",
+        "origin": "pexels:synthetic:test",
+        "cuts": [
+          1.4
+        ],
+        "hit": false,
+        "errorSec": null
+      },
+      {
+        "name": "shot00000006",
+        "label": "C",
+        "origin": "pexels:synthetic:test",
+        "cuts": [
+          2
+        ],
+        "hit": true,
+        "errorSec": 0
+      },
+      {
+        "name": "shot00000007",
+        "label": "T",
+        "origin": "pexels:synthetic:test",
+        "cuts": [
+          2
+        ],
+        "hit": true,
+        "errorSec": 0
+      },
+      {
+        "name": "shot00000008",
+        "label": "T",
+        "origin": "clipshot:only_gradual:test",
+        "cuts": [],
+        "hit": false,
+        "errorSec": null
+      },
+      {
+        "name": "shot00000009",
+        "label": "T",
+        "origin": "pexels:synthetic:test",
+        "cuts": [
+          1.7
+        ],
+        "hit": true,
+        "errorSec": 0.3
+      },
+      {
+        "name": "shot00000010",
+        "label": "T",
+        "origin": "pexels:synthetic:test",
+        "cuts": [
+          2.4
+        ],
+        "hit": true,
+        "errorSec": 0.4
+      },
+      {
+        "name": "shot00000011",
+        "label": "T",
+        "origin": "pexels:synthetic:test",
+        "cuts": [
+          2.7
+        ],
+        "hit": false,
+        "errorSec": null
+      },
+      {
+        "name": "shot00000012",
+        "label": "E",
+        "origin": "pexels:videos:test",
+        "cuts": [],
+        "hit": false,
+        "errorSec": null
+      },
+      {
+        "name": "shot00000013",
+        "label": "T",
+        "origin": "pexels:synthetic:test",
+        "cuts": [],
+        "hit": false,
+        "errorSec": null
+      },
+      {
+        "name": "shot00000014",
+        "label": "T",
+        "origin": "pexels:synthetic:test",
+        "cuts": [],
+        "hit": false,
+        "errorSec": null
+      },
+      {
+        "name": "shot00000015",
+        "label": "E",
+        "origin": "pexels:videos:test",
+        "cuts": [],
+        "hit": false,
+        "errorSec": null
+      },
+      {
+        "name": "shot00000016",
+        "label": "T",
+        "origin": "pexels:synthetic:test",
+        "cuts": [
+          2,
+          3.4
+        ],
+        "hit": true,
+        "errorSec": 0
+      },
+      {
+        "name": "shot00000017",
+        "label": "T",
+        "origin": "clipshot:test",
+        "cuts": [
+          1.4
+        ],
+        "hit": false,
+        "errorSec": null
+      },
+      {
+        "name": "shot00000018",
+        "label": "T",
+        "origin": "clipshot:test",
+        "cuts": [],
+        "hit": false,
+        "errorSec": null
+      },
+      {
+        "name": "shot00000019",
+        "label": "T",
+        "origin": "pexels:synthetic:test",
+        "cuts": [
+          2
+        ],
+        "hit": true,
+        "errorSec": 0
+      },
+      {
+        "name": "shot00000020",
+        "label": "T",
+        "origin": "autoshot:videos:test",
+        "cuts": [],
+        "hit": false,
+        "errorSec": null
+      },
+      {
+        "name": "shot00000021",
+        "label": "T",
+        "origin": "clipshot:only_gradual:test",
+        "cuts": [],
+        "hit": false,
+        "errorSec": null
+      },
+      {
+        "name": "shot00000022",
+        "label": "T",
+        "origin": "pexels:synthetic:test",
+        "cuts": [
+          1.7
+        ],
+        "hit": true,
+        "errorSec": 0.3
+      },
+      {
+        "name": "shot00000023",
+        "label": "T",
+        "origin": "pexels:synthetic:test",
+        "cuts": [
+          2.4,
+          3.7
+        ],
+        "hit": true,
+        "errorSec": 0.4
+      },
+      {
+        "name": "shot00000024",
+        "label": "T",
+        "origin": "pexels:synthetic:test",
+        "cuts": [],
+        "hit": false,
+        "errorSec": null
+      },
+      {
+        "name": "shot00000025",
+        "label": "C",
+        "origin": "pexels:synthetic:test",
+        "cuts": [
+          2
+        ],
+        "hit": true,
+        "errorSec": 0
+      },
+      {
+        "name": "shot00000026",
+        "label": "C",
+        "origin": "pexels:synthetic:test",
+        "cuts": [
+          2
+        ],
+        "hit": true,
+        "errorSec": 0
+      },
+      {
+        "name": "shot00000030",
+        "label": "C",
+        "origin": "pexels:synthetic:test",
+        "cuts": [
+          2
+        ],
+        "hit": true,
+        "errorSec": 0
+      },
+      {
+        "name": "shot00000040",
+        "label": "E",
+        "origin": "pexels:videos:test",
+        "cuts": [],
+        "hit": false,
+        "errorSec": null
+      },
+      {
+        "name": "shot00000043",
+        "label": "E",
+        "origin": "clipshot:test",
+        "cuts": [
+          1.4,
+          3.1
+        ],
+        "hit": false,
+        "errorSec": null
+      },
+      {
+        "name": "shot00000044",
+        "label": "E",
+        "origin": "pexels:videos:test",
+        "cuts": [],
+        "hit": false,
+        "errorSec": null
+      },
+      {
+        "name": "shot00000045",
+        "label": "C",
+        "origin": "pexels:synthetic:test",
+        "cuts": [
+          2
+        ],
+        "hit": true,
+        "errorSec": 0
+      },
+      {
+        "name": "shot00000049",
+        "label": "C",
+        "origin": "autoshot:videos:test",
+        "cuts": [
+          2
+        ],
+        "hit": true,
+        "errorSec": 0
+      },
+      {
+        "name": "shot00000050",
+        "label": "C",
+        "origin": "pexels:synthetic:test",
+        "cuts": [
+          2
+        ],
+        "hit": true,
+        "errorSec": 0
+      },
+      {
+        "name": "shot00000052",
+        "label": "C",
+        "origin": "pexels:synthetic:test",
+        "cuts": [
+          2
+        ],
+        "hit": true,
+        "errorSec": 0
+      },
+      {
+        "name": "shot00000053",
+        "label": "E",
+        "origin": "pexels:videos:test",
+        "cuts": [],
+        "hit": false,
+        "errorSec": null
+      },
+      {
+        "name": "shot00000057",
+        "label": "E",
+        "origin": "pexels:videos:test",
+        "cuts": [],
+        "hit": false,
+        "errorSec": null
+      },
+      {
+        "name": "shot00000059",
+        "label": "C",
+        "origin": "pexels:synthetic:test",
+        "cuts": [
+          2
+        ],
+        "hit": true,
+        "errorSec": 0
+      },
+      {
+        "name": "shot00000060",
+        "label": "E",
+        "origin": "clipshot:test",
+        "cuts": [
+          2.4,
+          3.7
+        ],
+        "hit": false,
+        "errorSec": null
+      },
+      {
+        "name": "shot00000062",
+        "label": "E",
+        "origin": "pexels:videos:test",
+        "cuts": [],
+        "hit": false,
+        "errorSec": null
+      },
+      {
+        "name": "shot00000063",
+        "label": "E",
+        "origin": "clipshot:only_gradual:test",
+        "cuts": [
+          1.4,
+          3.7
+        ],
+        "hit": false,
+        "errorSec": null
+      },
+      {
+        "name": "shot00000064",
+        "label": "E",
+        "origin": "pexels:videos:test",
+        "cuts": [],
+        "hit": false,
+        "errorSec": null
+      },
+      {
+        "name": "shot00000065",
+        "label": "C",
+        "origin": "pexels:synthetic:test",
+        "cuts": [
+          2
+        ],
+        "hit": true,
+        "errorSec": 0
+      },
+      {
+        "name": "shot00000066",
+        "label": "E",
+        "origin": "pexels:videos:test",
+        "cuts": [],
+        "hit": false,
+        "errorSec": null
+      },
+      {
+        "name": "shot00000069",
+        "label": "C",
+        "origin": "pexels:synthetic:test",
+        "cuts": [
+          2
+        ],
+        "hit": true,
+        "errorSec": 0
+      },
+      {
+        "name": "shot00000071",
+        "label": "E",
+        "origin": "pexels:videos:test",
+        "cuts": [],
+        "hit": false,
+        "errorSec": null
+      },
+      {
+        "name": "shot00000072",
+        "label": "C",
+        "origin": "pexels:synthetic:test",
+        "cuts": [
+          2
+        ],
+        "hit": true,
+        "errorSec": 0
+      },
+      {
+        "name": "shot00000078",
+        "label": "C",
+        "origin": "pexels:synthetic:test",
+        "cuts": [
+          2
+        ],
+        "hit": true,
+        "errorSec": 0
+      },
+      {
+        "name": "shot00000080",
+        "label": "C",
+        "origin": "pexels:synthetic:test",
+        "cuts": [
+          2
+        ],
+        "hit": true,
+        "errorSec": 0
+      },
+      {
+        "name": "shot00000087",
+        "label": "C",
+        "origin": "pexels:synthetic:test",
+        "cuts": [
+          2
+        ],
+        "hit": true,
+        "errorSec": 0
+      },
+      {
+        "name": "shot00000090",
+        "label": "C",
+        "origin": "pexels:synthetic:test",
+        "cuts": [
+          2
+        ],
+        "hit": true,
+        "errorSec": 0
+      },
+      {
+        "name": "shot00000093",
+        "label": "C",
+        "origin": "pexels:synthetic:test",
+        "cuts": [
+          2
+        ],
+        "hit": true,
+        "errorSec": 0
+      },
+      {
+        "name": "shot00000095",
+        "label": "C",
+        "origin": "pexels:synthetic:test",
+        "cuts": [
+          2
+        ],
+        "hit": true,
+        "errorSec": 0
+      },
+      {
+        "name": "shot00000096",
+        "label": "E",
+        "origin": "pexels:videos:test",
+        "cuts": [],
+        "hit": false,
+        "errorSec": null
+      },
+      {
+        "name": "shot00000097",
+        "label": "C",
+        "origin": "pexels:synthetic:test",
+        "cuts": [
+          2
+        ],
+        "hit": true,
+        "errorSec": 0
+      },
+      {
+        "name": "shot00000106",
+        "label": "E",
+        "origin": "pexels:videos:test",
+        "cuts": [],
+        "hit": false,
+        "errorSec": null
+      },
+      {
+        "name": "shot00000109",
+        "label": "E",
+        "origin": "pexels:videos:test",
+        "cuts": [],
+        "hit": false,
+        "errorSec": null
+      },
+      {
+        "name": "shot00000111",
+        "label": "E",
+        "origin": "pexels:videos:test",
+        "cuts": [],
+        "hit": false,
+        "errorSec": null
+      },
+      {
+        "name": "shot00000117",
+        "label": "E",
+        "origin": "pexels:videos:test",
+        "cuts": [],
+        "hit": false,
+        "errorSec": null
+      },
+      {
+        "name": "shot00000128",
+        "label": "E",
+        "origin": "pexels:flashing:test",
+        "cuts": [],
+        "hit": false,
+        "errorSec": null
+      }
+    ]
+  },
+  "commands": [
+    {
+      "category": "区间裁剪",
+      "command": "保留前 6 秒",
+      "speed": 1,
+      "expected": "0:6",
+      "actual": "0:6",
+      "ok": true
+    },
+    {
+      "category": "区间裁剪",
+      "command": "截取后4秒",
+      "speed": 1,
+      "expected": "8:12",
+      "actual": "8:12",
+      "ok": true
+    },
+    {
+      "category": "区间裁剪",
+      "command": "删掉前2秒",
+      "speed": 1,
+      "expected": "2:12",
+      "actual": "2:12",
+      "ok": true
+    },
+    {
+      "category": "区间裁剪",
+      "command": "删除结尾3秒",
+      "speed": 1,
+      "expected": "0:9",
+      "actual": "0:9",
+      "ok": true
+    },
+    {
+      "category": "区间裁剪",
+      "command": "只保留开头5秒",
+      "speed": 1,
+      "expected": "0:5",
+      "actual": "0:5",
+      "ok": true
+    },
+    {
+      "category": "区间裁剪",
+      "command": "去掉后1.5秒",
+      "speed": 1,
+      "expected": "0:10.5",
+      "actual": "0:10.5",
+      "ok": true
+    },
+    {
+      "category": "区间裁剪",
+      "command": "前2s",
+      "speed": 1,
+      "expected": "0:2",
+      "actual": "0:2",
+      "ok": true
+    },
+    {
+      "category": "区间裁剪",
+      "command": "截取开头2秒",
+      "speed": 1,
+      "expected": "0:2",
+      "actual": "0:2",
+      "ok": true
+    },
+    {
+      "category": "区间裁剪",
+      "command": "保留后2秒",
+      "speed": 2,
+      "expected": "8:12",
+      "actual": "8:12",
+      "ok": true
+    },
+    {
+      "category": "区间裁剪",
+      "command": "删除前1秒",
+      "speed": 1.5,
+      "expected": "1.5:12",
+      "actual": "1.5:12",
+      "ok": true
+    },
+    {
+      "category": "区间裁剪",
+      "command": "只保留前8秒",
+      "speed": 0.5,
+      "expected": "0:4",
+      "actual": "0:4",
+      "ok": true
+    },
+    {
+      "category": "区间裁剪",
+      "command": "删除最后3秒",
+      "speed": 1,
+      "expected": "0:9",
+      "actual": "未命中",
+      "ok": false
+    },
+    {
+      "category": "镜头选择",
+      "command": "保留第1段",
+      "speed": 1,
+      "expected": "0:4",
+      "actual": "0:4",
+      "ok": true
+    },
+    {
+      "category": "镜头选择",
+      "command": "删掉第 2 段",
+      "speed": 1,
+      "expected": "0:4,8:12",
+      "actual": "0:4,8:12",
+      "ok": true
+    },
+    {
+      "category": "镜头选择",
+      "command": "去掉第3个镜头",
+      "speed": 1,
+      "expected": "0:8",
+      "actual": "0:8",
+      "ok": true
+    },
+    {
+      "category": "镜头选择",
+      "command": "只保留第2镜头",
+      "speed": 1,
+      "expected": "4:8",
+      "actual": "4:8",
+      "ok": true
+    },
+    {
+      "category": "镜头选择",
+      "command": "删除第1个镜头",
+      "speed": 1,
+      "expected": "4:12",
+      "actual": "4:12",
+      "ok": true
+    },
+    {
+      "category": "镜头选择",
+      "command": "保留第3段",
+      "speed": 1,
+      "expected": "8:12",
+      "actual": "8:12",
+      "ok": true
+    },
+    {
+      "category": "镜头选择",
+      "command": "删除第二段",
+      "speed": 1,
+      "expected": "0:4,8:12",
+      "actual": "未命中",
+      "ok": false
+    },
+    {
+      "category": "镜头选择",
+      "command": "去掉最后一个镜头",
+      "speed": 1,
+      "expected": "0:8",
+      "actual": "未命中",
+      "ok": false
+    },
+    {
+      "category": "口语表达",
+      "command": "开头3秒",
+      "speed": 1,
+      "expected": "0:3",
+      "actual": "0:3",
+      "ok": true
+    },
+    {
+      "category": "口语表达",
+      "command": "结尾 2 秒",
+      "speed": 1,
+      "expected": "10:12",
+      "actual": "10:12",
+      "ok": true
+    },
+    {
+      "category": "口语表达",
+      "command": "只留前5秒",
+      "speed": 1,
+      "expected": "0:5",
+      "actual": "未命中",
+      "ok": false
+    },
+    {
+      "category": "口语表达",
+      "command": "掐掉开头两秒",
+      "speed": 1,
+      "expected": "2:12",
+      "actual": "未命中",
+      "ok": false
+    },
+    {
+      "category": "口语表达",
+      "command": "把最后4秒剪掉",
+      "speed": 1,
+      "expected": "0:8",
+      "actual": "未命中",
+      "ok": false
+    },
+    {
+      "category": "口语表达",
+      "command": "保留中间4秒",
+      "speed": 1,
+      "expected": "4:8",
+      "actual": "未命中",
+      "ok": false
+    },
+    {
+      "category": "越界保护",
+      "command": "删除第8段",
+      "speed": 1,
+      "expected": "拒绝",
+      "actual": "拒绝",
+      "ok": true
+    },
+    {
+      "category": "越界保护",
+      "command": "保留前15秒",
+      "speed": 1,
+      "expected": "拒绝",
+      "actual": "拒绝",
+      "ok": true
+    },
+    {
+      "category": "越界保护",
+      "command": "去掉前0秒",
+      "speed": 1,
+      "expected": "拒绝",
+      "actual": "拒绝",
+      "ok": true
+    },
+    {
+      "category": "越界保护",
+      "command": "只保留第0段",
+      "speed": 1,
+      "expected": "拒绝",
+      "actual": "拒绝",
+      "ok": true
+    }
+  ],
+  "render": {
+    "rows": [
+      {
+        "name": "motif_001",
+        "first": 200,
+        "status": 200,
+        "ms": 35186,
+        "id": "bld_20261213T133137753Z_1285E72B77",
+        "ok": true,
+        "ssim": 0.3744,
+        "clip": 0.9001,
+        "pairs": 116,
+        "still": 0
+      },
+      {
+        "name": "motif_002",
+        "first": 409,
+        "status": 200,
+        "ms": 34646,
+        "id": "bld_20261213T133413853Z_942B99B89E",
+        "ok": true,
+        "ssim": 0.5112,
+        "clip": 0.9074,
+        "pairs": 116,
+        "still": 1
+      },
+      {
+        "name": "motif_003",
+        "first": 200,
+        "status": 200,
+        "ms": 45987,
+        "id": "bld_20261213T133223032Z_EC0DDFBD9F",
+        "ok": true,
+        "ssim": 0.4533,
+        "clip": 0.909,
+        "pairs": 116,
+        "still": 0
+      },
+      {
+        "name": "motif_004",
+        "first": 409,
+        "status": 200,
+        "ms": 34028,
+        "id": "bld_20261213T133503899Z_7B0E0936D9",
+        "ok": true,
+        "ssim": 0.1852,
+        "clip": 0.9307,
+        "pairs": 116,
+        "still": 1
+      },
+      {
+        "name": "motif_005",
+        "first": 200,
+        "status": 200,
+        "ms": 44166,
+        "id": "bld_20261213T133313773Z_12C4204E4F",
+        "ok": true,
+        "ssim": 0.4203,
+        "clip": 0.8806,
+        "pairs": 116,
+        "still": 1
+      },
+      {
+        "name": "motif_006",
+        "first": 409,
+        "status": 200,
+        "ms": 34437,
+        "id": "bld_20261213T133554394Z_0FAAF1064A",
+        "ok": true,
+        "ssim": 0.4146,
+        "clip": 0.9056,
+        "pairs": 116,
+        "still": 1
+      }
+    ],
+    "first": 3,
+    "delivered": 6,
+    "p50": 34916,
+    "p95": 45987,
+    "ssim": 0.3932,
+    "clip": 0.9056,
+    "still": 4,
+    "pairs": 696
+  }
+}
